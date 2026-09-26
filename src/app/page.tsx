@@ -7,9 +7,13 @@ import JsonLd from "@/components/JsonLd";
 import { faqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Trucker HQ — Flat-Rate Dispatch, CDL Jobs & Free Carrier Tools",
+  title: "Trucker HQ: Flat-Rate Truck Dispatch, CDL Jobs, Carrier Tools",
   description:
-    "Dispatch that picks up at 3 a.m. Flat weekly rate, never a percentage. CDL jobs and free carrier tools (DOT/MC lookup, profit-per-mile) on one site. English and Russian, 24/7.",
+    "Truck dispatch for a flat weekly fee, never a percentage. English and Russian-speaking dispatchers 24/7. CDL jobs and free carrier lookup.",
+  alternates: {
+    canonical: "/",
+    languages: { en: "/", ru: "/ru" },
+  },
 };
 
 const FACTS = [
@@ -52,7 +56,7 @@ const TOOLS = [
   },
   {
     name: "Profit per Mile",
-    href: "/tools/profit-calculator",
+    href: "/tools/profit-per-mile",
     desc: "Fuel, insurance, truck payment. See what a load really pays.",
     hasScore: false,
   },
