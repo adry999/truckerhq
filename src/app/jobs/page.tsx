@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   title: "CDL Jobs with Pay Posted Up Front",
   description:
     "OTR, regional and local CDL-A jobs. Every job shows pay, home time and the carrier Health Score. Apply in English or Russian.",
+  alternates: {
+    canonical: "/jobs",
+    languages: { en: "/jobs", ru: "/ru/jobs", "x-default": "/jobs" },
+  },
 };
 
 const TYPES = ["All", "OTR", "REGIONAL", "LOCAL", "TEAM", "OWNER-OP"] as const;
