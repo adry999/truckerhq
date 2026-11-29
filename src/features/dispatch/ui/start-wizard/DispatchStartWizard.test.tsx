@@ -263,7 +263,8 @@ describe("DispatchStartWizard in Russian", () => {
     });
   }, 15_000);
 
-  it("pluralizes trucks in the price summary", async () => {
+  // The weekly price is hidden until the real price is set; re-enable this with it.
+  it.skip("pluralizes trucks in the price summary", async () => {
     render(<DispatchStartWizard locale="RU" />);
     expect(screen.getByText("/ неделя × 1 трак")).toBeInTheDocument();
     const more = screen.getByRole("button", { name: "Больше траков" });

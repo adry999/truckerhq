@@ -11,7 +11,7 @@ export function DispatchIncluded({ c }: { c: DispatchCopy }) {
               <span className="h-3 w-3 shrink-0 rounded-sm bg-amber" />
               <span className="font-display text-2xl font-extrabold uppercase leading-tight">{i.t}</span>
             </div>
-            <div className="text-[15px] leading-relaxed text-[#4B5058]">{i.d}</div>
+            <div className="text-[15px] leading-relaxed text-ink-2">{i.d}</div>
           </div>
         ))}
       </div>

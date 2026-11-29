@@ -78,7 +78,7 @@ export default function SiteHeaderLangSwitcher({ ru, enHref, ruHref }: SiteHeade
                   aria-current={cur ? "true" : undefined}
                   onClick={() => setLangOpen(false)}
                   className={`flex h-12 items-center justify-between rounded-lg px-3 text-base text-asphalt hover:bg-offwhite ${
-                    cur ? "bg-[#FFF1CC] font-bold" : "font-medium"
+                    cur ? "bg-amber-soft font-bold" : "font-medium"
                   }`}
                 >
                   {name}

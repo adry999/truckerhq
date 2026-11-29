@@ -20,7 +20,7 @@ export function HomeJobs({ c, rows }: { c: HomeCopy; rows: readonly HomeJobRow[]
             key={j.title + j.company}
             href={j.href}
             className={`flex flex-wrap items-center gap-x-6 gap-y-2.5 px-5 py-[18px] hover:bg-offwhite ${
-              i ? "border-t border-[#ECEDEA]" : ""
+              i ? "border-t border-divider" : ""
             }`}
           >
             <div className="flex flex-1 basis-64 flex-col gap-1">
@@ -30,10 +30,10 @@ export function HomeJobs({ c, rows }: { c: HomeCopy; rows: readonly HomeJobRow[]
               </div>
             </div>
             <div className="flex flex-wrap gap-2">
-              <span className="flex h-7 items-center rounded-md bg-[#E2F0E8] px-2.5 font-display text-[15px] font-extrabold tracking-[.08em] text-green">
+              <span className="flex h-7 items-center rounded-md bg-green-tint px-2.5 font-display text-[15px] font-extrabold tracking-[.08em] text-green">
                 {j.type}
               </span>
-              <span className="flex h-7 items-center rounded-md bg-[#EEEFEC] px-2.5 font-display text-[15px] font-bold tracking-[.06em] text-[#3F444B]">
+              <span className="flex h-7 items-center rounded-md bg-surface-muted px-2.5 font-display text-[15px] font-bold tracking-[.06em] text-ink-3">
                 {j.equip}
               </span>
             </div>

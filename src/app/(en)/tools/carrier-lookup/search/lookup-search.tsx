@@ -25,10 +25,10 @@ export function LookupSearchFallback({ query }: { query: string }) {
         aria-label="Searching carriers"
         className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-8 sm:px-6 md:pb-20"
       >
-        <div className="h-8 w-48 animate-pulse rounded bg-asphalt/10" />
-        <div className="h-24 animate-pulse rounded-lg bg-asphalt/10" />
-        <div className="h-24 animate-pulse rounded-lg bg-asphalt/10" />
-        <div className="h-24 animate-pulse rounded-lg bg-asphalt/10" />
+        <div className="h-8 w-48 animate-pulse motion-reduce:animate-none rounded bg-asphalt/10" />
+        <div className="h-24 animate-pulse motion-reduce:animate-none rounded-lg bg-asphalt/10" />
+        <div className="h-24 animate-pulse motion-reduce:animate-none rounded-lg bg-asphalt/10" />
+        <div className="h-24 animate-pulse motion-reduce:animate-none rounded-lg bg-asphalt/10" />
       </section>
     </>
   );

@@ -43,7 +43,7 @@ export function ToolsHub({ lang }: { lang: Locale }) {
             <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl md:text-7xl">
               {t.h1}
             </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-[#D4D6DA]">{t.intro}</p>
+            <p className="max-w-xl text-lg leading-relaxed text-on-dark">{t.intro}</p>
           </div>
           <div className="road-line h-1.5" />
         </section>
@@ -56,7 +56,7 @@ export function ToolsHub({ lang }: { lang: Locale }) {
             <div className="font-display text-5xl font-extrabold uppercase leading-[0.92] md:text-6xl">
               {t.lookup.title}
             </div>
-            <p className="max-w-md text-[17px] leading-relaxed text-[#E3EAE6]">{t.lookup.desc}</p>
+            <p className="max-w-md text-[17px] leading-relaxed text-on-green">{t.lookup.desc}</p>
             {t.lookup.note && <p className="text-sm text-amber">{t.lookup.note}</p>}
             <div className="flex max-w-md items-center gap-3.5 rounded-md bg-white p-4 text-asphalt">
               <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-[conic-gradient(#0E5C3A_86%,#E3E4E0_0)]">
@@ -66,7 +66,7 @@ export function ToolsHub({ lang }: { lang: Locale }) {
               </div>
               <div className="flex min-w-0 flex-col gap-0.5">
                 <span className="text-base font-bold">{t.lookup.demoName}</span>
-                <span className="text-[13px] text-[#4B5058]">{t.lookup.demoMeta}</span>
+                <span className="text-[13px] text-ink-2">{t.lookup.demoMeta}</span>
               </div>
             </div>
             <div className="mt-auto flex items-center gap-2 font-display text-xl font-extrabold uppercase tracking-[.05em] text-amber">
@@ -84,7 +84,7 @@ export function ToolsHub({ lang }: { lang: Locale }) {
               <div className="font-display text-[30px] font-extrabold uppercase leading-tight">
                 {tool.name}
               </div>
-              <div className="flex-1 text-[15px] leading-relaxed text-[#3F444B]">{tool.desc}</div>
+              <div className="flex-1 text-[15px] leading-relaxed text-ink-3">{tool.desc}</div>
               <div className="flex items-center gap-2 font-display text-lg font-extrabold uppercase tracking-[.05em] text-green">
                 {tool.cta}
                 <Arrow size={16} />

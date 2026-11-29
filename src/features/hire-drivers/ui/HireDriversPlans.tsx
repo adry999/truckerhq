@@ -12,10 +12,6 @@ export function HireDriversPlans({ postHref = "#post" }: { postHref?: string } =
             DO IT YOURSELF
           </div>
           <div className="font-display text-4xl font-extrabold uppercase">Job post</div>
-          <div className="flex items-baseline gap-1.5">
-            <span className="font-display text-5xl font-extrabold">$XXX</span>
-            <span className="text-[15px] text-[#4B5058]">/ 30 days</span>
-          </div>
           <ul className="flex flex-1 flex-col gap-2.5">
             {JOB_POST_FEATURES.map((it) => (
               <li key={it} className="flex gap-2.5 text-[15px] leading-snug">
@@ -37,10 +33,6 @@ export function HireDriversPlans({ postHref = "#post" }: { postHref?: string } =
               WE DO IT FOR YOU
             </div>
             <div className="font-display text-4xl font-extrabold uppercase">Full recruiting</div>
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-display text-5xl font-extrabold">$XXX</span>
-              <span className="text-[15px] text-[#DCE6E0]">per driver hired</span>
-            </div>
             <ul className="flex flex-1 flex-col gap-2.5">
               {FULL_RECRUITING_FEATURES.map((it) => (
                 <li key={it} className="flex gap-2.5 text-[15px] leading-snug">
