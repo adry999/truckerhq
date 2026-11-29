@@ -7,7 +7,7 @@ export function StateStats({ stats }: { stats: { big: string; small: string }[] 
             <div className="font-display text-[44px] font-extrabold leading-none tabular-nums text-green">
               {s.big}
             </div>
-            <div className="text-[15px] leading-snug text-[#3F444B]">
+            <div className="text-[15px] leading-snug text-ink-3">
               {s.small}
             </div>
           </div>

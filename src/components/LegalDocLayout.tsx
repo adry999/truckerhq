@@ -38,7 +38,7 @@ export default function LegalDocLayout({
 
           <p className="text-sm text-grey">Last updated: {lastUpdated}</p>
 
-          <div className="rounded-lg bg-[#FFF7E0] p-5 text-[15px] leading-relaxed text-[#4B5058]">
+          <div className="rounded-lg bg-amber-tint p-5 text-[15px] leading-relaxed text-ink-2">
             Outline only. The final text must be written or reviewed by a
             lawyer before launch.
           </div>
@@ -48,7 +48,7 @@ export default function LegalDocLayout({
               <h2 className="font-display text-2xl font-extrabold">
                 {s.heading}
               </h2>
-              <p className="text-base leading-relaxed text-[#3F444B]">
+              <p className="text-base leading-relaxed text-ink-3">
                 {s.body}
               </p>
             </div>

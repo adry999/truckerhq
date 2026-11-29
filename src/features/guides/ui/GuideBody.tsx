@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { GuideBlock, GuideBodyData } from "@/features/guides/data/guide-body";
 import { FaqList } from "@/shared/ui/FaqList";
 
-const P = "text-base leading-relaxed text-[#3F444B]";
+const P = "text-base leading-relaxed text-ink-3";
 
 /** Turns [label](/internal-path) into a Next link; everything else stays text. */
 function Inline({ text }: { text: string }) {
@@ -49,7 +49,7 @@ function Block({ block }: { block: GuideBlock }) {
       return (
         <div className="overflow-x-auto rounded-lg border-[1.5px] border-border">
           <table className="w-full min-w-[480px] border-collapse text-left text-base">
-            <thead className="bg-[#EEEFEC]">
+            <thead className="bg-surface-muted">
               <tr>
                 {block.head.map((h) => (
                   <th key={h} scope="col" className="px-4 py-3 font-display font-bold">

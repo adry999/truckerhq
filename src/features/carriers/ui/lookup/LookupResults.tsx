@@ -102,7 +102,7 @@ export function LookupResults({
             <CarrierResultRow key={usingLiveData ? c.dot || c.slug : c.slug} carrier={c} index={i} live={usingLiveData} />
           ))}
           {shown.length === 0 && (
-            <div className="p-10 text-center text-base text-[#4B5058]">
+            <div className="p-10 text-center text-base text-ink-2">
               No carriers found. Try a DOT number, MC number or part of the
               company name.
             </div>

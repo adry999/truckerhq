@@ -15,7 +15,7 @@ export function CarrierResultRow({
   const sc = STATUS_COLORS[c.status];
   const rowClassName = `grid grid-cols-[1fr_auto] items-center gap-3 px-5 py-[18px] tabular-nums md:grid-cols-[2.4fr_1fr_1fr_80px_130px_110px] md:gap-4 ${
     live ? "" : "hover:bg-offwhite"
-  } ${i ? "border-t border-[#ECEDEA]" : ""}`;
+  } ${i ? "border-t border-divider" : ""}`;
   const rowContent = (
     <>
       <span className="col-span-2 flex flex-col gap-0.5 md:col-span-1">

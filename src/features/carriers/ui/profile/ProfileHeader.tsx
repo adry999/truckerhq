@@ -38,7 +38,7 @@ export function ProfileHeader({ carrier: c }: { carrier: Carrier }) {
             <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.92] sm:text-6xl md:text-7xl">
               {c.name}
             </h1>
-            <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-base tabular-nums text-[#D4D6DA]">
+            <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-base tabular-nums text-on-dark">
               <span>
                 DOT <b className="text-offwhite">{c.dot}</b>
               </span>
@@ -55,13 +55,13 @@ export function ProfileHeader({ carrier: c }: { carrier: Carrier }) {
               className="flex h-28 w-28 shrink-0 items-center justify-center rounded-full"
               style={{ background: `conic-gradient(${healthColor(c.score)} ${c.score}%, #33373D 0)` }}
             >
-              <div className="flex h-[90px] w-[90px] flex-col items-center justify-center rounded-full bg-[#1F2226]">
+              <div className="flex h-[90px] w-[90px] flex-col items-center justify-center rounded-full bg-surface-dark">
                 <span className="font-display text-4xl font-extrabold">{c.score}</span>
-                <span className="text-[11px] font-semibold tracking-[.08em] text-[#AEB2B8]">/100</span>
+                <span className="text-[11px] font-semibold tracking-[.08em] text-on-dark-muted">/100</span>
               </div>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="font-display text-sm font-bold tracking-[.14em] text-[#AEB2B8]">
+              <span className="font-display text-sm font-bold tracking-[.14em] text-on-dark-muted">
                 HEALTH SCORE
               </span>
               <span
@@ -70,7 +70,7 @@ export function ProfileHeader({ carrier: c }: { carrier: Carrier }) {
               >
                 {c.score >= 80 ? "GOOD" : c.score >= 60 ? "WATCH" : "RISK"}
               </span>
-              <span className="text-[13px] text-[#AEB2B8]">Updated today</span>
+              <span className="text-[13px] text-on-dark-muted">Updated today</span>
             </div>
           </div>
         </div>

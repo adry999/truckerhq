@@ -27,7 +27,7 @@ export function DispatchHero({ c }: { c: DispatchCopy }) {
             <br />
             <span className="text-amber lg:whitespace-nowrap">{c.h1Line2}</span>
           </h1>
-          <p className="max-w-lg text-lg leading-relaxed text-[#D4D6DA] md:text-xl">{c.heroBody}</p>
+          <p className="max-w-lg text-lg leading-relaxed text-on-dark md:text-xl">{c.heroBody}</p>
           <ButtonRow>
             <a href="#pricing" className={buttonClass({ size: "lg" })}>
               {c.ctaSeePackages}
@@ -42,27 +42,23 @@ export function DispatchHero({ c }: { c: DispatchCopy }) {
             <div className="font-display text-[15px] font-bold tracking-[.14em] text-amber-on-green">
               {c.cardEyebrow}
             </div>
-            <div className="flex items-baseline gap-2">
-              <span className="font-display text-8xl font-extrabold">$XXX</span>
-              <span className="text-[17px] text-[#DCE6E0]">{c.cardUnit}</span>
-            </div>
             <div className="h-1 bg-[repeating-linear-gradient(90deg,#F2A900_0_24px,transparent_24px_40px)]" />
             <div className="grid grid-cols-2 gap-3.5">
               <div>
                 <div className="font-display text-3xl font-extrabold">24/7</div>
-                <div className="text-sm text-[#DCE6E0]">{c.statTimezone}</div>
+                <div className="text-sm text-on-green-muted">{c.statTimezone}</div>
               </div>
               <div>
                 <div className="font-display text-3xl font-extrabold">0%</div>
-                <div className="text-sm text-[#DCE6E0]">{c.statGross}</div>
+                <div className="text-sm text-on-green-muted">{c.statGross}</div>
               </div>
               <div>
                 <div className="font-display text-3xl font-extrabold">EN · RU</div>
-                <div className="text-sm text-[#DCE6E0]">{c.statDispatchers}</div>
+                <div className="text-sm text-on-green-muted">{c.statDispatchers}</div>
               </div>
               <div>
                 <div className="font-display text-3xl font-extrabold">{c.statNoticeValue}</div>
-                <div className="text-sm text-[#DCE6E0]">{c.statNoticeLabel}</div>
+                <div className="text-sm text-on-green-muted">{c.statNoticeLabel}</div>
               </div>
             </div>
           </div>

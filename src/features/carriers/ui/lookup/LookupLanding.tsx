@@ -22,12 +22,12 @@ export function LookupLanding() {
             <br />
             Any carrier in 10 seconds.
           </h1>
-          <p className="max-w-xl text-lg leading-relaxed text-[#D4D6DA]">
+          <p className="max-w-xl text-lg leading-relaxed text-on-dark">
             Authority, insurance, inspections and crashes from public FMCSA
             data, summed up in one Health Score.
           </p>
           <LookupSearchBox />
-          <div className="flex flex-wrap items-center gap-2 gap-y-2 text-sm text-[#AEB2B8]">
+          <div className="flex flex-wrap items-center gap-2 gap-y-2 text-sm text-on-dark-muted">
             <span>Recent:</span>
             {RECENT_SEARCHES.map(([label, v]) => (
               <Link
@@ -54,7 +54,7 @@ export function LookupLanding() {
                 <span className="font-display text-2xl font-extrabold uppercase">{f.t}</span>
                 <span className="font-display text-xl font-extrabold text-green">{f.w}</span>
               </div>
-              <div className="text-[15px] leading-relaxed text-[#4B5058]">{f.d}</div>
+              <div className="text-[15px] leading-relaxed text-ink-2">{f.d}</div>
             </div>
           ))}
         </div>

@@ -27,7 +27,7 @@ export function GrossComparison({ lang = "EN" }: { lang?: Locale }) {
 
   return (
     <div className="grid gap-6 md:grid-cols-2">
-      <div className="flex flex-col gap-[22px] rounded-[10px] bg-[#1F2226] p-6 shadow-[inset_0_0_0_1.5px_rgba(247,247,245,.14)]">
+      <div className="flex flex-col gap-[22px] rounded-[10px] bg-surface-dark p-6 shadow-[inset_0_0_0_1.5px_rgba(247,247,245,.14)]">
         <label className="flex flex-col gap-3">
           <span className="flex items-baseline justify-between gap-3">
             <span className="text-base font-semibold">
@@ -46,7 +46,7 @@ export function GrossComparison({ lang = "EN" }: { lang?: Locale }) {
             onChange={(e) => setGross(Number(e.target.value))}
             className="h-11 w-full accent-amber [&::-webkit-slider-thumb]:h-7 [&::-webkit-slider-thumb]:w-7 [&::-moz-range-thumb]:h-7 [&::-moz-range-thumb]:w-7"
           />
-          <span className="flex justify-between text-[13px] text-[#8A8F98]">
+          <span className="flex justify-between text-[13px] text-faint">
             <span>$3,000</span>
             <span>$16,000</span>
           </span>
@@ -62,11 +62,8 @@ export function GrossComparison({ lang = "EN" }: { lang?: Locale }) {
               <div className={VALUE}>{r.year}</div>
             </Fragment>
           ))}
-          <div className={`${NAME} font-bold`}>{c.flat}</div>
-          <div className={`${VALUE} text-amber`}>$XXX</div>
-          <div className={`${VALUE} text-amber`}>$XX,XXX</div>
         </div>
-        <div className="text-sm leading-relaxed text-[#AEB2B8]">
+        <div className="text-sm leading-relaxed text-on-dark-muted">
           {c.footnote}
         </div>
       </div>

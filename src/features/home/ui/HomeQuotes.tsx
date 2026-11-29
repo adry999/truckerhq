@@ -1,6 +1,7 @@
 import type { HomeCopy } from "@/features/home/data/home-copy";
 
 export function HomeQuotes({ c }: { c: HomeCopy }) {
+  if (c.quotes.length === 0) return null;
   return (
     <section className="border-y border-border bg-white">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-14 sm:px-6 md:py-24">
@@ -20,7 +21,7 @@ export function HomeQuotes({ c }: { c: HomeCopy }) {
                   <span className="text-[15px] font-bold">{q.name}</span>
                   <span className="text-sm text-grey">{q.role}</span>
                 </div>
-                <span className="flex h-[26px] items-center rounded-md border border-[#9CA0A8] px-2 font-display text-sm font-extrabold tracking-[.06em] text-[#3F444B]">
+                <span className="flex h-[26px] items-center rounded-md border border-input-border px-2 font-display text-sm font-extrabold tracking-[.06em] text-ink-3">
                   {q.lang}
                 </span>
               </figcaption>

@@ -39,13 +39,11 @@ export default async function GuideDetailPage({
   const guide = findGuide(slug);
   if (!guide) notFound();
 
-  // The byline is a placeholder until a real author is set; credit the organization then.
-  const hasRealAuthor = !/name/i.test(guide.author);
   const schema = articleSchema({
     title: guide.title,
     path: `/guides/${slug}`,
     datePublished: guide.date,
-    author: hasRealAuthor ? guide.author : undefined,
+    author: guide.author,
     // The per-guide OG route gets a build hash in its URL, so point at the stable root image.
     image: `${SITE_URL}/opengraph-image`,
   });

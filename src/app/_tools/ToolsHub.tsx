@@ -44,7 +44,7 @@ export function ToolsHub({ lang }: { lang: Locale }) {
             <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl md:text-7xl">
               {t.h1}
             </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-[#D4D6DA]">{t.intro}</p>
+            <p className="max-w-xl text-lg leading-relaxed text-on-dark">{t.intro}</p>
           </div>
           <div className="road-line h-1.5" />
         </section>
