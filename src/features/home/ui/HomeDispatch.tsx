@@ -27,7 +27,7 @@ export function HomeDispatch({ c, ru }: { c: HomeCopy; ru: boolean }) {
             <div className="max-w-md text-lg font-medium leading-snug">{c.dispatchCardBody}</div>
             <ul className="grid flex-1 grid-cols-1 gap-x-5 gap-y-2.5 sm:grid-cols-2">
               {c.dispatchItems.map((it) => (
-                <li key={it} className="flex gap-2.5 text-[15px] leading-snug text-[#E3EAE6]">
+                <li key={it} className="flex gap-2.5 text-[15px] leading-snug text-on-green">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2A900" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0">
                     <path d="M20 6 9 17l-5-5" />
                   </svg>
@@ -50,7 +50,7 @@ export function HomeDispatch({ c, ru }: { c: HomeCopy; ru: boolean }) {
             className="flex flex-col gap-3 rounded-lg border-[1.5px] border-border bg-white p-6 hover:border-green"
           >
             <div className="font-display text-3xl font-extrabold uppercase leading-[0.95]">{s.title}</div>
-            <div className="flex-1 text-base leading-relaxed text-[#3F444B]">{s.line}</div>
+            <div className="flex-1 text-base leading-relaxed text-ink-3">{s.line}</div>
             <div className="flex items-center gap-2 font-display text-lg font-extrabold uppercase tracking-[.05em] text-green">
               {s.cta}
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

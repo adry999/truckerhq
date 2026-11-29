@@ -37,7 +37,7 @@ export function JobDetail({ job, carrier }: { job: Job; carrier?: JobCarrier }) 
           <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.92] sm:text-6xl md:text-7xl">
             {job.title}
           </h1>
-          <div className="text-[17px] text-[#D4D6DA]">
+          <div className="text-[17px] text-on-dark">
             {job.company} · {job.loc} · Posted {job.posted.toLowerCase()}
           </div>
           <Button href="#apply" size="lg" className="sm:w-fit md:hidden">
@@ -113,7 +113,7 @@ export function JobDetail({ job, carrier }: { job: Job; carrier?: JobCarrier }) 
         <aside id="apply" className="h-fit scroll-mt-20 overflow-hidden rounded-[10px] border-2 border-asphalt bg-white md:sticky md:top-24">
           <div className="flex items-baseline justify-between gap-3 bg-asphalt px-5 py-[18px] text-offwhite">
             <span className="font-display text-2xl font-extrabold uppercase">Apply now</span>
-            <span className="text-[13px] text-[#AEB2B8]">2 minutes</span>
+            <span className="text-[13px] text-on-dark-muted">2 minutes</span>
           </div>
           <ApplyForm jobSlug={job.slug} />
         </aside>

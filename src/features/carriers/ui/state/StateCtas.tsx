@@ -25,7 +25,7 @@ export function StateCtas({
             <div className="font-display text-4xl font-extrabold uppercase leading-[0.95]">
               {dispatchCtaTitle}
             </div>
-            <div className="flex-1 text-base leading-relaxed text-[#E3EAE6]">
+            <div className="flex-1 text-base leading-relaxed text-on-green">
               {dispatchCtaBody}
             </div>
             <ButtonRow>
@@ -42,7 +42,7 @@ export function StateCtas({
           <div className="font-display text-4xl font-extrabold uppercase leading-[0.95]">
             Find CDL drivers near you
           </div>
-          <div className="flex-1 text-base leading-relaxed text-[#C9CBCF]">
+          <div className="flex-1 text-base leading-relaxed text-on-dark-soft">
             {hireCtaBody}
           </div>
           <ButtonRow>

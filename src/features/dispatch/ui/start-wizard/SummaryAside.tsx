@@ -21,12 +21,6 @@ export function SummaryAside({ step, data, c }: { step: number; data: DispatchDa
         <span className="font-display text-[13px] font-bold tracking-[.14em] text-amber">
           {a.price}
         </span>
-        <div className="flex flex-wrap items-baseline gap-2">
-          <span className="font-display text-4xl font-extrabold">$XXX</span>
-          <span className="text-[15px] text-on-dark">
-            {a.unit(trucks)}
-          </span>
-        </div>
         <span className="text-[13px] leading-relaxed text-on-dark-muted">
           {a.note}
         </span>

@@ -35,13 +35,13 @@ export function MobileCtaBar({
     >
       <Link
         href={startHref}
-        className="flex h-12 items-center justify-center rounded-[10px] bg-amber px-4 font-display text-xl font-extrabold uppercase tracking-[.05em] text-asphalt hover:bg-amber-hover"
+        className="flex h-12 items-center justify-center rounded-[10px] bg-amber px-4 font-display text-xl font-extrabold text-asphalt hover:bg-amber-hover"
       >
         {startLabel}
       </Link>
       <CallLink
         placement="mobile_bar"
-        className="flex h-12 items-center justify-center rounded-[10px] border-2 border-offwhite px-4 font-display text-xl font-extrabold uppercase tracking-[.05em] text-offwhite"
+        className="flex h-12 items-center justify-center rounded-[10px] border-2 border-offwhite px-4 font-display text-xl font-extrabold text-offwhite"
       >
         {callLabel}
       </CallLink>

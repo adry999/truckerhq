@@ -23,7 +23,7 @@ export default function CarriersIndexPage() {
             <h1 className="font-display text-4xl font-extrabold uppercase leading-[0.9] sm:text-5xl">
               Carriers by state
             </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-[#D4D6DA]">
+            <p className="max-w-xl text-lg leading-relaxed text-on-dark">
               Active for-hire interstate carriers by state, from the FMCSA
               census. Pick a state, then look up any DOT or MC number and
               check its Health Score.
