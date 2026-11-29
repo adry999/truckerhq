@@ -15,7 +15,7 @@ export function NewMcCta({ lang = "EN" }: { lang?: Locale }) {
             <h2 className="font-display text-5xl font-extrabold leading-[0.95] md:text-6xl">
               {c.heading}
             </h2>
-            <p className="text-lg leading-relaxed text-[#E3EAE6]">
+            <p className="text-lg leading-relaxed text-on-green">
               {c.body}
             </p>
           </div>

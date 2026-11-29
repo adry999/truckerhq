@@ -12,7 +12,7 @@ export function DispatchSteps({ c }: { c: DispatchCopy }) {
               {s.n}
             </div>
             <div className="font-display text-3xl font-extrabold uppercase">{s.title}</div>
-            <div className="max-w-[340px] text-base leading-relaxed text-[#3F444B]">{s.desc}</div>
+            <div className="max-w-[340px] text-base leading-relaxed text-ink-3">{s.desc}</div>
           </div>
         ))}
       </div>

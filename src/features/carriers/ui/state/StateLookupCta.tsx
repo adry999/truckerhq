@@ -17,7 +17,7 @@ export function StateLookupCta({
       <h2 className="font-display text-4xl font-extrabold uppercase md:text-5xl">
         Check a {stateName} carrier
       </h2>
-      <p className="max-w-2xl text-lg leading-relaxed text-[#3F444B]">
+      <p className="max-w-2xl text-lg leading-relaxed text-ink-3">
         Have a DOT or MC number? Look it up to see authority, insurance, safety record and the
         Health Score before you book a load. Starting your own authority? Our new-MC checklist
         walks through the steps.

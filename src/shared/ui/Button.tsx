@@ -22,7 +22,7 @@ type LinkProps = Common & { href: string } & Omit<ComponentProps<typeof Link>, "
 export function Button(props: ButtonProps | LinkProps) {
   const { variant = "primary", size = "md", className, ...rest } = props;
   const classes = cx(
-    "inline-flex items-center justify-center rounded-xl px-6 font-display font-extrabold uppercase tracking-[.05em]",
+    "inline-flex items-center justify-center rounded-xl px-6 font-display font-extrabold",
     "disabled:cursor-not-allowed disabled:opacity-60",
     SIZES[size],
     VARIANTS[variant],

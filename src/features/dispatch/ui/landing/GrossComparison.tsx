@@ -20,7 +20,7 @@ export function GrossComparison({ lang = "EN" }: { lang?: Locale }) {
 
   return (
     <div className="grid gap-6 md:grid-cols-2">
-      <div className="flex flex-col gap-[22px] rounded-[10px] bg-[#1F2226] p-6 shadow-[inset_0_0_0_1.5px_rgba(247,247,245,.14)]">
+      <div className="flex flex-col gap-[22px] rounded-[10px] bg-surface-dark p-6 shadow-[inset_0_0_0_1.5px_rgba(247,247,245,.14)]">
         <label className="flex flex-col gap-3">
           <span className="flex items-baseline justify-between gap-3">
             <span className="text-base font-semibold">
@@ -39,19 +39,19 @@ export function GrossComparison({ lang = "EN" }: { lang?: Locale }) {
             onChange={(e) => setGross(Number(e.target.value))}
             className="h-11 w-full accent-amber [&::-webkit-slider-thumb]:h-7 [&::-webkit-slider-thumb]:w-7 [&::-moz-range-thumb]:h-7 [&::-moz-range-thumb]:w-7"
           />
-          <span className="flex justify-between text-[13px] text-[#8A8F98]">
+          <span className="flex justify-between text-[13px] text-faint">
             <span>$3,000</span>
             <span>$16,000</span>
           </span>
         </label>
         <div className="grid grid-cols-[1.3fr_1fr_1fr] tabular-nums">
-          <div className="py-2.5 font-display text-sm font-bold tracking-[.12em] text-[#8A8F98]">
+          <div className="py-2.5 font-display text-sm font-bold tracking-[.12em] text-faint">
             {c.dispatcherHead}
           </div>
-          <div className="py-2.5 text-right font-display text-sm font-bold tracking-[.12em] text-[#8A8F98]">
+          <div className="py-2.5 text-right font-display text-sm font-bold tracking-[.12em] text-faint">
             {c.perWeekHead}
           </div>
-          <div className="py-2.5 text-right font-display text-sm font-bold tracking-[.12em] text-[#8A8F98]">
+          <div className="py-2.5 text-right font-display text-sm font-bold tracking-[.12em] text-faint">
             {c.perYearHead}
           </div>
           {rows.map((r) => (
@@ -67,25 +67,16 @@ export function GrossComparison({ lang = "EN" }: { lang?: Locale }) {
               </div>
             </Fragment>
           ))}
-          <div className="border-t border-white/14 py-3.5 text-base font-bold">
-            {c.flat}
-          </div>
-          <div className="border-t border-white/14 py-3.5 text-right font-display text-[28px] font-extrabold text-amber">
-            $XXX
-          </div>
-          <div className="border-t border-white/14 py-3.5 text-right font-display text-[28px] font-extrabold text-amber">
-            $XX,XXX
-          </div>
         </div>
-        <div className="text-sm leading-relaxed text-[#AEB2B8]">
+        <div className="text-sm leading-relaxed text-on-dark-muted">
           {c.footnote}
         </div>
       </div>
 
       <div className="overflow-hidden rounded-[10px] bg-white text-asphalt">
         <div className="grid grid-cols-[1.1fr_1fr_1fr]">
-          <div className="bg-[#EEEFEC] p-4" />
-          <div className="bg-[#EEEFEC] p-4 font-display text-[17px] font-extrabold tracking-[.06em]">
+          <div className="bg-surface-muted p-4" />
+          <div className="bg-surface-muted p-4 font-display text-[17px] font-extrabold tracking-[.06em]">
             {c.percentageHead}
           </div>
           <div className="bg-green p-4 font-display text-[17px] font-extrabold tracking-[.06em] text-offwhite">
@@ -93,13 +84,13 @@ export function GrossComparison({ lang = "EN" }: { lang?: Locale }) {
           </div>
           {c.rows.map(([k, a, b]) => (
             <Fragment key={k}>
-              <div className="border-t border-[#ECEDEA] p-4 text-sm font-semibold">
+              <div className="border-t border-divider p-4 text-sm font-semibold">
                 {k}
               </div>
-              <div className="border-t border-[#ECEDEA] p-4 text-sm leading-snug text-[#4B5058]">
+              <div className="border-t border-divider p-4 text-sm leading-snug text-ink-2">
                 {a}
               </div>
-              <div className="border-t border-[#ECEDEA] bg-[#F2F7F4] p-4 text-sm font-semibold leading-snug">
+              <div className="border-t border-divider bg-green-wash p-4 text-sm font-semibold leading-snug">
                 {b}
               </div>
             </Fragment>

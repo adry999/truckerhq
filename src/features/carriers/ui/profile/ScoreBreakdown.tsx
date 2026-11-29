@@ -11,11 +11,11 @@ export function ScoreBreakdown({ factors }: { factors: ScoreFactor[] }) {
         <div key={b.t} className="flex flex-col gap-1.5">
           <div className="flex justify-between gap-3 text-[15px]">
             <span className="font-semibold">{b.t}</span>
-            <span className="tabular-nums text-[#4B5058]">
+            <span className="tabular-nums text-ink-2">
               <b className="text-asphalt">{b.v}</b> / {b.max}
             </span>
           </div>
-          <div className="h-2.5 overflow-hidden rounded-md bg-[#ECEDEA]">
+          <div className="h-2.5 overflow-hidden rounded-md bg-divider">
             <div
               className="h-full rounded-md"
               style={{ width: `${Math.round((b.v / b.max) * 100)}%`, background: healthColor((b.v / b.max) * 100) }}

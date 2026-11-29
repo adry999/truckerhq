@@ -7,7 +7,7 @@ export function HireDriversStats() {
         {STATS.map((s) => (
           <div key={s.label} className="flex flex-col gap-1">
             <div className="font-display text-4xl font-extrabold text-green">{s.value}</div>
-            <div className="text-[15px] leading-snug text-[#3F444B]">{s.label}</div>
+            <div className="text-[15px] leading-snug text-ink-3">{s.label}</div>
           </div>
         ))}
       </div>
@@ -29,7 +29,7 @@ export function HireDriversSteps() {
               {s.number}
             </div>
             <div className="font-display text-3xl font-extrabold uppercase">{s.title}</div>
-            <div className="max-w-[340px] text-base leading-relaxed text-[#3F444B]">
+            <div className="max-w-[340px] text-base leading-relaxed text-ink-3">
               {s.description}
             </div>
           </div>
@@ -50,7 +50,7 @@ export function HireDriversChecks() {
           <h2 className="font-display text-4xl font-extrabold md:text-5xl">
             You only talk to drivers who pass
           </h2>
-          <p className="max-w-lg text-lg leading-relaxed text-[#C9CBCF]">
+          <p className="max-w-lg text-lg leading-relaxed text-on-dark-soft">
             Every driver we send has been screened. You still make the final
             call.
           </p>
@@ -59,9 +59,9 @@ export function HireDriversChecks() {
           {CHECKS.map((c, i) => (
             <div
               key={c.name}
-              className={`flex items-center gap-3.5 px-5 py-4 ${i ? "border-t border-[#ECEDEA]" : ""}`}
+              className={`flex items-center gap-3.5 px-5 py-4 ${i ? "border-t border-divider" : ""}`}
             >
-              <span className="flex shrink-0 items-center gap-1.5 rounded-lg bg-[#E2F0E8] px-2.5 py-1 font-display text-[15px] font-extrabold tracking-[.08em] text-green">
+              <span className="flex shrink-0 items-center gap-1.5 rounded-lg bg-green-tint px-2.5 py-1 font-display text-[15px] font-extrabold tracking-[.08em] text-green">
                 <span className="h-2 w-2 rounded-full bg-green" />
                 CHECKED
               </span>

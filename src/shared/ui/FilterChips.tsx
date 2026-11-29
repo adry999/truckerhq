@@ -12,7 +12,6 @@ export type FilterChipsProps = {
   basePath: string;
   label: string;
   showLabel?: boolean;
-  uppercase?: boolean;
 };
 
 export function FilterChips({
@@ -22,14 +21,13 @@ export function FilterChips({
   basePath,
   label,
   showLabel = false,
-  uppercase = false,
 }: FilterChipsProps) {
   const active = current[param] ?? "All";
 
   return (
     <nav aria-label={label} className="flex items-center gap-2 overflow-x-auto pb-0.5">
       {showLabel && (
-        <span className="w-[92px] shrink-0 font-display text-sm font-bold tracking-[.12em] text-grey">
+        <span className="w-[92px] shrink-0 font-display text-sm font-bold text-grey">
           {label}
         </span>
       )}
@@ -41,8 +39,7 @@ export function FilterChips({
             href={buildFilterHref(basePath, current, param, option)}
             aria-current={isActive ? "page" : undefined}
             className={cx(
-              "flex h-11 shrink-0 items-center rounded-[10px] border-[1.5px] px-3.5 font-display text-base font-extrabold tracking-[.06em]",
-              uppercase && "uppercase",
+              "flex h-11 shrink-0 items-center rounded-[10px] border-[1.5px] px-3.5 font-display text-base font-extrabold",
               isActive
                 ? "border-asphalt bg-asphalt text-offwhite"
                 : "border-border bg-white text-asphalt",

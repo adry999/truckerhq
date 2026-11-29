@@ -39,13 +39,13 @@ export function PricingPage({ lang }: { lang: Locale }) {
               <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl md:text-7xl">
                 {t.h1}
               </h1>
-              <p className="max-w-xl text-lg leading-relaxed text-[#D4D6DA]">{t.intro}</p>
+              <p className="max-w-xl text-lg leading-relaxed text-on-dark">{t.intro}</p>
             </div>
             <div className="grid grid-cols-3 gap-3.5 rounded-[10px] border-[1.5px] border-white/30 p-6">
               {t.facts.map((f) => (
                 <div key={f.label}>
                   <div className="font-display text-3xl font-extrabold text-amber">{f.value}</div>
-                  <div className="text-sm text-[#DCE6E0]">{f.label}</div>
+                  <div className="text-sm text-on-green-muted">{f.label}</div>
                 </div>
               ))}
             </div>
@@ -60,15 +60,11 @@ export function PricingPage({ lang }: { lang: Locale }) {
         {fallback ? (
           <section className="mx-auto flex w-full max-w-6xl flex-col gap-7 px-4 py-14 sm:px-6 md:py-24">
             <h2 className="font-display text-4xl font-extrabold md:text-5xl">{t.hireHeading}</h2>
-            <p className="max-w-2xl text-lg leading-relaxed text-[#4B5058]">{t.hireIntro}</p>
+            <p className="max-w-2xl text-lg leading-relaxed text-ink-2">{t.hireIntro}</p>
             <div className="grid gap-4 md:grid-cols-2">
               {[fallback.jobPost, fallback.full].map((plan) => (
                 <div key={plan.name} className="flex flex-col gap-3.5 rounded-[10px] border-[1.5px] border-border bg-white p-6">
                   <div className="font-display text-4xl font-extrabold uppercase">{plan.name}</div>
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="font-display text-5xl font-extrabold">$XXX</span>
-                    <span className="text-[15px] text-[#4B5058]">{plan.unit}</span>
-                  </div>
                   <ul className="flex flex-1 flex-col gap-2.5">
                     {plan.items.map((it) => (
                       <li key={it} className="flex gap-2.5 text-[15px] leading-snug">

@@ -6,7 +6,7 @@ export function DispatchEquipment({ c }: { c: DispatchCopy }) {
     <section className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-14 sm:px-6 md:py-20">
       <div className="flex flex-col gap-2">
         <h2 className="font-display text-3xl font-extrabold md:text-4xl">{c.equipmentHeading}</h2>
-        <p className="max-w-2xl text-[17px] leading-relaxed text-[#4B5058]">{c.equipmentSub}</p>
+        <p className="max-w-2xl text-[17px] leading-relaxed text-ink-2">{c.equipmentSub}</p>
       </div>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {c.equipment.map((e) => (

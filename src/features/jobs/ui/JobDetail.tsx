@@ -36,7 +36,7 @@ export function JobDetail({ job, carrier }: { job: Job; carrier?: JobCarrier }) 
           <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.92] sm:text-6xl md:text-7xl">
             {job.title}
           </h1>
-          <div className="text-[17px] text-[#D4D6DA]">
+          <div className="text-[17px] text-on-dark">
             {job.company} · {job.loc} · Posted {job.posted.toLowerCase()}
           </div>
         </div>
@@ -50,7 +50,7 @@ export function JobDetail({ job, carrier }: { job: Job; carrier?: JobCarrier }) 
           </Notice>
           <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-border bg-white sm:grid-cols-3">
             {facts.map(([k, v, c]) => (
-              <div key={k} className="flex flex-col gap-1 border-b border-r border-[#ECEDEA] p-5">
+              <div key={k} className="flex flex-col gap-1 border-b border-r border-divider p-5">
                 <span className="font-display text-sm font-bold tracking-[.12em] text-grey">
                   {k}
                 </span>
@@ -95,7 +95,7 @@ export function JobDetail({ job, carrier }: { job: Job; carrier?: JobCarrier }) 
                   ABOUT THE CARRIER
                 </span>
                 <span className="text-lg font-bold">{carrier.name}</span>
-                <span className="text-sm text-[#4B5058]">
+                <span className="text-sm text-ink-2">
                   DOT {carrier.dot} · {carrier.trucks} trucks · Health Score {score}
                 </span>
               </div>
@@ -109,7 +109,7 @@ export function JobDetail({ job, carrier }: { job: Job; carrier?: JobCarrier }) 
         <aside className="h-fit overflow-hidden rounded-[10px] border-2 border-asphalt bg-white md:sticky md:top-24">
           <div className="flex items-baseline justify-between gap-3 bg-asphalt px-5 py-[18px] text-offwhite">
             <span className="font-display text-2xl font-extrabold uppercase">Apply now</span>
-            <span className="text-[13px] text-[#AEB2B8]">2 minutes</span>
+            <span className="text-[13px] text-on-dark-muted">2 minutes</span>
           </div>
           <ApplyForm jobSlug={job.slug} />
         </aside>

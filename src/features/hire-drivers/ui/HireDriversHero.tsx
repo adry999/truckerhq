@@ -23,7 +23,7 @@ export function HireDriversHero() {
           <br />
           <span className="text-amber">A parked truck makes no money.</span>
         </h1>
-        <p className="max-w-xl text-lg leading-relaxed text-[#D4D6DA] md:text-xl">
+        <p className="max-w-xl text-lg leading-relaxed text-on-dark md:text-xl">
           Post a driver job and get checked CDL drivers calling you. English
           and Russian-speaking drivers, solo and team.
         </p>

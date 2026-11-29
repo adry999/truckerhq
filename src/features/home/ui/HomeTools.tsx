@@ -29,9 +29,9 @@ export function HomeTools({ c }: { c: HomeCopy }) {
               className="flex min-h-[190px] flex-col gap-2.5 rounded-lg border-[1.5px] border-border bg-offwhite p-5 hover:border-green"
             >
               <div className="font-display text-[28px] font-extrabold uppercase leading-none">{t.name}</div>
-              <div className="flex-1 text-[15px] leading-snug text-[#4B5058]">{t.desc}</div>
+              <div className="flex-1 text-[15px] leading-snug text-ink-2">{t.desc}</div>
               {t.hasScore && (
-                <span className="flex w-fit items-center gap-1.5 rounded-full border border-border bg-white py-0 pl-1 pr-2.5 text-xs font-semibold text-[#3F444B]">
+                <span className="flex w-fit items-center gap-1.5 rounded-full border border-border bg-white py-0 pl-1 pr-2.5 text-xs font-semibold text-ink-3">
                   <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full bg-green font-display text-[13px] font-extrabold text-offwhite">
                     86
                   </span>

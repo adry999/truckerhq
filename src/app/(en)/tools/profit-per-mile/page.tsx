@@ -36,7 +36,7 @@ export default function ProfitCalculatorPage() {
             <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl md:text-7xl">
               Profit per mile
             </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-[#D4D6DA]">
+            <p className="max-w-xl text-lg leading-relaxed text-on-dark">
               Put in the load and your costs. See what you really make, and the
               lowest rate you should take.
             </p>

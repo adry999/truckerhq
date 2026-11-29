@@ -27,7 +27,7 @@ export function HomeHero({ c }: { c: HomeCopy }) {
         <h1 className="max-w-3xl font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl md:text-7xl lg:text-8xl">
           {c.h1}
         </h1>
-        <p className="max-w-xl text-lg leading-relaxed text-[#D4D6DA] md:text-xl">{c.heroBody}</p>
+        <p className="max-w-xl text-lg leading-relaxed text-on-dark md:text-xl">{c.heroBody}</p>
 
         <form
           action="/tools/carrier-lookup/search"
@@ -59,10 +59,10 @@ export function HomeHero({ c }: { c: HomeCopy }) {
           href="/tools/carrier-lookup"
           className="flex max-w-3xl flex-wrap items-center gap-2 rounded-md border border-white/16 bg-white/7 px-4 py-3 text-offwhite hover:border-amber"
         >
-          <span className="text-[13px] text-[#AEB2B8]">{c.lastCheckedLabel}</span>
+          <span className="text-[13px] text-on-dark-muted">{c.lastCheckedLabel}</span>
           <span className="text-[15px] font-semibold">Carpathian Freight</span>
-          <span className="text-sm tabular-nums text-[#C9CBCF]">{c.carrierStatusLine}</span>
-          <span className="ml-auto flex items-center gap-2 text-[13px] text-[#C9CBCF]">
+          <span className="text-sm tabular-nums text-on-dark-soft">{c.carrierStatusLine}</span>
+          <span className="ml-auto flex items-center gap-2 text-[13px] text-on-dark-soft">
             <span className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-green font-display text-base font-extrabold text-offwhite">
               86
             </span>
