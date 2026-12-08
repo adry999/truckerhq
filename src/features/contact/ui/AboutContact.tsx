@@ -10,7 +10,7 @@ export function AboutContact() {
             <h2 className="font-display text-4xl font-extrabold md:text-5xl">
               Contact
             </h2>
-            <p className="max-w-md text-lg leading-relaxed text-[#3F444B]">
+            <p className="max-w-md text-lg leading-relaxed text-ink-3">
               Call, text or message us. Dispatch is answered 24/7.
             </p>
           </div>
@@ -33,12 +33,6 @@ export function AboutContact() {
           </div>
           <div className="flex flex-col gap-3">
             <div className="flex flex-col gap-0.5">
-              <span className="text-base font-semibold">
-                Street address
-              </span>
-              <span className="text-base text-[#3F444B]">
-                City, ST 00000
-              </span>
               <span className="text-sm text-grey">
                 Office Mon–Fri 9–6 CT. Dispatch line open 24/7.
               </span>

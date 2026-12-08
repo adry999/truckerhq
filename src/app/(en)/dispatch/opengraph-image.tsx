@@ -9,7 +9,7 @@ export default function OpengraphImage() {
     kicker: "Truck Dispatch · 24/7",
     heading: "One flat price. No percentage.",
     headingSize: 116,
-    paragraph: "$XXX per truck per week. Dispatchers on every US time zone.",
-    big: "$XXX / week",
+    paragraph: "Dispatchers on every US time zone.",
+    big: "Flat weekly truck dispatch.",
   });
 }

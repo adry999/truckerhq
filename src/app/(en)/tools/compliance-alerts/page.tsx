@@ -22,7 +22,7 @@ export default function ComplianceAlertsPage() {
 
         <section className="bg-asphalt text-offwhite">
           <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 sm:px-6 md:py-16">
-            <div className="flex flex-wrap gap-2 text-sm text-[#AEB2B8]">
+            <div className="flex flex-wrap gap-2 text-sm text-on-dark-muted">
               <a href="/tools" className="text-offwhite">Tools</a>
               <span>/</span>
               <span>Compliance Alerts</span>
@@ -30,7 +30,7 @@ export default function ComplianceAlertsPage() {
             <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl md:text-7xl">
               Know before the broker does
             </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-[#D4D6DA]">
+            <p className="max-w-xl text-lg leading-relaxed text-on-dark">
               We check your FMCSA record every day. If your authority, insurance
               filing or safety status changes, you get a text the same day.
               Free, in English or Russian.

@@ -34,7 +34,7 @@ export default function StatusPage({
             <h1 className={headingClassName}>{heading}</h1>
           </div>
 
-          <p className="mt-7 max-w-md text-lg leading-relaxed text-[#D4D6DA]">
+          <p className="mt-7 max-w-md text-lg leading-relaxed text-on-dark">
             {body}
           </p>
 

@@ -11,7 +11,7 @@ export function ServiceHero({ page }: { page: ServicePage }) {
         <h1 className="max-w-4xl font-display text-5xl font-extrabold uppercase leading-[0.92] sm:text-6xl md:text-7xl">
           {page.h1}
         </h1>
-        <p className="max-w-2xl text-lg leading-relaxed text-[#D4D6DA] md:text-xl">{page.intro}</p>
+        <p className="max-w-2xl text-lg leading-relaxed text-on-dark md:text-xl">{page.intro}</p>
         <ButtonRow>
           <Button href="/dispatch/start" size="lg">
             Start dispatch

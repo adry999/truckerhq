@@ -27,7 +27,7 @@ export default function ComplianceAlertsRuPage() {
       <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">
         <section className="bg-asphalt text-offwhite">
           <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 sm:px-6 md:py-16">
-            <div className="flex flex-wrap gap-2 text-sm text-[#AEB2B8]">
+            <div className="flex flex-wrap gap-2 text-sm text-on-dark-muted">
               <Link href="/ru/tools" className="text-offwhite">Инструменты</Link>
               <span>/</span>
               <span>Уведомления о комплаенсе</span>
@@ -35,7 +35,7 @@ export default function ComplianceAlertsRuPage() {
             <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl md:text-7xl">
               Узнайте раньше брокера
             </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-[#D4D6DA]">
+            <p className="max-w-xl text-lg leading-relaxed text-on-dark">
               Каждый день мы проверяем вашу запись в FMCSA. Если меняется
               авторизация, страховая подача (filing) или safety-статус, вы
               получаете SMS в тот же день. Бесплатно, по-русски или по-английски.

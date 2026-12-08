@@ -43,7 +43,7 @@ export default function ConsentBanner({
       className="fixed inset-x-0 bottom-0 z-50 border-t border-white/15 bg-asphalt text-offwhite"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p className="text-sm leading-relaxed text-[#D4D6DA]">
+        <p className="text-sm leading-relaxed text-on-dark">
           {t.text}{" "}
           <a href="/privacy" className="text-amber underline">
             {t.privacy}

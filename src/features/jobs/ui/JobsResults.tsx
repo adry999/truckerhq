@@ -47,7 +47,6 @@ export function JobsResultsView({
           basePath={c.basePath}
           label={c.jobTypeLabel}
           showLabel
-          uppercase
         />
         <FilterChips
           param="equip"
@@ -56,7 +55,6 @@ export function JobsResultsView({
           basePath={c.basePath}
           label={c.equipmentLabel}
           showLabel
-          uppercase
         />
       </div>
 

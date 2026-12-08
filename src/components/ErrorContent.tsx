@@ -36,7 +36,7 @@ export default function ErrorContent({ lang = "EN", digest, retry }: ErrorConten
       </div>
 
       {digest && (
-        <p className="mt-6 text-xs text-[#8A8F98]">{c.refPrefix}{digest}</p>
+        <p className="mt-6 text-xs text-faint">{c.refPrefix}{digest}</p>
       )}
     </StatusPage>
   );

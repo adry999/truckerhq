@@ -10,7 +10,7 @@ export function DispatchPricing({ c }: { c: DispatchCopy }) {
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-14 sm:px-6 md:py-24">
         <div className="flex flex-col gap-2">
           <h2 className="font-display text-4xl font-extrabold md:text-5xl">{c.pricingHeading}</h2>
-          <p className="max-w-2xl text-lg leading-relaxed text-[#4B5058]">{c.pricingSub}</p>
+          <p className="max-w-2xl text-lg leading-relaxed text-ink-2">{c.pricingSub}</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {c.packages.map((p) => (
@@ -45,12 +45,6 @@ export function DispatchPricing({ c }: { c: DispatchCopy }) {
                   )}
                 </div>
                 <div className="font-display text-[34px] font-extrabold uppercase leading-[0.95]">{p.name}</div>
-                <div className="flex flex-wrap items-baseline gap-x-1.5">
-                  <span className="font-display text-5xl font-extrabold xl:text-[44px]">$XXX</span>
-                  <span className={cx("whitespace-nowrap text-sm", p.featured ? "text-on-green-muted" : "text-ink-2")}>
-                    {p.unit}
-                  </span>
-                </div>
                 <div className={cx("text-[15px] leading-snug", p.featured ? "text-on-green-muted" : "text-ink-2")}>
                   {p.desc}
                 </div>

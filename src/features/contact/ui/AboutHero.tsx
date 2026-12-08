@@ -8,15 +8,10 @@ export function AboutHero() {
           <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.95] sm:text-6xl">
             A small team that knows trucking
           </h1>
-          <p className="max-w-lg text-lg leading-relaxed text-[#D4D6DA]">
-            Trucker HQ started in 20XX in City, ST. [Two or three sentences
-            in your own words: who started it, why, and who you work with
-            today.]
-          </p>
           <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-t-2 border-white/16 pt-5">
             {FACTS.map((f) => (
               <div key={f.label} className="flex flex-col gap-0.5">
-                <span className="text-[13px] text-[#AEB2B8]">{f.label}</span>
+                <span className="text-[13px] text-on-dark-muted">{f.label}</span>
                 <span className="text-base font-semibold">{f.value}</span>
               </div>
             ))}
