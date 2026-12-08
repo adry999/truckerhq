@@ -10,8 +10,7 @@ Read this first, from your phone or from the cloud. The lead (`Cloud code`) upda
 |---|---|---|---|
 | nothing in progress | | | |
 
-**Waiting on the owner:**
-- `HALLMARK-AUDIT.md` (the audit behind #32) and a `graphify-out/` line in `.gitignore` sit uncommitted in the local `main` checkout. Decide: commit them (the audit goes to `docs/`) or delete them.
+**Waiting on the owner:** nothing at the moment.
 
 **Merged recently (2026-12-09):**
 - #31, the visual UI/UX audit (`dd8ec70`)
