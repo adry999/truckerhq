@@ -40,7 +40,7 @@ export function JobDetail({ job, carrier }: { job: Job; carrier?: JobCarrier }) 
           <div className="text-[17px] text-[#D4D6DA]">
             {job.company} · {job.loc} · Posted {job.posted.toLowerCase()}
           </div>
-          <Button href="#apply" size="lg" className="sm:w-fit lg:hidden">
+          <Button href="#apply" size="lg" className="sm:w-fit md:hidden">
             Apply now
           </Button>
         </div>
