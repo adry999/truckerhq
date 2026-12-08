@@ -24,10 +24,16 @@ export function GuideArticle({ guide }: { guide: Guide }) {
       </h1>
 
       <div className="flex flex-wrap items-center gap-3">
-        <div className="h-11 w-11 shrink-0 rounded-full bg-border" />
+        {guide.author && <div className="h-11 w-11 shrink-0 rounded-full bg-border" />}
         <div className="flex flex-col gap-0.5">
           <span className="text-[15px] font-bold">
-            {guide.author} <span className="font-normal text-grey">· Trucker HQ dispatch</span>
+            {guide.author ? (
+              <>
+                {guide.author} <span className="font-normal text-grey">· Trucker HQ dispatch</span>
+              </>
+            ) : (
+              "Trucker HQ dispatch"
+            )}
           </span>
           <span className="text-sm text-grey">
             {guide.minutes} min read · {updatedLabel(guide.date)}

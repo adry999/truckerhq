@@ -10,7 +10,7 @@ export function DispatchCta({ c }: { c: DispatchCopy }) {
           <div className="flex max-w-xl flex-col gap-3">
             <div className="font-display text-[15px] font-bold tracking-[.16em] text-amber-on-green">{c.ctaEyebrow}</div>
             <h2 className="font-display text-5xl font-extrabold leading-[0.95] md:text-6xl">{c.ctaHeading}</h2>
-            <p className="text-lg leading-relaxed text-[#E3EAE6]">{c.ctaBody}</p>
+            <p className="text-lg leading-relaxed text-on-green">{c.ctaBody}</p>
           </div>
           <div className="flex min-w-[280px] flex-col gap-3">
             <Link

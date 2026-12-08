@@ -20,7 +20,7 @@ type Common = {
 /** Button classes for elements that cannot be a `Button`, such as `CallLink` anchors. */
 export function buttonClass({ variant = "primary", size = "md", className }: Common = {}) {
   return cx(
-    "inline-flex items-center justify-center rounded-xl px-6 font-display font-extrabold uppercase tracking-[.05em]",
+    "inline-flex items-center justify-center rounded-xl px-6 font-display font-extrabold",
     "disabled:cursor-not-allowed disabled:opacity-60",
     SIZES[size],
     VARIANTS[variant],

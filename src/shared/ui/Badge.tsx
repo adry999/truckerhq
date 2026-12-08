@@ -21,7 +21,7 @@ export function Badge({
   return (
     <span
       className={cx(
-        "flex w-fit items-center gap-1.5 rounded-lg px-2.5 py-1 font-display text-[15px] font-extrabold tracking-[.08em]",
+        "flex w-fit items-center gap-1.5 rounded-lg px-2.5 py-1 font-display text-[15px] font-extrabold",
         VARIANTS[variant],
         className,
       )}

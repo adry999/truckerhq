@@ -14,10 +14,6 @@ export function HomePricing({ c }: { c: HomeCopy }) {
             <br />
             {c.pricingHeadingLine2}
           </h2>
-          <div className="flex items-baseline gap-2.5">
-            <span className="font-display text-6xl font-extrabold text-amber md:text-8xl">$XXX</span>
-            <span className="text-lg text-on-dark-soft">{c.pricingUnit}</span>
-          </div>
           <p className="max-w-lg text-lg leading-relaxed text-on-dark">{c.pricingBody}</p>
           <ButtonRow className="mt-2">
             <Button href={c.pricingCtaHref} size="lg">
@@ -38,10 +34,6 @@ export function HomePricing({ c }: { c: HomeCopy }) {
             <div className="flex items-baseline justify-between gap-3 border-b border-white/25 pb-4">
               <span className="text-base">{c.example8Label}</span>
               <span className="font-display text-4xl font-extrabold tabular-nums">$640</span>
-            </div>
-            <div className="flex items-baseline justify-between gap-3">
-              <span className="text-base font-bold">Trucker HQ</span>
-              <span className="font-display text-4xl font-extrabold text-amber">$XXX</span>
             </div>
             <div className="text-sm leading-relaxed text-on-green-muted">{c.exampleFooter}</div>
           </div>

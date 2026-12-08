@@ -23,7 +23,7 @@ export default async function OpengraphImage({
     kicker: guide ? `Guide · ${guide.minutes} min read` : "Guide",
     heading: guide?.title ?? "Trucking guide",
     headingSize: 100,
-    paragraph: guide ? `By ${guide.author}, Trucker HQ dispatch` : "",
+    paragraph: guide?.author ? `By ${guide.author}, Trucker HQ dispatch` : "",
     big: "Free guide",
     shield: true,
     shieldOpacity: 0.9,

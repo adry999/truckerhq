@@ -12,7 +12,7 @@ const TONE: Record<VerdictKey, string> = {
 
 const VERDICT_BADGE: Record<VerdictKey, { badge: string; dot: string }> = {
   good: { badge: "bg-green-tint text-green", dot: "bg-green" },
-  thin: { badge: "bg-[#FFF1CC] text-[#7A5300]", dot: "bg-amber" },
+  thin: { badge: "bg-amber-soft text-[#7A5300]", dot: "bg-amber" },
   losing: { badge: "bg-[#FBE9E7] text-red", dot: "bg-red" },
 };
 
@@ -38,7 +38,7 @@ export function ProfitResults({ result, lang = "EN" }: { result: ProfitResult; l
     { label: t.segments.fuel, amount: result.fuel, color: "bg-input-border" },
     { label: t.segments.maintenance, amount: result.maintenance, color: "bg-grey" },
     { label: t.segments.tolls, amount: result.tolls, color: "bg-ink-2" },
-    { label: t.segments.fixed, amount: result.fixed, color: "bg-[#C9CBCF]" },
+    { label: t.segments.fixed, amount: result.fixed, color: "bg-on-dark-soft" },
     { label: t.segments.profit, amount: Math.max(0, profit), color: "bg-amber" },
   ];
 
@@ -108,11 +108,11 @@ export function ProfitResults({ result, lang = "EN" }: { result: ProfitResult; l
           </div>
           <div className="flex flex-wrap items-baseline gap-2.5 tabular-nums">
             <span className="font-display text-4xl font-extrabold">{money(totalCost)}</span>
-            <span className="text-[15px] text-[#DCE6E0]">
+            <span className="text-[15px] text-on-green-muted">
               {t.perLoadedMile("$" + result.breakEvenPerLoadedMile.toFixed(2))}
             </span>
           </div>
-          <div className="text-sm leading-relaxed text-[#DCE6E0]">
+          <div className="text-sm leading-relaxed text-on-green-muted">
             {t.breakEvenNote}
           </div>
         </div>

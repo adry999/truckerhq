@@ -24,7 +24,6 @@ export function GuidesListView({ cat }: { cat: string }) {
         current={cat === "All" ? {} : { cat }}
         basePath="/guides"
         label="Guide categories"
-        uppercase
       />
 
       {featured && (
@@ -42,7 +41,7 @@ export function GuidesListView({ cat }: { cat: string }) {
             </div>
             <h2 className="font-display text-3xl font-extrabold leading-tight md:text-4xl">{featured.title}</h2>
             <p className="text-base leading-relaxed text-ink-3">{FEATURED_SUMMARY}</p>
-            <span className="text-sm text-grey">By {featured.author}</span>
+            {featured.author && <span className="text-sm text-grey">By {featured.author}</span>}
           </div>
         </Link>
       )}

@@ -35,7 +35,7 @@ export function CityJobsView({
     <>
       <section className="bg-asphalt text-offwhite">
         <div className="mx-auto flex max-w-6xl flex-col gap-[18px] px-4 py-10 sm:px-6 md:py-20">
-          <div className="flex flex-wrap gap-2 text-sm text-[#AEB2B8]">
+          <div className="flex flex-wrap gap-2 text-sm text-on-dark-muted">
             <Link href="/jobs" className="text-offwhite">
               CDL jobs
             </Link>
@@ -47,7 +47,7 @@ export function CityJobsView({
           <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl md:text-7xl">
             CDL jobs in {cityName}
           </h1>
-          <p className="max-w-xl text-lg leading-relaxed text-[#D4D6DA]">
+          <p className="max-w-xl text-lg leading-relaxed text-on-dark">
             {heroIntro}
           </p>
           <div className="grid grid-cols-2 gap-x-8 gap-y-5 pt-4 md:grid-cols-4">
@@ -56,7 +56,7 @@ export function CityJobsView({
                 <div className="font-display text-3xl font-extrabold leading-none tabular-nums text-amber sm:text-4xl">
                   {s.big}
                 </div>
-                <div className="text-[15px] leading-snug text-[#D4D6DA]">
+                <div className="text-[15px] leading-snug text-on-dark">
                   {s.small}
                 </div>
               </div>
@@ -75,11 +75,10 @@ export function CityJobsView({
               current={{}}
               basePath={basePath}
               label="Job type"
-              uppercase
             />
           }
         >
-          <UrlFilterChips param="type" options={TYPE_FILTERS} basePath={basePath} label="Job type" uppercase />
+          <UrlFilterChips param="type" options={TYPE_FILTERS} basePath={basePath} label="Job type" />
         </Suspense>
 
         <div className="grid gap-8 md:grid-cols-3">
@@ -101,7 +100,7 @@ export function CityJobsView({
                     <h3 className="font-display text-lg font-extrabold leading-tight">
                       {f.q}
                     </h3>
-                    <p className="text-sm leading-relaxed text-[#4B5058]">
+                    <p className="text-sm leading-relaxed text-ink-2">
                       {f.a}
                     </p>
                   </div>
@@ -120,7 +119,7 @@ export function CityJobsView({
                   <Link
                     key={c.name}
                     href={`/tools/carrier-lookup/search?q=${encodeURIComponent(c.name)}`}
-                    className="flex items-center justify-between gap-3 border-t border-[#ECEDEA] pt-3 first:border-t-0 first:pt-0 hover:opacity-80"
+                    className="flex items-center justify-between gap-3 border-t border-divider pt-3 first:border-t-0 first:pt-0 hover:opacity-80"
                   >
                     <span className="flex items-center gap-2.5">
                       <span
@@ -176,7 +175,7 @@ export function CityJobsView({
                 <span className="font-display text-2xl font-extrabold uppercase leading-none">
                   Hiring drivers in {cityName}?
                 </span>
-                <span className="text-[15px] leading-relaxed text-[#E3EAE6]">
+                <span className="text-[15px] leading-relaxed text-on-green">
                   Post a job and reach local CDL drivers.
                 </span>
                 <Link

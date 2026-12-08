@@ -1,6 +1,7 @@
 import type { HomeCopy } from "@/features/home/data/home-copy";
 
 export function HomeTeam({ c }: { c: HomeCopy }) {
+  if (c.team.length === 0) return null;
   return (
     <section className="mx-auto flex w-full max-w-6xl flex-col gap-7 px-4 py-14 sm:px-6 md:py-24">
       <div className="flex max-w-xl flex-col gap-2.5">
