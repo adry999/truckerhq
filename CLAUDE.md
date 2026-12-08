@@ -33,19 +33,19 @@ Domeniu planificat truckerhq.us. Hosting: Hostinger Node.js în spatele Cloudfla
 - Înainte de a raporta „gata”: rulează comenzile de verificare de mai sus.
 
 ## Sesiuni și lucru de pe telefon
-Proprietarul lucrează des de pe telefon, iar o sesiune din cloud nu vede nimic din ce e doar pe PC. Tot ce contează trebuie deci să fie pe GitHub.
+Lead-ul este **`[TruckerHQ] - Cloud code`**. PC-ul are RAM puțin, iar proprietarul lucrează des de pe telefon. Sesiunile locale se deschid doar pentru pași care cer PC-ul. Regula completă: `~/.claude/rules/sesiuni-lead.md`.
 
-| Sesiune | Rol |
-|---|---|
-| `[TruckerHQ] - Local code` | lead: primește cererile, decide, face review și merge pe rând |
-| `[TruckerHQ] - Local UI UX` | tot designul aplicației (UI, tokenuri, layout) |
-| `[TruckerHQ] - Cloud code` | sarcini de sine stătătoare; merge și cu PC-ul oprit; poate folosi subagenți |
+| Sesiune | Unde | Rol |
+|---|---|---|
+| `[TruckerHQ] - Cloud code` | cloud | lead: sesiunea implicită pentru proprietar; scrie codul, folosește subagenți, face review și merge pe rând cu CI verde |
+| `[TruckerHQ] - Local code` | PC, la nevoie | doar pași care cer PC-ul: `.env` și secrete, CLI-uri logate (Supabase, Cloudflare, Hostinger), `../assets`, verificare în browser, deploy |
+| `[TruckerHQ] - Local UI UX` | PC, la nevoie | design cu preview și verificare vizuală locală |
 
-- Totul trece prin lead. Executanții nu-l întreabă pe proprietar: întrebările și blocajele merg la lead. O sesiune din cloud nu poate trimite mesaje: deschide un PR draft cu secțiunea „Întrebări pentru lead” și se oprește.
-- Executanții nu fac merge, release sau deploy și nu modifică `CLAUDE.md` sau `docs/STATUS.md`.
-- Nimic important nu rămâne doar pe PC: fiecare lucrare stă pe un branch împins pe GitHub (WIP comis și împins des), iar deciziile și regulile stau în repo, nu în memoria locală.
-- `docs/STATUS.md` e starea curentă: ce e unit, ce PR-uri sunt deschise și cine le are, ce așteaptă de la proprietar. Lead-ul îl actualizează la sfârșitul fiecărei lucrări. O sesiune nouă, inclusiv din cloud, îl citește întâi.
-- Cu PC-ul oprit, proprietarul îi dă sarcini direct sesiunii `Cloud code`. Când PC-ul revine, lead-ul face review la PR-uri și merge.
+- O sesiune din cloud nu poate trimite mesaje sesiunilor locale. Puntea este `docs/STATUS.md`. Lead-ul scrie în **„Needs local”** ce trebuie făcut pe PC. Sesiunea locală face exact acel pas, îl marchează ca rezolvat și îi raportează lead-ului prin SendMessage sau prin PR, apoi se închide.
+- Totul trece prin lead. Executanții nu-l întreabă pe proprietar. O sesiune din cloud blocată deschide un PR draft cu secțiunea „Întrebări pentru lead”.
+- Executanții nu fac merge, release sau deploy și nu modifică `CLAUDE.md`.
+- Nimic important nu rămâne doar pe PC: fiecare lucrare stă pe un branch împins pe GitHub (WIP comis și împins des), iar regulile stau în repo.
+- Verificările grele (build, e2e, toate testele) rulează pe CI, nu local.
 - Secretele nu intră în repo. O sesiune din cloud lucrează fără `.env`, deci site-ul rulează pe date de exemplu.
 
 ## Mai mult
