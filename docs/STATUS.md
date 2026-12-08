@@ -1,18 +1,30 @@
 # Project status: where we continue
 
-_Last updated: 2026-12-09 (PR #31 merged, PR #32 in progress, session rules)._
+_Last updated: 2026-12-09 (PR #31 and #32 merged; the lead is now Cloud code)._
 
 ## In progress
 
-The lead updates this section at the end of every piece of work. Read it first, from your phone or from the cloud.
+Read this first, from your phone or from the cloud. The lead (`Cloud code`) updates it at the end of every piece of work.
 
 | What | Who | Where | State |
 |---|---|---|---|
-| PR #32: hide placeholder data, design tokens, labels | `Local UI UX` | branch `hallmark-polish` | rebased on `main` after #31; review fixes and checks in progress; the lead merges it |
+| nothing in progress | | | |
 
-**Waiting on the owner:** nothing at the moment.
+**Waiting on the owner:**
+- `HALLMARK-AUDIT.md` (the audit behind #32) and a `graphify-out/` line in `.gitignore` sit uncommitted in the local `main` checkout. Decide: commit them (the audit goes to `docs/`) or delete them.
 
-**Merged recently:** #31, the visual UI/UX audit, on 2026-12-09 (`dd8ec70`).
+**Merged recently (2026-12-09):**
+- #31, the visual UI/UX audit (`dd8ec70`)
+- #33, session rules (`883b588`)
+- #32, hiding placeholder prices, team and quotes, design tokens, labels (`7cc0255`). Prices were deleted, not switched off; when the real prices arrive, restore them from the history of #32.
+
+## Needs local
+
+Steps that need the PC: `.env`, logged-in CLIs, local files, browser checks, deploy. The lead adds them here. The local session does one, marks it done and reports back.
+
+| Step | Session | Inputs | Done when | State |
+|---|---|---|---|---|
+| Visual check of #32 at 375 px and at desktop width, EN and RU: home pricing, dispatch hero, start wizard aside, guides byline | `Local UI UX` | `main` at `7cc0255` | screenshots look right, or a fix PR is open | open |
 
 ## Decisions
 
