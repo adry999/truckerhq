@@ -120,7 +120,7 @@ const EN: StartWizardCopy = {
   nav: { back: "← Back", next: "Next", submit: "Request my call", sending: "Sending..." },
   genericError: "Something went wrong. Try again, or call us directly.",
   aside: {
-    price: "YOUR PRICE",
+    price: "HOW YOU PAY",
     unit: (n) => `/ week × ${n} truck${n === 1 ? "" : "s"}`,
     note: "Flat, week to week. No percentage and no contract.",
     soFar: "So far",
@@ -247,7 +247,7 @@ const RU: StartWizardCopy = {
   nav: { back: "← Назад", next: "Далее", submit: "Заказать звонок", sending: "Отправляем..." },
   genericError: "Что-то пошло не так. Попробуйте ещё раз или позвоните нам.",
   aside: {
-    price: "ВАША ЦЕНА",
+    price: "КАК ВЫ ПЛАТИТЕ",
     unit: (n) => `/ неделя × ${n} ${trucksRu(n)}`,
     note: "Фиксированная цена, неделя за неделей. Без процента и без контракта.",
     soFar: "Что выбрано",
