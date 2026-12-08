@@ -1,6 +1,18 @@
 # Project status: where we continue
 
-_Last updated: 2026-10-28 (state pages on FMCSA census data)._
+_Last updated: 2026-12-09 (PR #31 merged, PR #32 in progress, session rules)._
+
+## In progress
+
+The lead updates this section at the end of every piece of work. Read it first, from your phone or from the cloud.
+
+| What | Who | Where | State |
+|---|---|---|---|
+| PR #32: hide placeholder data, design tokens, labels | `Local UI UX` | branch `hallmark-polish` | rebased on `main` after #31; review fixes and checks in progress; the lead merges it |
+
+**Waiting on the owner:** nothing at the moment.
+
+**Merged recently:** #31, the visual UI/UX audit, on 2026-12-09 (`dd8ec70`).
 
 ## Decisions
 

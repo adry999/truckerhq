@@ -32,6 +32,22 @@ Domeniu planificat truckerhq.us. Hosting: Hostinger Node.js în spatele Cloudfla
 - Cod modular, componente reutilizabile, fără aspect de cod generat de AI.
 - Înainte de a raporta „gata”: rulează comenzile de verificare de mai sus.
 
+## Sesiuni și lucru de pe telefon
+Proprietarul lucrează des de pe telefon, iar o sesiune din cloud nu vede nimic din ce e doar pe PC. Tot ce contează trebuie deci să fie pe GitHub.
+
+| Sesiune | Rol |
+|---|---|
+| `[TruckerHQ] - Local code` | lead: primește cererile, decide, face review și merge pe rând |
+| `[TruckerHQ] - Local UI UX` | tot designul aplicației (UI, tokenuri, layout) |
+| `[TruckerHQ] - Cloud code` | sarcini de sine stătătoare; merge și cu PC-ul oprit; poate folosi subagenți |
+
+- Totul trece prin lead. Executanții nu-l întreabă pe proprietar: întrebările și blocajele merg la lead. O sesiune din cloud nu poate trimite mesaje: deschide un PR draft cu secțiunea „Întrebări pentru lead” și se oprește.
+- Executanții nu fac merge, release sau deploy și nu modifică `CLAUDE.md` sau `docs/STATUS.md`.
+- Nimic important nu rămâne doar pe PC: fiecare lucrare stă pe un branch împins pe GitHub (WIP comis și împins des), iar deciziile și regulile stau în repo, nu în memoria locală.
+- `docs/STATUS.md` e starea curentă: ce e unit, ce PR-uri sunt deschise și cine le are, ce așteaptă de la proprietar. Lead-ul îl actualizează la sfârșitul fiecărei lucrări. O sesiune nouă, inclusiv din cloud, îl citește întâi.
+- Cu PC-ul oprit, proprietarul îi dă sarcini direct sesiunii `Cloud code`. Când PC-ul revine, lead-ul face review la PR-uri și merge.
+- Secretele nu intră în repo. O sesiune din cloud lucrează fără `.env`, deci site-ul rulează pe date de exemplu.
+
 ## Mai mult
 - `README.md`, `docs/STATUS.md`
 - Unealta internă de leaduri e în `D:\CODE\dispatch-leads`.
