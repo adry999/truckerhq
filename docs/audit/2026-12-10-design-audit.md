@@ -188,7 +188,7 @@ Glosar RU (MK-17):
 
 ## Decizii pentru proprietar
 
-1. **Forma literelor la butoane.** Designul cere majuscule; auditul Hallmark (#32) le-a scos doar din `Button`. Alege una și aplic-o peste tot.
+1. **Forma literelor la butoane.** Designul cere majuscule; auditul Hallmark (#32) le-a scos doar din `Button`. **Decis de proprietar (2026-12-10): majuscule, ca în design** (`uppercase`, `tracking-[.04em]`, radius 10). Se aplică în `buttonClass` și în toate CTA-urile scrise de mână (DS-2, MK-25).
 2. **Mesajul „Price on call”** până există prețuri reale: da sau nu. Alternativa e să publici un preț.
 3. **Texte de consimțământ** (MK-7, PR-8). Juridicul trebuie să aprobe noua formulare.
 4. **Date de exemplu.** Marchează-le clar ca exemplu (joburi, carrieri, hero-ul din home) sau ascunde-le până la lansare.
