@@ -1,6 +1,6 @@
 # Project status: where we continue
 
-_Last updated: 2026-12-09 (PR #31 and #32 merged; the lead is now Cloud code)._
+_Last updated: 2026-12-10 (cross-spawn fix in #36; design audit 2026-12-10 ready on its branch; #32 visual check done)._
 
 ## In progress
 
@@ -8,9 +8,21 @@ Read this first, from your phone or from the cloud. The lead (`Cloud code`) upda
 
 | What | Who | Where | State |
 |---|---|---|---|
-| nothing in progress | | | |
+| `cross-spawn` 7.1.2, the only critical in `npm audit` (lock only) | `Cloud code` | #36 | waiting for CI and merge |
+| UI/UX design audit 2026-12-10: 79 findings, a plan of 6 PRs, 6 owner decisions | `Local UI UX` | branch `docs/design-audit-2026-12-10`, `docs/audit/2026-12-10-design-audit.md` | no PR yet; the lead reviews it |
 
-**Waiting on the owner:** nothing at the moment.
+**Waiting on the owner:** decisions 2 to 6 from the 2026-12-10 design audit:
+2. the "price is given by phone" message;
+3. the consent texts, which need a legal review;
+4. sample data: label it or hide it;
+5. the 10 draft guides;
+6. claims to confirm: no setup fee, 2–5 days, we call within 15 minutes.
+
+Decision 1 is made (2026-12-10): buttons stay uppercase, as in the design. This undoes the part of #32 that removed uppercase from `Button` (audit DS-2, MK-25).
+
+**Next (P0 from the audit):** V-1, the menu button goes off screen at 320 px; DS-1, the focus ring is invisible on asphalt and green backgrounds; MK-1, the placeholder phone number is callable and its calls are not tracked; PR-1, a 5–7 digit MC is looked up as a DOT (`fmcsa.ts`).
+
+**Maintenance:** 8 moderate in `npm audit` (`next` 16.4.3 → 16.5.1, `minimatch`, `@typescript-eslint`) go into the weekly maintenance PR.
 
 **Merged recently (2026-12-09):**
 - #31, the visual UI/UX audit (`dd8ec70`)
@@ -23,7 +35,7 @@ Steps that need the PC: `.env`, logged-in CLIs, local files, browser checks, dep
 
 | Step | Session | Inputs | Done when | State |
 |---|---|---|---|---|
-| Visual check of #32 at 375 px and at desktop width, EN and RU: home pricing, dispatch hero, start wizard aside, guides byline | `Local UI UX` | `main` at `7cc0255` | screenshots look right, or a fix PR is open | open |
+| Visual check of #32 at 375 px and at desktop width, EN and RU: home pricing, dispatch hero, start wizard aside, guides byline | `Local UI UX` | `main` at `7cc0255` | screenshots look right, or a fix PR is open | done 2026-12-10: all four look right |
 
 ## Decisions
 
