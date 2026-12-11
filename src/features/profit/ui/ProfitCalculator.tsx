@@ -8,6 +8,7 @@ import { PROFIT_COPY } from "../data/profit-copy";
 import { EXAMPLE_INPUTS } from "../model/example";
 import { calcProfit, type ProfitInputs } from "../model/profit";
 import { NumberField } from "./NumberField";
+import { ProfitMobileBar } from "./ProfitMobileBar";
 import { ProfitResults } from "./ProfitResults";
 
 type FieldValues = Record<keyof ProfitInputs, string>;
@@ -85,6 +86,13 @@ export function ProfitCalculator({ lang = "EN" }: { lang?: Locale }) {
                     prefix={field.prefix}
                     suffix={text.suffix}
                     note={text.note}
+                    error={
+                      field.key === "mpg" || field.key === "weekMiles"
+                        ? result.missing.includes(field.key)
+                          ? copy.missing[field.key]
+                          : undefined
+                        : undefined
+                    }
                     step={field.step}
                     value={values[field.key]}
                     onChange={(value) => setValues((prev) => ({ ...prev, [field.key]: value }))}
@@ -100,6 +108,7 @@ export function ProfitCalculator({ lang = "EN" }: { lang?: Locale }) {
       </div>
 
       <ProfitResults result={result} lang={lang} />
+      <ProfitMobileBar result={result} lang={lang} />
     </div>
   );
 }

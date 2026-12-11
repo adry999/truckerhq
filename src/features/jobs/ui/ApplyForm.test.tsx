@@ -65,19 +65,19 @@ describe("ApplyForm", () => {
     });
   });
 
-  it("holds submit until the spam check yields a token, then sends it", async () => {
+  it("waits for the spam check on submit, then sends the token", async () => {
     siteKey.value = "site-key";
     const widget = { render: vi.fn(() => "w1"), reset: vi.fn(), remove: vi.fn() };
     vi.stubGlobal("turnstile", widget);
     const fetchMock = vi.fn(async () => new Response("{}", { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);
     render(<ApplyForm jobSlug="acme-otr" />);
-    const submit = screen.getByRole("button", { name: "Send application" });
-    expect(submit).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Send application" })).toBeEnabled();
+    await fillAndSubmit();
+    expect(await screen.findByText("Checking you are human…")).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
     const options = (widget.render.mock.calls[0] as unknown as [HTMLElement, Record<string, (t?: string) => void>])[1];
     act(() => options.callback("tok-9"));
-    expect(submit).toBeEnabled();
-    await fillAndSubmit();
     await screen.findByText("Application sent");
     const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(JSON.parse(init.body as string)).toMatchObject({ turnstileToken: "tok-9" });

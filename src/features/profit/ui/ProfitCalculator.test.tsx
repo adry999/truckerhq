@@ -20,15 +20,15 @@ describe("ProfitCalculator", () => {
 
   it("shows the example profit per mile by default", () => {
     render(<ProfitCalculator />);
-    expect(screen.getByText("$0.78")).toBeInTheDocument();
+    expect(screen.getAllByText("$0.78")).toHaveLength(2);
     expect(screen.getByText("GOOD LOAD")).toBeInTheDocument();
   });
 
   it("updates profit per mile when the rate changes", async () => {
     render(<ProfitCalculator />);
     await setField("Load pay", "4000");
-    expect(screen.getByText("$2.21")).toBeInTheDocument();
-    expect(screen.queryByText("$0.78")).not.toBeInTheDocument();
+    expect(screen.getAllByText("$2.21")).toHaveLength(2);
+    expect(screen.queryAllByText("$0.78")).toHaveLength(0);
   });
 
   it("keeps a cleared field empty while typing and counts it as zero", async () => {
@@ -36,7 +36,7 @@ describe("ProfitCalculator", () => {
     const input = screen.getByLabelText(/^Load pay/);
     await userEvent.clear(input);
     expect(input).toHaveValue(null);
-    expect(screen.getByText("−$1.36")).toBeInTheDocument();
+    expect(screen.getAllByText("−$1.36")).toHaveLength(2);
   });
 
   it("links the field note to its input", () => {
@@ -47,9 +47,23 @@ describe("ProfitCalculator", () => {
   it("flags a losing load and resets to the example", async () => {
     render(<ProfitCalculator />);
     await setField("Load pay", "1000");
-    expect(screen.getByText("−$0.47")).toBeInTheDocument();
+    expect(screen.getAllByText("−$0.47")).toHaveLength(2);
     expect(screen.getByText("LOSING MONEY")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Reset to example" }));
     expect(screen.getByText("GOOD LOAD")).toBeInTheDocument();
+  });
+
+  it("shows no verdict and a message at the field while mpg is empty", async () => {
+    render(<ProfitCalculator />);
+    await userEvent.clear(screen.getByLabelText(/^Fuel economy/));
+    expect(screen.queryByText("GOOD LOAD")).not.toBeInTheDocument();
+    expect(screen.getByText("Enter your mpg to get a verdict.")).toBeInTheDocument();
+    expect(screen.getByLabelText(/^Fuel economy/)).toHaveAccessibleDescription(/Enter your mpg/);
+  });
+
+  it("links the phone bar to the result block", () => {
+    render(<ProfitCalculator />);
+    expect(screen.getByRole("link", { name: "See result" })).toHaveAttribute("href", "#result");
+    expect(document.getElementById("result")).not.toBeNull();
   });
 });

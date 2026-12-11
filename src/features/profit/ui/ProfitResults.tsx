@@ -3,7 +3,7 @@ import { DISPATCH_RATE, MARKET_RATE_HIGH } from "@/shared/config/pricing";
 import { getCopy, type Locale } from "@/shared/i18n/locale";
 import { Card } from "@/shared/ui/Card";
 import { PROFIT_COPY } from "../data/profit-copy";
-import { verdictFor, type ProfitResult, type VerdictKey } from "../model/profit";
+import { verdictOf, type ProfitResult, type VerdictKey } from "../model/profit";
 
 const TONE: Record<VerdictKey, string> = {
   good: "text-[#5FD39B]",
@@ -27,7 +27,7 @@ function money(value: number, decimals = 0) {
 export function ProfitResults({ result, lang = "EN" }: { result: ProfitResult; lang?: Locale }) {
   const { results: t } = getCopy(PROFIT_COPY, lang);
   const { loadPay, profit, perMile, totalCost, totalMiles } = result;
-  const verdict = verdictFor(profit, perMile, totalMiles);
+  const verdict = verdictOf(result);
   const tone = verdict ? TONE[verdict.key] : "text-offwhite";
   const badge = verdict ? VERDICT_BADGE[verdict.key] : null;
 
@@ -54,7 +54,7 @@ export function ProfitResults({ result, lang = "EN" }: { result: ProfitResult; l
   ];
 
   return (
-    <div className="flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
+    <div id="result" className="flex scroll-mt-24 flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
       <div className="overflow-hidden rounded-[10px] bg-asphalt text-offwhite">
         <div className="flex flex-col gap-1.5 px-6 pt-6 pb-5">
           <div className="font-display text-[15px] font-bold tracking-[.14em] text-on-dark-muted">
@@ -62,17 +62,19 @@ export function ProfitResults({ result, lang = "EN" }: { result: ProfitResult; l
           </div>
           <div className={`flex flex-wrap items-baseline gap-3 ${tone}`}>
             <span className="font-display text-8xl font-extrabold tabular-nums">
-              {totalMiles > 0 ? money(perMile, 2) : "—"}
+              {totalMiles > 0 && !result.missing.length ? money(perMile, 2) : "—"}
             </span>
             <span className="font-display text-3xl font-extrabold">{t.perMileUnit}</span>
           </div>
-          {verdict && badge && (
+          {verdict && badge ? (
             <div
               className={`flex w-fit items-center gap-2 rounded-lg px-3 py-1.5 font-display text-[17px] font-extrabold tracking-[.08em] ${badge.badge}`}
             >
               <span className={`h-2 w-2 rounded-full ${badge.dot}`} />
               {t.verdicts[verdict.key]}
             </div>
+          ) : (
+            <div className="font-display text-[17px] font-extrabold tracking-[.08em] text-on-dark-muted">—</div>
           )}
         </div>
         <div className="flex flex-col gap-2 px-6 pb-5">

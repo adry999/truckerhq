@@ -41,8 +41,6 @@ export function GuideArticle({ guide }: { guide: Guide }) {
         </div>
       </div>
 
-      <div className="aspect-video rounded-lg bg-border" />
-
       {body && (hasGuideBody(guide) || isDraftPreview(guide)) ? (
         <GuideBody body={body} draft={body.reviewStatus === "draft"} />
       ) : hasGuideBody(guide) ? (
