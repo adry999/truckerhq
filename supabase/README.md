@@ -37,3 +37,14 @@ sets matching column defaults, then adds `*_language_check` CHECK constraints (`
 `src/server/leads/fields.ts`: english/англ* -> EN, russian/рус* -> RU, unknown driver language -> ANY),
 so clients may keep sending "English", "Русский" etc. Deploy the app change before or together with
 the migration, otherwise an old build inserting "English" hits the CHECK. Safe to rerun.
+
+## First week free
+
+`migrations/20261211000000_free_week.sql` adds `free_week_requests` (the banner claim: MC, phone,
+optional email, language, page, `ref`) and `free_week_details` (company details from the offer email
+link, joined to the claim on `ref`), with CHECKs, RLS and the same `service_role`-only grants as the
+other lead tables. Deploy the app and the migration together: the new routes fail to save (and only
+the team alert keeps the lead) until the tables exist. Safe to rerun.
+
+Repeat claims for one MC are allowed on purpose; `mc_number` holds digits only, so they group cleanly:
+`select mc_number, count(*) from public.free_week_requests group by 1 having count(*) > 1;`

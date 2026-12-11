@@ -5,6 +5,7 @@ import {
   requiredText,
   usPhone,
   optionalUsPhone,
+  optionalEmail,
   textList,
   dotNumber,
   withChecks,
@@ -55,6 +56,16 @@ describe("optionalUsPhone", () => {
     expect(optionalUsPhone().parse("")).toBe("");
     expect(optionalUsPhone().parse("312-555-0123")).toBe("+13125550123");
     expect(optionalUsPhone().safeParse("12").success).toBe(false);
+  });
+});
+
+describe("optionalEmail", () => {
+  it("allows empty, lowercases valid, rejects invalid", () => {
+    expect(optionalEmail().parse("")).toBe("");
+    expect(optionalEmail().parse("Ivan@Example.com")).toBe("ivan@example.com");
+    expect(optionalEmail().safeParse("ivan@").error?.issues[0]?.message).toBe(
+      "Enter a valid email address",
+    );
   });
 });
 
