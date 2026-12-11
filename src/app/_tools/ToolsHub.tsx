@@ -5,6 +5,7 @@ import { STATE_DIRECTORY } from "@/features/carriers";
 import { cx } from "@/shared/ui/cx";
 import { getCopy, type Locale } from "@/shared/i18n/locale";
 import { TOOLS_HUB_COPY } from "./tools-hub-copy";
+import { Badge } from "@/shared/ui/Badge";
 
 function Arrow({ size, className }: { size: number; className?: string }) {
   return (
@@ -39,9 +40,9 @@ export function ToolsHub({ lang }: { lang: Locale }) {
       <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">
         <section className="bg-asphalt text-offwhite">
           <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-12 sm:px-6 md:py-20">
-            <span className="flex h-7 w-fit items-center rounded-md bg-amber px-2.5 font-display text-[15px] font-extrabold tracking-[.08em] text-asphalt">
+            <Badge variant="solid" className="tracking-[.08em]">
               {t.badge}
-            </span>
+            </Badge>
             <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl md:text-7xl">
               {t.h1}
             </h1>

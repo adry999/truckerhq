@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { buttonClass } from "@/shared/ui/Button";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 
 export function FeaturedGuideBody() {
   return (
@@ -23,9 +24,9 @@ export function FeaturedGuideBody() {
         </p>
 
         <div className="flex flex-col gap-2 rounded-lg bg-asphalt p-6 text-offwhite">
-          <span className="font-display text-sm font-bold tracking-[.12em] text-amber">
+          <Eyebrow tone="amber" as="span">
             EXAMPLE MONTH
-          </span>
+          </Eyebrow>
           <p className="text-base leading-relaxed text-on-dark">
             Truck payment $2,400 · Insurance $1,300 · Fuel $7,200 ·
             Maintenance and tires $1,500 · Tolls, permits, ELD, phone $900

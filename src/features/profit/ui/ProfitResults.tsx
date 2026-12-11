@@ -4,6 +4,7 @@ import { getCopy, type Locale } from "@/shared/i18n/locale";
 import { Card } from "@/shared/ui/Card";
 import { PROFIT_COPY } from "../data/profit-copy";
 import { verdictOf, type ProfitResult, type VerdictKey } from "../model/profit";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 
 const TONE: Record<VerdictKey, string> = {
   good: "text-good-on-dark",
@@ -57,9 +58,9 @@ export function ProfitResults({ result, lang = "EN" }: { result: ProfitResult; l
     <div id="result" className="flex scroll-mt-24 flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
       <div className="overflow-hidden rounded-[10px] bg-asphalt text-offwhite">
         <div className="flex flex-col gap-1.5 px-6 pt-6 pb-5">
-          <div className="font-display text-[15px] font-bold tracking-[.14em] text-on-dark-muted">
+          <Eyebrow tone="onDarkMuted">
             {t.eyebrow}
-          </div>
+          </Eyebrow>
           <div className={`flex flex-wrap items-baseline gap-3 ${tone}`}>
             <span className="font-display text-8xl font-extrabold tabular-nums">
               {totalMiles > 0 && !result.missing.length ? money(perMile, 2) : "—"}
@@ -106,9 +107,9 @@ export function ProfitResults({ result, lang = "EN" }: { result: ProfitResult; l
           ))}
         </div>
         <div className="flex flex-col gap-1 bg-green px-6 py-5">
-          <div className="font-display text-[15px] font-bold tracking-[.14em] text-amber-on-green">
+          <Eyebrow tone="amberOnGreen">
             {t.breakEvenEyebrow}
-          </div>
+          </Eyebrow>
           <div className="flex flex-wrap items-baseline gap-2.5 tabular-nums">
             <span className="font-display text-4xl font-extrabold">{money(totalCost)}</span>
             <span className="text-[15px] text-on-green-muted">
