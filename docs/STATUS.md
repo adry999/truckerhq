@@ -1,6 +1,6 @@
 # Project status: where we continue
 
-_Last updated: 2026-12-11 (Dependabot round merged; audit PR 1 open as #48)._
+_Last updated: 2026-12-11 (audit PRs 1, 2, 3 and 5 merged; free week offer #63 and lead admin #64 open)._
 
 ## In progress
 
@@ -8,26 +8,39 @@ Read this first, from your phone or from the cloud. The lead (`Cloud code`) upda
 
 | What | Who | Where | State |
 |---|---|---|---|
-| UI/UX design audit 2026-12-10: 79 findings, a plan of 6 PRs, 6 owner decisions | `Local UI UX` (archived) | branch `docs/design-audit-2026-12-10`, `docs/audit/2026-12-10-design-audit.md` | report not merged into `main` yet |
-| Audit PR 1: mobile and a11y blockers (V-1, V-2/MK-13, DS-1, DS-3–7, DS-12, DS-17, DS-18, MK-19, MK-20) | `Cloud code` | #48 (draft) | CI green; waiting for the owner's go to merge |
+| "1 week free" offer: scroll banner, claim form, auto email asking for company details, details form, Telegram + email alerts, tables `free_week_requests` / `free_week_details` | `Cloud code` | #63 (draft) | CI green; waiting for the owner to approve the EN/RU offer and email copy and the consent line |
+| Lead admin at `/admin`: password login, signed session cookie, lead list and detail, REPEAT MC flag; 404 while not configured | `Cloud code` | #64 (draft, on top of #63) | CI running; merges after #63 |
+| UI/UX design audit 2026-12-10 report | `Local UI UX` (archived) | branch `docs/design-audit-2026-12-10` | report not merged into `main`; PR 4 (RU parity) skipped by the owner; PR 6 (new features) not started |
 | TypeScript 7 | Dependabot | #44 | red: `typescript-eslint` does not support TS 7 yet; left open |
 
-**Waiting on the owner:** decisions 2 to 6 from the 2026-12-10 design audit:
-2. the "price is given by phone" message;
-3. the consent texts, which need a legal review;
-4. sample data: label it or hide it;
-5. the 10 draft guides;
-6. claims to confirm: no setup fee, 2–5 days, we call within 15 minutes.
+**Owner decisions (2026-12-11):**
+1. Buttons stay uppercase (one system, `buttonClass`).
+2. Price is published: **3% of each load's rate-con gross**, no minimum or cap, against the usual 6–8%. Starter MC, Owner-Operator and Fleet are all 3%; Web & Brand stays one-time; week to week, one week notice; one invoice per week. Constants in `src/shared/config/pricing.ts`.
+3. Sample data is labelled "Example" / «Пример».
+4. Draft guides are listed as "Coming soon", without links.
+5. Audit PR 4 (RU parity) is skipped.
+6. New: a "1 week free" offer (#63) and a lead admin page (#64).
 
-Decision 1 is made (2026-12-10): buttons stay uppercase, as in the design. This undoes the part of #32 that removed uppercase from `Button` (audit DS-2, MK-25).
-
-**Next (P0 from the audit):** V-1 and DS-1 are in #48. Still open: MK-1, the placeholder phone number is callable and most calls skip `CallLink` (audit PR 2); PR-1, a 5–7 digit MC is looked up as a DOT (`fmcsa.ts`, audit PR 3).
+Still open from the audit: consent texts need a legal review; claims to confirm (no setup fee, 2–5 days, we call within 15 minutes).
 
 **Owner, on GitHub:** turn on Dependabot alerts (Settings → Code security). The `dependabot.yml` from #38 only opens update PRs.
 
 **Maintenance:** `npm audit` shows 7 moderate, all in the `minimatch` / `@typescript-eslint` chain; 0 high, 0 critical. Dependabot opens the weekly PRs; majors of `@types/node` are ignored (raise them by hand with the Node runtime).
 
-**Merged recently (2026-12-11):**
+**Merged recently (2026-12-11, audit work):**
+- #48, audit PR 1: mobile and a11y blockers (`90b7e8b`)
+- #53, audit PR 2: placeholder phone becomes "Request a call", all call CTAs through `CallLink`, dead ends removed (`95ed044`)
+- #54, 3% pricing across the site (`d8bcbeb`)
+- #55, carrier lookup: MC numbers searched as MC, FMCSA errors shown instead of samples (`3dfb459`)
+- #56, jobs: city cards, one match CTA, sample marking (`e9cd815`)
+- #57, profit tool phone bar and verdict, guide layout, Turnstile submit (`e5479f1`)
+- #58, draft guides as "Coming soon" (`76859b5`)
+- #59, colour tokens, form control states (`72f0367`)
+- #60, one uppercase button system (`bf57653`)
+- #61, `Eyebrow` component and solid `Badge` (`eef0d94`)
+- #62, one type scale (`text-meta`, `text-data`, `text-lead`), tracking set, `rounded-control` (`974cfb1`)
+
+**Merged earlier (2026-12-11, dependencies):**
 - #42, minor and patch group: `next` 16.5.1, React 19.3.1, Vitest 5.1, Playwright 1.65 and more (`6ad1122`)
 - #39, #40, #41: `actions/checkout`, `upload-artifact`, `setup-node` v7 (`38be712`, `7f58a5c`, `38af03d`)
 - #47, Dependabot ignores `@types/node` majors (`71837a6`); #43 (`@types/node` 26) and #49 closed
@@ -49,6 +62,8 @@ Steps that need the PC: `.env`, logged-in CLIs, local files, browser checks, dep
 | Step | Session | Inputs | Done when | State |
 |---|---|---|---|---|
 | Visual check of #32 at 375 px and at desktop width, EN and RU: home pricing, dispatch hero, start wizard aside, guides byline | `Local UI UX` | `main` at `7cc0255` | screenshots look right, or a fix PR is open | done 2026-12-10: all four look right |
+| After #63 merges: apply migration `20261211000000_free_week` on Supabase; set `RESEND_API_KEY`, `LEADS_NOTIFY_TO`, optional `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` on Hostinger | `Local code` | `.env.example`, `supabase/README.md` | a test claim arrives by email (and Telegram) and is saved | waiting for #63 |
+| After #64 merges: set `ADMIN_PASSWORD` (12+ chars) and `ADMIN_SESSION_SECRET` (`openssl rand -base64 48`) on Hostinger; log in at `/admin` | `Local code` | `.env.example` | `/admin` shows the test lead; without the vars it is a 404 | waiting for #64 |
 
 ## Decisions
 
