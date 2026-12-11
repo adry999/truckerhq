@@ -4,7 +4,8 @@ export type Job = {
   slug: string;
   title: string;
   company: string;
-  carrierSlug: string;
+  /** Set only when the employer is a carrier we list; omitted otherwise. */
+  carrierSlug?: string;
   loc: string;
   type: JobType;
   equipment: string;
