@@ -3,7 +3,8 @@ import { Badge } from "@/shared/ui/Badge";
 import { HealthBadge } from "@/shared/ui/HealthBadge";
 
 type JobCardProps = {
-  href: string;
+  /** Omit when the listing has no page of its own; the card then renders as plain content. */
+  href?: string;
   title: string;
   meta: string;
   pay: string;
@@ -13,6 +14,7 @@ type JobCardProps = {
   score?: number;
   healthLabel?: string;
   ctaLabel?: string;
+  sampleLabel?: string;
 };
 
 export default function JobCard({
@@ -26,12 +28,11 @@ export default function JobCard({
   score,
   healthLabel,
   ctaLabel,
+  sampleLabel,
 }: JobCardProps) {
-  return (
-    <Link
-      href={href}
-      className="flex flex-col gap-3.5 rounded-lg border-[1.5px] border-border bg-white p-5 hover:border-green"
-    >
+  const className = "flex flex-col gap-3.5 rounded-lg border-[1.5px] border-border bg-white p-5";
+  const body = (
+    <>
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
           <span className="font-display text-[26px] font-extrabold uppercase leading-tight">{title}</span>
@@ -49,6 +50,11 @@ export default function JobCard({
         {payNote && <span className="text-sm text-ink-2">{payNote}</span>}
       </div>
       <div className="flex flex-wrap gap-1.5">
+        {sampleLabel && (
+          <Badge variant="amber" className="rounded-md">
+            {sampleLabel}
+          </Badge>
+        )}
         {tags.map((t) => (
           <Badge key={t.label} variant={t.variant} className="rounded-md">
             {t.label}
@@ -61,6 +67,14 @@ export default function JobCard({
           <span className="font-display text-[17px] font-bold tracking-[.05em] text-green">{ctaLabel}</span>
         )}
       </div>
+    </>
+  );
+
+  return href ? (
+    <Link href={href} className={`${className} hover:border-green`}>
+      {body}
     </Link>
+  ) : (
+    <div className={className}>{body}</div>
   );
 }

@@ -23,7 +23,7 @@ export function withCarrierScores(
   jobs: readonly Job[],
   carrierScore: (carrierSlug: string) => number | undefined,
 ): JobWithScore[] {
-  return jobs.map((j) => ({ ...j, score: carrierScore(j.carrierSlug) ?? DEFAULT_CARRIER_SCORE }));
+  return jobs.map((j) => ({ ...j, score: (j.carrierSlug ? carrierScore(j.carrierSlug) : undefined) ?? DEFAULT_CARRIER_SCORE }));
 }
 
 export type JobsSlug =
@@ -46,7 +46,7 @@ export function jobsStaticSlugs(): { slug: string }[] {
 export function jobFacts(job: Job) {
   return [
     ["PAY", job.pay, "text-green"],
-    ["WEEKLY", job.payNote, ""],
+    ["PAY DETAILS", job.payNote, ""],
     ["HOME TIME", job.home, ""],
     ["MILES / WEEK", job.milesPerWeek, ""],
     ["EXPERIENCE", job.experience, ""],

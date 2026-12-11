@@ -91,7 +91,7 @@ export default async function JobsSlugPage({
 
   if (resolved.kind === "none") notFound();
   const { job } = resolved;
-  const carrier = findCarrier(job.carrierSlug);
+  const carrier = job.carrierSlug ? findCarrier(job.carrierSlug) : undefined;
 
   return (
     <div className="flex min-h-screen flex-col">

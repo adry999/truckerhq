@@ -5,6 +5,8 @@ import { filterJobsByType } from "@/features/jobs/model/job-filters";
 import type { JobWithScore } from "@/features/jobs/model/jobs.types";
 import { JOBS_COPY } from "@/features/jobs/data/jobs-copy";
 import { useSearchParam } from "@/shared/hooks/useSearchParam";
+import { matchesQuery } from "@/features/jobs/model/search-query";
+import { Notice } from "@/shared/ui/Notice";
 import { EmptyState } from "@/shared/ui/EmptyState";
 import { FilterChips } from "@/shared/ui/FilterChips";
 import JobCard from "./JobCard";
@@ -28,7 +30,7 @@ export function JobsResultsView({
 
   const filtered = filterJobsByType(jobs, type).filter((j) => {
     if (equip !== "All" && j.equipment !== equip) return false;
-    if (q && !(j.company + j.loc + j.title).toLowerCase().includes(q)) return false;
+    if (!matchesQuery(q, j.company, j.loc, j.title)) return false;
     return true;
   });
 
@@ -65,6 +67,8 @@ export function JobsResultsView({
         </span>
       </div>
 
+      <Notice>{c.sampleNotice}</Notice>
+
       <div className="grid gap-4 md:grid-cols-2">
         {filtered.map((j) => (
           <JobCard
@@ -78,6 +82,7 @@ export function JobsResultsView({
             score={j.score}
             healthLabel="Health"
             ctaLabel={c.viewJobLabel}
+            sampleLabel={c.sampleBadge}
             tags={[
               { label: j.type, variant: "green" },
               { label: j.equipment.toUpperCase(), variant: "muted" },
@@ -96,6 +101,6 @@ export function JobsResultsView({
 export default function JobsResults(props: JobsResultsProps) {
   const type = useSearchParam("type", "All");
   const equip = useSearchParam("equip", "All");
-  const q = useSearchParam("q", "").trim().toLowerCase();
+  const q = useSearchParam("q", "").trim();
   return <JobsResultsView {...props} type={type} equip={equip} q={q} />;
 }

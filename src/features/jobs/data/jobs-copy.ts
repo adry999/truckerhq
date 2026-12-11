@@ -13,6 +13,8 @@ export type JobsCopy = {
   ruSpokenBadge: string;
   viewJobLabel: string;
   noResultsText: string;
+  sampleBadge: string;
+  sampleNotice: string;
   browseByCityHeading: string;
   carriersEyebrow: string;
   carriersHeading: string;
@@ -36,6 +38,9 @@ export const JOBS_COPY: Record<Locale, JobsCopy> = {
     ruSpokenBadge: "RU SPOKEN",
     viewJobLabel: "VIEW JOB →",
     noResultsText: "No jobs match these filters. Try fewer filters.",
+    sampleBadge: "SAMPLE",
+    sampleNotice:
+      "These are sample jobs. Employers and offers are illustrative. Apply and a Trucker HQ recruiter will call you about real openings like them.",
     browseByCityHeading: "Browse jobs by city",
     carriersEyebrow: "CARRIERS",
     carriersHeading: "Need a driver? Post a job here.",
@@ -56,6 +61,9 @@ export const JOBS_COPY: Record<Locale, JobsCopy> = {
     ruSpokenBadge: "ГОВОРИМ ПО-РУССКИ",
     viewJobLabel: "СМОТРЕТЬ →",
     noResultsText: "Нет вакансий по этим фильтрам. Попробуйте убрать часть фильтров.",
+    sampleBadge: "ПРИМЕР",
+    sampleNotice:
+      "Это примеры вакансий. Работодатели и условия условные. Откликнитесь, и рекрутер Trucker HQ позвонит вам по реальным вакансиям.",
     browseByCityHeading: "Вакансии по городам",
     carriersEyebrow: "ПЕРЕВОЗЧИКАМ",
     carriersHeading: "Нужен водитель? Разместите вакансию здесь.",
