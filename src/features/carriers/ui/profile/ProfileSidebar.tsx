@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ProfileCta } from "@/features/carriers/model/profile";
 
-export function ProfileSidebar({ cta }: { cta: ProfileCta }) {
+export function ProfileSidebar({ cta, dot }: { cta: ProfileCta; dot: string }) {
   return (
     <aside className="flex flex-col gap-4">
       <div className="overflow-hidden rounded-lg bg-green">
@@ -29,7 +29,7 @@ export function ProfileSidebar({ cta }: { cta: ProfileCta }) {
           Get a text if authority, insurance or safety status changes.
         </div>
         <Link
-          href="/tools/compliance-alerts"
+          href={`/tools/compliance-alerts?dot=${encodeURIComponent(dot)}`}
           className="flex h-12 items-center justify-center rounded-[10px] border-2 border-asphalt font-display text-lg font-extrabold uppercase tracking-[.05em] hover:bg-asphalt hover:text-offwhite"
         >
           Set alert
