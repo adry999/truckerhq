@@ -40,8 +40,10 @@ export function findGuide(slug: string): Guide | undefined {
 }
 
 export function readNextGuides(guide: Guide): Guide[] {
-  return READ_NEXT_SLUGS.map((s) => findGuide(s)).filter(
-    (g): g is Guide => g !== undefined && g.slug !== guide.slug
+  // The featured guide is always published, so it backs the list while the others are drafts.
+  return [...READ_NEXT_SLUGS, FEATURED_SLUG].map((s) => findGuide(s)).filter(
+    // Only published guides: a draft has nothing to read yet.
+    (g): g is Guide => g !== undefined && g.slug !== guide.slug && hasGuideBody(g)
   );
 }
 

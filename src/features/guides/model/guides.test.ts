@@ -5,6 +5,7 @@ import {
   FEATURED_SUMMARY,
   findGuide,
   guideDescription,
+  hasGuideBody,
   readNextGuides,
   updatedLabel,
 } from "@/features/guides/model/guides";
@@ -15,11 +16,12 @@ describe("guides model", () => {
     expect(findGuide("nope")).toBeUndefined();
   });
 
-  it("lists read-next guides without the current one", () => {
+  it("lists only published read-next guides, without the current one", () => {
     const current = findGuide("when-to-turn-down-a-load")!;
-    const slugs = readNextGuides(current).map((g) => g.slug);
-    expect(slugs).toHaveLength(2);
-    expect(slugs).not.toContain(current.slug);
+    const next = readNextGuides(current);
+    expect(next.length).toBeGreaterThan(0);
+    expect(next.map((g) => g.slug)).not.toContain(current.slug);
+    expect(next.every(hasGuideBody)).toBe(true);
   });
 
   it("uses the featured summary only for the featured guide", () => {
