@@ -20,13 +20,13 @@ export function LookupGuide() {
           The Health Score is a 0 to 100 number built from four public FMCSA
           signals. Each one adds points, and the headline score is their sum.
         </p>
-        <ul className="flex list-disc flex-col gap-2 pl-5 text-[17px] leading-relaxed text-ink-2">
+        <ul className="flex list-disc flex-col gap-2 pl-5 text-lead leading-relaxed text-ink-2">
           <li><b>Authority, 30 points.</b> Full points for active authority, fewer if the carrier is allowed to operate but not active, none otherwise.</li>
           <li><b>Insurance, 25 points.</b> 15 for liability (BIPD) on file and 10 for cargo on file.</li>
           <li><b>Inspections, 30 points.</b> Starts at 30 and loses points for vehicle and driver out-of-service rates.</li>
           <li><b>Crashes, 15 points.</b> Starts at 15 and loses points for each reportable crash.</li>
         </ul>
-        <p className="text-[17px] leading-relaxed text-ink-2">
+        <p className="text-lead leading-relaxed text-ink-2">
           The data is public FMCSA records, read through the FMCSA QCMobile
           API. The score is our own summary and is not published by FMCSA.
         </p>
@@ -34,7 +34,7 @@ export function LookupGuide() {
         <h3 className="mt-4 font-display text-3xl font-extrabold">
           What to check before booking a broker
         </h3>
-        <ul className="flex list-disc flex-col gap-2 pl-5 text-[17px] leading-relaxed text-ink-2">
+        <ul className="flex list-disc flex-col gap-2 pl-5 text-lead leading-relaxed text-ink-2">
           {CHECKS.map((c) => (
             <li key={c}>{c}</li>
           ))}
@@ -45,7 +45,7 @@ export function LookupGuide() {
           {LOOKUP_FAQ.map((f) => (
             <div key={f.q}>
               <dt className="text-lg font-bold">{f.q}</dt>
-              <dd className="mt-1 text-[17px] leading-relaxed text-ink-2">{f.a}</dd>
+              <dd className="mt-1 text-lead leading-relaxed text-ink-2">{f.a}</dd>
             </div>
           ))}
         </dl>

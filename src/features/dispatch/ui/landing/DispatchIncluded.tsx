@@ -13,7 +13,7 @@ export function DispatchIncluded({ c }: { c: DispatchCopy }) {
               </span>
               <span>{i.t}</span>
             </div>
-            <div className="text-[15px] leading-relaxed text-ink-2">{i.d}</div>
+            <div className="text-data leading-relaxed text-ink-2">{i.d}</div>
           </div>
         ))}
       </div>

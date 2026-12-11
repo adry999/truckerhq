@@ -55,7 +55,7 @@ export function GuidesListView({ cat }: { cat: string }) {
           const row = "flex flex-wrap items-center justify-between gap-3 border-b border-divider p-5 last:border-b-0";
           const meta = (
             <span className="flex shrink-0 items-center gap-3 text-sm text-grey">
-              <span className="font-display text-[13px] font-bold tracking-[.08em] text-ink-2">
+              <span className="font-display text-meta font-bold tracking-[.08em] text-ink-2">
                 {g.category.toUpperCase()}
               </span>
               {hasGuideBody(g) ? (

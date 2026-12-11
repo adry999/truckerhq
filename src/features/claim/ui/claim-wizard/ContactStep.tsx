@@ -9,7 +9,7 @@ export function ContactStep({ data, dispatch, headingRef, fieldErrors }: StepPro
         <h2 ref={headingRef} tabIndex={-1} className={STEP_HEADING}>
           Choose how we reach you
         </h2>
-        <p className="text-[15px] leading-relaxed text-ink-3">
+        <p className="text-data leading-relaxed text-ink-3">
           Pick the contact on your FMCSA record. We verify ownership by phone before any changes go
           live.
         </p>

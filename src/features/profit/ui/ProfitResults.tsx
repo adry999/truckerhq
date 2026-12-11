@@ -56,7 +56,7 @@ export function ProfitResults({ result, lang = "EN" }: { result: ProfitResult; l
 
   return (
     <div id="result" className="flex scroll-mt-24 flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
-      <div className="overflow-hidden rounded-[10px] bg-asphalt text-offwhite">
+      <div className="overflow-hidden rounded-control bg-asphalt text-offwhite">
         <div className="flex flex-col gap-1.5 px-6 pt-6 pb-5">
           <Eyebrow tone="onDarkMuted">
             {t.eyebrow}
@@ -69,13 +69,13 @@ export function ProfitResults({ result, lang = "EN" }: { result: ProfitResult; l
           </div>
           {verdict && badge ? (
             <div
-              className={`flex w-fit items-center gap-2 rounded-lg px-3 py-1.5 font-display text-[17px] font-extrabold tracking-[.08em] ${badge.badge}`}
+              className={`flex w-fit items-center gap-2 rounded-lg px-3 py-1.5 font-display text-lead font-extrabold tracking-[.08em] ${badge.badge}`}
             >
               <span className={`h-2 w-2 rounded-full ${badge.dot}`} />
               {t.verdicts[verdict.key]}
             </div>
           ) : (
-            <div className="font-display text-[17px] font-extrabold tracking-[.08em] text-on-dark-muted">—</div>
+            <div className="font-display text-lead font-extrabold tracking-[.08em] text-on-dark-muted">—</div>
           )}
         </div>
         <div className="flex flex-col gap-2 px-6 pb-5">
@@ -84,7 +84,7 @@ export function ProfitResults({ result, lang = "EN" }: { result: ProfitResult; l
               <div key={s.label} className={s.color} style={{ width: share(s.amount) }} />
             ))}
           </div>
-          <div className="flex flex-wrap gap-x-3.5 gap-y-1.5 text-[13px] text-on-dark">
+          <div className="flex flex-wrap gap-x-3.5 gap-y-1.5 text-meta text-on-dark">
             {segments.map((s) => (
               <span key={s.label} className="flex items-center gap-1.5">
                 <span className={`h-2.5 w-2.5 rounded-sm ${s.color}`} />
@@ -97,7 +97,7 @@ export function ProfitResults({ result, lang = "EN" }: { result: ProfitResult; l
           {lines.map((line, i) => (
             <div
               key={line.label}
-              className={`flex justify-between gap-3 px-6 py-3 text-[15px] tabular-nums ${i ? "border-t border-white/8" : ""}`}
+              className={`flex justify-between gap-3 px-6 py-3 text-data tabular-nums ${i ? "border-t border-white/8" : ""}`}
             >
               <span className="text-on-dark">{line.label}</span>
               <span className={`font-semibold ${line.strong ? tone : "text-offwhite"}`}>
@@ -112,7 +112,7 @@ export function ProfitResults({ result, lang = "EN" }: { result: ProfitResult; l
           </Eyebrow>
           <div className="flex flex-wrap items-baseline gap-2.5 tabular-nums">
             <span className="font-display text-4xl font-extrabold">{money(totalCost)}</span>
-            <span className="text-[15px] text-on-green-muted">
+            <span className="text-data text-on-green-muted">
               {t.perLoadedMile("$" + result.breakEvenPerLoadedMile.toFixed(2))}
             </span>
           </div>

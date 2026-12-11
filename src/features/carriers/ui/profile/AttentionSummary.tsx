@@ -16,7 +16,7 @@ export function AttentionSummary({ factors }: { factors: ScoreFactor[] }) {
 
   return (
     <section aria-labelledby="needs-attention" className="flex flex-col gap-3.5 rounded-lg border border-border bg-white p-[22px]">
-      <h2 id="needs-attention" className="font-display text-[28px] font-extrabold uppercase leading-none">
+      <h2 id="needs-attention" className="font-display text-3xl font-extrabold uppercase leading-none">
         Needs attention
       </h2>
       <ul className="flex flex-col gap-3">
@@ -30,7 +30,7 @@ export function AttentionSummary({ factors }: { factors: ScoreFactor[] }) {
               }`}
             >
               <span
-                className="w-16 shrink-0 font-display text-[15px] font-extrabold tracking-[.08em]"
+                className="w-16 shrink-0 font-display text-data font-extrabold tracking-[.08em]"
                 style={{ color: healthTextColor(pct) }}
               >
                 {healthLabel(pct)}

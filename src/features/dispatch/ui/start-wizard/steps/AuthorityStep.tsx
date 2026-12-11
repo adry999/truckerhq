@@ -25,7 +25,7 @@ export function AuthorityStep({ data, dispatch, headingRef, c, fieldErrors }: St
       {data.authority !== NO_AUTHORITY ? (
         <Field
           label={c.authority.mcLabel}
-          hint={<span className="text-[13px] text-grey">{c.authority.mcHint}</span>}
+          hint={<span className="text-meta text-grey">{c.authority.mcHint}</span>}
           error={fieldErrors.mcNumber}
         >
           <TextInput
@@ -38,7 +38,7 @@ export function AuthorityStep({ data, dispatch, headingRef, c, fieldErrors }: St
           />
         </Field>
       ) : (
-        <div className="rounded-lg border-[1.5px] border-amber bg-amber-tint p-4 text-[15px] leading-relaxed text-asphalt">
+        <div className="rounded-lg border-[1.5px] border-amber bg-amber-tint p-4 text-data leading-relaxed text-asphalt">
           {c.authority.noAuthority.before}
           <Link href="/tools/new-mc-checklist" className="font-semibold text-green underline">
             {c.authority.noAuthority.link}

@@ -92,7 +92,7 @@ export default function SiteHeader({
               aria-label={t("Call dispatch 24/7", "Позвонить диспетчеру 24/7")}
               requestLabel={phoneIcon}
               requestAriaLabel={t("Request a call", "Заказать звонок")}
-              className="hidden h-11 min-w-11 items-center justify-center gap-2 rounded-[10px] border border-white/30 px-2.5 min-[360px]:flex text-[15px] font-semibold tabular-nums text-amber hover:border-amber sm:h-12 sm:min-w-12 sm:px-3"
+              className="hidden h-11 min-w-11 items-center justify-center gap-2 rounded-control border border-white/30 px-2.5 min-[360px]:flex text-data font-semibold tabular-nums text-amber hover:border-amber sm:h-12 sm:min-w-12 sm:px-3"
             >
               {phoneIcon}
               <span className="hidden text-offwhite min-[1240px]:inline">

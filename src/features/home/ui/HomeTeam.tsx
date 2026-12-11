@@ -14,7 +14,7 @@ export function HomeTeam({ c }: { c: HomeCopy }) {
             <div className="size-24 shrink-0 rounded-lg bg-border sm:aspect-[4/5] sm:size-auto" />
             <div className="flex flex-col gap-0.5">
               <span className="text-lg font-bold">{p.name}</span>
-              <span className="text-[15px] text-ink-2">{p.role}</span>
+              <span className="text-data text-ink-2">{p.role}</span>
               <span className="text-sm text-grey">{p.note}</span>
             </div>
           </div>
