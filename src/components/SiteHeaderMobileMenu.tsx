@@ -6,6 +6,7 @@ import { CallLink } from "@/shared/ui/CallLink";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState, type RefObject } from "react";
+import { buttonClass } from "@/shared/ui/Button";
 
 // The toggle button sits in the header bar and the panel below it, so they
 // share open state through a provider that renders no DOM of its own.
@@ -125,14 +126,14 @@ export function SiteHeaderMobileMenuPanel({
       <Link
         href={startHref}
         onClick={() => setOpen(false)}
-        className="mt-3 flex min-h-14 items-center justify-center rounded-xl bg-amber py-2 text-center font-display text-xl leading-tight sm:text-[22px] font-extrabold uppercase tracking-[.05em] text-asphalt"
+        className={buttonClass({ size: "lg", wrap: true, className: "mt-3" })}
       >
         {startLabel}
       </Link>
       <CallLink
         placement="mobile_menu"
         lang={lang}
-        className="flex min-h-14 items-center justify-center gap-2 rounded-xl border-2 border-offwhite py-2 text-center font-display text-xl leading-tight sm:text-[22px] font-extrabold uppercase tracking-[.05em] text-offwhite"
+        className={buttonClass({ variant: "outlineLight", size: "lg", wrap: true, className: "gap-2" })}
       >
         {callLabel} · {PHONE_DISPLAY}
       </CallLink>
