@@ -9,6 +9,10 @@ updates:
       # one weekly PR for minor/patch; majors come one per PR so each can be judged
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # the types follow the Node runtime on hosting (24); raise them by hand when the runtime moves
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
