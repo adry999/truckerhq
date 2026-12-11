@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { buttonClass } from "@/shared/ui/Button";
 
 export function FeaturedGuideBody() {
   return (
@@ -82,7 +83,7 @@ export function FeaturedGuideBody() {
           </p>
           <Link
             href="/tools/profit-per-mile"
-            className="mt-1 flex h-12 w-fit items-center rounded-lg bg-amber px-6 font-display text-lg font-extrabold uppercase tracking-[.05em] text-asphalt hover:bg-amber-hover"
+            className={buttonClass({ wrap: true, className: "mt-1 w-fit" })}
           >
             Open calculator
           </Link>

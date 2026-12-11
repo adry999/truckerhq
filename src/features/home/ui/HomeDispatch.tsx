@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import dispatchImage from "@/assets/images/home-dispatch.jpg";
 import type { HomeCopy } from "@/features/home/data/home-copy";
+import { buttonClass } from "@/shared/ui/Button";
 
 export function HomeDispatch({ c, ru }: { c: HomeCopy; ru: boolean }) {
   return (
@@ -37,7 +38,7 @@ export function HomeDispatch({ c, ru }: { c: HomeCopy; ru: boolean }) {
             </ul>
             <Link
               href={c.dispatchCardCtaHref}
-              className="mt-2 flex h-14 w-fit items-center rounded-[10px] bg-amber px-7 font-display text-xl font-extrabold uppercase tracking-[.05em] text-asphalt hover:bg-amber-hover"
+              className={buttonClass({ size: "lg", wrap: true, className: "mt-2 w-fit" })}
             >
               {c.dispatchCardCtaLabel}
             </Link>

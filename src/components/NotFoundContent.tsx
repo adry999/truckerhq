@@ -4,6 +4,7 @@ import { PHONE_DISPLAY, PHONE_IS_PLACEHOLDER } from "@/shared/config/contact";
 import { CallLink } from "@/shared/ui/CallLink";
 import { getCopy, type Locale } from "@/shared/i18n/locale";
 import { NOT_FOUND_COPY } from "@/shared/i18n/status-copy";
+import { buttonClass } from "@/shared/ui/Button";
 
 export default function NotFoundContent({ lang = "EN" }: { lang?: Locale }) {
   const c = getCopy(NOT_FOUND_COPY, lang);
@@ -21,7 +22,7 @@ export default function NotFoundContent({ lang = "EN" }: { lang?: Locale }) {
           <Link
             key={e.href}
             href={e.href}
-            className="flex h-[60px] items-center justify-between rounded-xl bg-amber px-6 font-display text-xl font-extrabold uppercase tracking-[.05em] text-asphalt hover:bg-amber-hover"
+            className={buttonClass({ size: "xl", wrap: true, className: "justify-between!" })}
           >
             {e.label}
             <svg

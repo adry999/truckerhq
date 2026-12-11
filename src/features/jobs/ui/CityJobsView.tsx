@@ -5,6 +5,7 @@ import { CITY_NAME_TO_SLUG } from "@/features/jobs/data/city-slugs";
 import CityJobsList, { CityJobsListView } from "./CityJobsList";
 import type { CityJob } from "@/features/jobs/model/jobs.types";
 import { FilterChips, UrlFilterChips } from "@/shared/ui/FilterChips";
+import { buttonClass } from "@/shared/ui/Button";
 
 const TYPE_FILTERS = ["All", "Local", "Regional", "OTR"] as const;
 
@@ -180,7 +181,7 @@ export function CityJobsView({
                 </span>
                 <Link
                   href="/hire-drivers"
-                  className="flex h-12 w-fit items-center rounded-xl bg-amber px-5 font-display text-lg font-extrabold uppercase tracking-[.05em] text-asphalt hover:bg-amber-hover"
+                  className={buttonClass({ wrap: true, className: "w-fit" })}
                 >
                   Post a job
                 </Link>

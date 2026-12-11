@@ -10,6 +10,7 @@ import {
   type LookupMode,
 } from "@/features/carriers/model/lookup";
 import type { Carrier } from "@/features/carriers/model/carriers.types";
+import { buttonClass } from "@/shared/ui/Button";
 
 export function LookupResults({
   query,
@@ -54,7 +55,7 @@ export function LookupResults({
             />
             <button
               type="submit"
-              className="min-h-[50px] rounded-[10px] bg-amber px-[22px] font-display text-xl font-extrabold uppercase tracking-[.05em] text-asphalt"
+              className={buttonClass({ wrap: true })}
             >
               Search
             </button>

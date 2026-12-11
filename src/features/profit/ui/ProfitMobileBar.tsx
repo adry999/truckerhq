@@ -5,6 +5,7 @@ import { useBodyInset } from "@/shared/hooks/useBodyInset";
 import { getCopy, type Locale } from "@/shared/i18n/locale";
 import { PROFIT_COPY } from "../data/profit-copy";
 import type { ProfitResult } from "../model/profit";
+import { buttonClass } from "@/shared/ui/Button";
 
 /** Phone-only bottom bar: the live profit per mile, linking down to the full result. */
 export function ProfitMobileBar({ result, lang = "EN" }: { result: ProfitResult; lang?: Locale }) {
@@ -28,7 +29,7 @@ export function ProfitMobileBar({ result, lang = "EN" }: { result: ProfitResult;
       </div>
       <a
         href="#result"
-        className="flex h-12 items-center justify-center rounded-[10px] bg-amber px-5 font-display text-xl font-extrabold text-asphalt hover:bg-amber-hover"
+        className={buttonClass()}
       >
         {bar.view}
       </a>

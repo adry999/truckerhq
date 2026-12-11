@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import heroImage from "@/assets/images/home-hero.jpg";
 import type { HomeCopy } from "@/features/home/data/home-copy";
+import { buttonClass } from "@/shared/ui/Button";
 
 export function HomeHero({ c }: { c: HomeCopy }) {
   return (
@@ -50,7 +51,7 @@ export function HomeHero({ c }: { c: HomeCopy }) {
             </div>
             <button
               type="submit"
-              className="min-h-[60px] rounded-md bg-amber px-8 font-display text-2xl font-extrabold uppercase tracking-[.05em] text-asphalt hover:bg-amber-hover"
+              className={buttonClass({ size: "xl", wrap: true })}
             >
               {c.searchButton}
             </button>

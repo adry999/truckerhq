@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { useBodyInset } from "@/shared/hooks/useBodyInset";
+import { buttonClass } from "@/shared/ui/Button";
 
 type Consent = "granted" | "denied";
 
@@ -54,14 +55,14 @@ export default function ConsentBanner({
           <button
             type="button"
             onClick={() => onChoice("denied")}
-            className="flex h-12 items-center justify-center rounded-[10px] border border-white/30 px-4 text-sm font-semibold text-offwhite hover:border-amber sm:h-11"
+            className={buttonClass({ variant: "outlineLight", className: "sm:h-11" })}
           >
             {t.decline}
           </button>
           <button
             type="button"
             onClick={() => onChoice("granted")}
-            className="flex h-12 items-center justify-center rounded-[10px] bg-amber px-4 text-sm font-bold text-asphalt hover:bg-amber-hover sm:h-11"
+            className={buttonClass({ className: "sm:h-11" })}
           >
             {t.accept}
           </button>

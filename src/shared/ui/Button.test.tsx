@@ -37,4 +37,42 @@ describe("Button", () => {
     expect(link).toHaveClass("h-14", "border-asphalt", "w-full");
     expect(btn.className).toBe(buttonClass({ variant: "outline", size: "lg" }));
   });
+
+  it("is uppercase with a 10px radius and a pressed state", () => {
+    const cls = buttonClass();
+    expect(cls).toContain("uppercase");
+    expect(cls).toContain("tracking-[.04em]");
+    expect(cls).toContain("rounded-[10px]");
+    expect(cls).toContain("active:translate-y-px");
+  });
+
+  it("offers an xl size 60px tall", () => {
+    render(<Button size="xl">Big</Button>);
+    expect(screen.getByRole("button", { name: "Big" })).toHaveClass("h-[60px]", "text-2xl");
+  });
+
+  it("uses min-height instead of a fixed height when wrapping", () => {
+    const cls = buttonClass({ size: "lg", wrap: true });
+    expect(cls).toContain("min-h-14");
+    expect(cls).not.toMatch(/(^| )h-14( |$)/);
+  });
+
+  it("goes full width with block and passes it through Button", () => {
+    expect(buttonClass()).not.toContain("w-full");
+    render(<Button block>Wide</Button>);
+    expect(screen.getByRole("button", { name: "Wide" })).toHaveClass("w-full");
+  });
+
+  it("shows a solid muted look when disabled instead of fading", () => {
+    render(<Button disabled>Off</Button>);
+    const btn = screen.getByRole("button", { name: "Off" });
+    expect(btn).toBeDisabled();
+    expect(btn).toHaveClass(
+      "disabled:bg-surface-muted",
+      "disabled:text-grey",
+      "disabled:border-border",
+      "disabled:hover:bg-surface-muted",
+    );
+    expect(btn.className).not.toContain("opacity");
+  });
 });
