@@ -53,7 +53,7 @@ export function ToolsHub({ lang }: { lang: Locale }) {
         <section className="mx-auto grid w-full max-w-6xl gap-4 px-4 py-10 sm:px-6 md:grid-cols-6 md:py-16">
           <Link
             href={t.lookup.href}
-            className="flex flex-col gap-[18px] rounded-lg bg-green p-6 text-offwhite hover:bg-[#0B4F31] md:col-span-4 md:row-span-2 md:p-9"
+            className="flex flex-col gap-[18px] rounded-lg bg-green p-6 text-offwhite hover:bg-green-hover md:col-span-4 md:row-span-2 md:p-9"
           >
             <div className="font-display text-5xl font-extrabold uppercase leading-[0.92] md:text-6xl">
               {t.lookup.title}
@@ -62,7 +62,7 @@ export function ToolsHub({ lang }: { lang: Locale }) {
             {t.lookup.note && <p className="text-sm text-amber">{t.lookup.note}</p>}
             <div className="mt-auto flex flex-col gap-[18px]">
               <div className="flex max-w-md items-center gap-3.5 rounded-md bg-white p-4 text-asphalt">
-                <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-[conic-gradient(#0E5C3A_86%,#E3E4E0_0)]">
+                <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-[conic-gradient(var(--color-green)_86%,var(--color-track)_0)]">
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white font-display text-xl font-extrabold">
                     86
                   </div>
