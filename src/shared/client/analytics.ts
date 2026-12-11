@@ -22,6 +22,8 @@ const META_LEAD_EVENTS = new Set([
   "contact_message",
   "hire_driver_post",
   "dispatch_start_request",
+  "free_week_claim",
+  "free_week_details",
 ]);
 
 // Never forward these params to Meta: a DOT/MC number can identify a
