@@ -25,19 +25,19 @@ export type PricingCopy = {
 
 export const PRICING_COPY: Record<Locale, PricingCopy> = {
   EN: {
-    metaTitle: "Truck Dispatch Pricing, Flat Weekly Rate",
+    metaTitle: "Truck Dispatch Pricing: 3% per Load, Not 6–8%",
     metaDescription:
-      "Truck dispatch pricing for owner-operators and small fleets. One flat weekly price per truck, never a percentage of your gross. Week to week, one week notice to stop.",
+      "Truck dispatch pricing for owner-operators and small fleets. 3% of each load, while most dispatchers charge 6–8%. Week to week, one week notice to stop.",
     path: "/pricing",
     breadcrumbHome: "Home",
     breadcrumbName: "Pricing",
     badge: "PRICING",
-    h1: "One flat weekly price per truck",
+    h1: "3% of each load. Not 6–8%.",
     intro:
-      "We never take a percentage of your gross. You pay a set amount per truck each week. It does not change when your rate or your miles do. There is no long contract. Give us one week notice and you can stop.",
+      "You pay 3% of the gross on each load we book for you. Most dispatchers charge 6–8% for the same work, so you keep more of every load. There is no long contract. Give us one week notice and you can stop.",
     facts: [
-      { value: "0%", label: "of your gross" },
-      { value: "WEEKLY", label: "billed per truck" },
+      { value: "3%", label: "of each load" },
+      { value: "6–8%", label: "what most dispatchers charge" },
       { value: "1 WEEK", label: "notice to stop" },
     ],
     hireHeading: "Driver hiring plans",
@@ -47,17 +47,19 @@ export const PRICING_COPY: Record<Locale, PricingCopy> = {
     faqHeading: "Pricing questions",
     faq: [
       {
+        // REVIEW: client to confirm the billing cycle (weekly invoice for the loads booked that week).
         q: "When am I billed?",
-        a: "Dispatch is billed weekly, per truck. You pay for the week you are with us. Nothing is taken from your loads.",
+        a: "Once a week. You get one invoice for 3% of the loads we booked for you that week.",
       },
       {
-        q: "What counts as one truck?",
-        a: "One power unit that we dispatch. A tractor and its trailer count as one truck. If you add a second tractor, that is a second truck.",
+        // REVIEW: client to confirm what the 3% is taken from (line haul only, or with accessorials).
+        q: "3% of what?",
+        a: "Of the gross on the rate confirmation for each load we book for you.",
       },
       {
         // REVIEW: client to confirm there is no setup fee before this goes live.
         q: "Is there a setup fee?",
-        a: "No. The flat weekly price is the only dispatch charge. Onboarding is included.",
+        a: "No. The 3% is the only dispatch charge. Onboarding is included.",
       },
       {
         q: "How do I stop?",
@@ -70,33 +72,33 @@ export const PRICING_COPY: Record<Locale, PricingCopy> = {
       {
         // REVIEW: client to confirm accepted payment methods (ACH, card, other).
         q: "How do I pay?",
-        a: "You pay the flat price once a week. We agree the payment method with you when you sign up.",
+        a: "You pay the weekly invoice. We agree the payment method with you when you sign up.",
       },
       {
         // REVIEW: client to confirm the Starter MC 6-month graduation terms.
         q: "What happens after six months on Starter MC?",
-        a: "Starter MC is for new authorities. After six months you move to the Owner-Operator Flat package, if you are running one to three trucks. We tell you before the change.",
+        a: "Starter MC is for new authorities. After six months you move to the Owner-Operator package, if you are running one to three trucks. We tell you before the change.",
       },
       {
         q: "Is Web & Brand a weekly charge?",
-        a: "No. Web & Brand is a one-time payment. It covers your website and Google Business profile. It is separate from the weekly dispatch price.",
+        a: "No. Web & Brand is a one-time payment. It covers your website and Google Business profile. It is separate from the 3% for dispatch.",
       },
     ],
   },
   RU: {
-    metaTitle: "Цены на диспетчинг, фиксированная цена в неделю",
+    metaTitle: "Цены на диспетчинг: 3% с груза, а не 6–8%",
     metaDescription:
-      "Цены на диспетчинг для owner-operator и небольших автопарков. Одна фиксированная цена за грузовик в неделю, никогда не процент от gross. Неделя за неделей, уведомление за 1 неделю.",
+      "Цены на диспетчинг для owner-operator и небольших автопарков. 3% с каждого груза, тогда как большинство диспетчеров берут 6–8%. Неделя за неделей, уведомление за 1 неделю.",
     path: "/ru/pricing",
     breadcrumbHome: "Главная",
     breadcrumbName: "Цены",
     badge: "ЦЕНЫ",
-    h1: "Одна фиксированная цена за грузовик в неделю",
+    h1: "3% с каждого груза. Не 6–8%.",
     intro:
-      "Мы никогда не берём процент от вашего gross. Вы платите одну и ту же сумму за грузовик каждую неделю. Она не меняется, если меняются ваш рейт или мили. Долгого контракта нет. Предупредите нас за одну неделю, и вы свободны.",
+      "Вы платите 3% от gross каждого груза, который мы для вас бронируем. Большинство диспетчеров берут за ту же работу 6–8%, так что с каждого груза вам остаётся больше. Долгого контракта нет. Предупредите нас за одну неделю, и вы свободны.",
     facts: [
-      { value: "0%", label: "от вашего gross" },
-      { value: "В НЕДЕЛЮ", label: "оплата за грузовик" },
+      { value: "3%", label: "с каждого груза" },
+      { value: "6–8%", label: "берут большинство диспетчеров" },
       { value: "1 НЕДЕЛЯ", label: "уведомление, чтобы уйти" },
     ],
     hireHeading: "Найм водителей",
@@ -129,17 +131,19 @@ export const PRICING_COPY: Record<Locale, PricingCopy> = {
     faqHeading: "Вопросы о ценах",
     faq: [
       {
+        // REVIEW: client to confirm the billing cycle (weekly invoice for the loads booked that week).
         q: "Когда я плачу?",
-        a: "Диспетчинг оплачивается раз в неделю, за каждый грузовик. Вы платите за неделю, которую работаете с нами. С ваших грузов мы ничего не снимаем.",
+        a: "Раз в неделю. Вы получаете один инвойс на 3% от грузов, которые мы забронировали для вас за эту неделю.",
       },
       {
-        q: "Что считается одним грузовиком?",
-        a: "Один power unit, который мы диспетчируем. Тягач вместе с трейлером считается как один грузовик. Если вы добавляете второй тягач, это второй грузовик.",
+        // REVIEW: client to confirm what the 3% is taken from (line haul only, or with accessorials).
+        q: "3% от чего?",
+        a: "От gross в rate confirmation каждого груза, который мы для вас бронируем.",
       },
       {
         // REVIEW: client to confirm there is no setup fee before this goes live.
         q: "Есть ли плата за подключение?",
-        a: "Нет. Фиксированная цена в неделю — единственный платёж за диспетчинг. Подключение входит в цену.",
+        a: "Нет. 3% — единственный платёж за диспетчинг. Подключение входит в цену.",
       },
       {
         q: "Как отказаться от услуги?",
@@ -152,16 +156,16 @@ export const PRICING_COPY: Record<Locale, PricingCopy> = {
       {
         // REVIEW: client to confirm accepted payment methods (ACH, card, other).
         q: "Как платить?",
-        a: "Вы платите фиксированную цену раз в неделю. Способ оплаты согласуем при подключении.",
+        a: "Вы оплачиваете недельный инвойс. Способ оплаты согласуем при подключении.",
       },
       {
         // REVIEW: client to confirm the Starter MC 6-month graduation terms.
         q: "Что будет через шесть месяцев на Starter MC?",
-        a: "Starter MC — для новых authority. Через шесть месяцев вы переходите на пакет Owner-Operator Flat, если у вас от одного до трёх грузовиков. Мы предупредим вас до перехода.",
+        a: "Starter MC — для новых authority. Через шесть месяцев вы переходите на пакет Owner-Operator, если у вас от одного до трёх грузовиков. Мы предупредим вас до перехода.",
       },
       {
         q: "Web & Brand — это недельный платёж?",
-        a: "Нет. Web & Brand — разовый платёж. Он покрывает ваш сайт и профиль Google Business. Это отдельно от недельной цены за диспетчинг.",
+        a: "Нет. Web & Brand — разовый платёж. Он покрывает ваш сайт и профиль Google Business. Это отдельно от 3% за диспетчинг.",
       },
     ],
   },

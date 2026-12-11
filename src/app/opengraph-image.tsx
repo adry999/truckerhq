@@ -11,7 +11,7 @@ export default function OpengraphImage() {
     heading: "Your HQ on the road",
     headingSize: 120,
     paragraph:
-      "Flat-rate dispatch, CDL jobs and free carrier tools. English & Russian, 24/7.",
+      "Dispatch for 3%, CDL jobs and free carrier tools. English & Russian, 24/7.",
     big: PHONE_DISPLAY,
     shield: true,
     shieldOpacity: 1,

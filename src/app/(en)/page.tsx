@@ -11,7 +11,7 @@ import { JOBS } from "@/features/jobs";
 export const metadata: Metadata = buildMetadata({
   title: "Truck Dispatch for Owner-Operators, CDL Jobs & FMCSA Tools | Trucker HQ",
   description:
-    "Truck dispatch for a flat weekly fee, never a percentage. English and Russian-speaking dispatchers 24/7. CDL jobs and free carrier lookup.",
+    "Truck dispatch for 3% of each load, not the usual 6–8%. English and Russian-speaking dispatchers 24/7. CDL jobs and free carrier lookup.",
   path: "/",
   ogImage: false,
   languages: languageAlternates("/"),

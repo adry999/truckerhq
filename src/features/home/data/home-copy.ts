@@ -36,8 +36,9 @@ export type HomeCopy = {
   pricingCtaLabel: string;
   callLabel: string;
   exampleEyebrow: string;
-  example10Label: string;
-  example8Label: string;
+  exampleHighLabel: string;
+  exampleLowLabel: string;
+  exampleOursLabel: string;
   exampleFooter: string;
   latestJobsHeading: string;
   seeAllJobsHref: string;
@@ -58,7 +59,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     eyebrow: "Dispatch · CDL jobs · Free carrier tools",
     h1: "Truck dispatch that picks up at 3 a.m.",
     heroBody:
-      "Flat weekly rate, never a percentage. English and Russian-speaking dispatchers on every US time zone. CDL jobs and free carrier checks on the same site.",
+      "Dispatch for 3% of each load, not the usual 6–8%. English and Russian-speaking dispatchers on every US time zone. CDL jobs and free carrier checks on the same site.",
     searchAriaLabel: "Search carriers",
     searchPlaceholder: "Check a broker or carrier: DOT, MC or name",
     searchButton: "Check",
@@ -72,7 +73,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     ],
     dispatchHeading: "Dispatch, jobs and hiring",
     dispatchCardTitle: "Dispatch",
-    dispatchCardBody: "One flat price a week. You keep everything you haul above it.",
+    dispatchCardBody: "3% of each load. Most dispatchers take 6–8%, so you keep more of every load.",
     dispatchItems: [
       "Loads booked day and night",
       "Rate negotiation on every load",
@@ -135,18 +136,19 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       { n: "3", title: "You drive", desc: "Rate cons, invoices, factoring paperwork. We handle it so you can focus on the road." },
     ],
     pricingEyebrow: "DISPATCH PRICING",
-    pricingHeadingLine1: "One flat price.",
-    pricingHeadingLine2: "No percentage.",
+    pricingHeadingLine1: "3% of the load.",
+    pricingHeadingLine2: "Not 6–8%.",
     pricingUnit: "/ week per truck",
     pricingBody:
       "Includes a dispatcher on your time zone, rate negotiation on every load, broker checks, fuel card discounts, invoicing, and your own website and Google profile.",
     pricingCtaHref: "/dispatch",
     pricingCtaLabel: "Start dispatch",
     callLabel: "Call us 24/7",
-    exampleEyebrow: "A % DISPATCHER ON $8,000 GROSS A WEEK",
-    example10Label: "10% dispatcher",
-    example8Label: "8% dispatcher",
-    exampleFooter: "With Trucker HQ you pay one flat price instead, good week or bad. The more you haul, the more you keep.",
+    exampleEyebrow: "ON $8,000 GROSS A WEEK",
+    exampleHighLabel: "8% dispatcher",
+    exampleLowLabel: "6% dispatcher",
+    exampleOursLabel: "Trucker HQ, 3%",
+    exampleFooter: "Same dispatch work for half the usual cut or less. The difference stays in your pocket, every week.",
     latestJobsHeading: "Latest CDL jobs",
     seeAllJobsHref: "/jobs",
     seeAllJobsLabel: "See all jobs →",
@@ -160,8 +162,8 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     faqHeading: "Questions",
     faq: [
       {
-        q: "How is a flat weekly rate better than a percentage?",
-        a: "A percentage dispatcher earns more when you haul more. We charge the same every week, so the extra money from a good week stays with you.",
+        q: "How much do you charge?",
+        a: "3% of each load's gross. Most dispatchers charge 6–8% for the same work. On $8,000 a week that is $240 with us instead of $480–640.",
       },
       { q: "Do I need to sign a long contract?", a: "No. Dispatch is week to week. Stop any time with one week notice." },
       {
@@ -179,7 +181,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     eyebrow: "Диспетчинг · Работа CDL · Бесплатные инструменты",
     h1: "Диспетчер для траков, который ответит в 3 часа ночи",
     heroBody:
-      "Фиксированная цена в неделю, никаких процентов. Диспетчеры говорят по-английски и по-русски, во всех часовых поясах США. Работа для водителей CDL и бесплатная проверка перевозчиков на одном сайте.",
+      "Диспетчинг за 3% с груза, а не обычные 6–8%. Диспетчеры говорят по-английски и по-русски, во всех часовых поясах США. Работа для водителей CDL и бесплатная проверка перевозчиков на одном сайте.",
     searchAriaLabel: "Поиск перевозчиков",
     searchPlaceholder: "Проверить брокера или перевозчика: DOT, MC или название",
     searchButton: "Проверить",
@@ -193,7 +195,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     ],
     dispatchHeading: "Диспетчинг, работа и найм",
     dispatchCardTitle: "Диспетчинг",
-    dispatchCardBody: "Одна фиксированная цена в неделю. Всё, что заработаете сверх неё, остаётся вам.",
+    dispatchCardBody: "3% с каждого груза. Большинство диспетчеров берут 6–8%, так что вам остаётся больше.",
     dispatchItems: [
       "Грузы днём и ночью",
       "Торг за каждый груз",
@@ -256,18 +258,19 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       { n: "3", title: "Вы едете", desc: "Rate con, инвойсы, бумаги для факторинга берём на себя. Вам остаётся дорога." },
     ],
     pricingEyebrow: "ЦЕНА ДИСПЕТЧИНГА",
-    pricingHeadingLine1: "Одна цена.",
-    pricingHeadingLine2: "Никаких процентов.",
+    pricingHeadingLine1: "3% с груза.",
+    pricingHeadingLine2: "Не 6–8%.",
     pricingUnit: "/ неделя за трак",
     pricingBody:
       "Включено: диспетчер в вашем часовом поясе, торг за каждый груз, проверка брокеров, скидки по топливной карте, выставление счетов, ваш сайт и профиль в Google.",
     pricingCtaHref: "/ru/dispatch/start",
     pricingCtaLabel: "Начать работу",
     callLabel: "Звоните 24/7",
-    exampleEyebrow: "ДИСПЕТЧЕР ЗА % ПРИ $8 000 GROSS В НЕДЕЛЮ",
-    example10Label: "Диспетчер за 10%",
-    example8Label: "Диспетчер за 8%",
-    exampleFooter: "С Trucker HQ вместо этого одна фиксированная цена, в хорошую неделю и в плохую. Чем больше возите, тем больше остаётся вам.",
+    exampleEyebrow: "ПРИ $8 000 GROSS В НЕДЕЛЮ",
+    exampleHighLabel: "Диспетчер за 8%",
+    exampleLowLabel: "Диспетчер за 6%",
+    exampleOursLabel: "Trucker HQ, 3%",
+    exampleFooter: "Та же работа диспетчера — вдвое дешевле обычного или ещё дешевле. Разница остаётся у вас, каждую неделю.",
     latestJobsHeading: "Свежие вакансии CDL",
     seeAllJobsHref: "/ru/jobs",
     seeAllJobsLabel: "Все вакансии →",
@@ -281,8 +284,8 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     faqHeading: "Вопросы",
     faq: [
       {
-        q: "Чем фиксированная цена лучше процента?",
-        a: "Диспетчер на проценте зарабатывает больше, когда больше возите вы. Мы берём одинаково каждую неделю, поэтому деньги с хорошей недели остаются у вас.",
+        q: "Сколько вы берёте?",
+        a: "3% от gross каждого груза. Большинство диспетчеров берут за ту же работу 6–8%. При $8 000 в неделю это $240 у нас вместо $480–640.",
       },
       { q: "Нужно подписывать долгий контракт?", a: "Нет. Работаем понедельно. Можно остановиться в любой момент, предупредив за неделю." },
       {
