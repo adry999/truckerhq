@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { buttonClass } from "@/shared/ui/Button";
 
 export function ClaimBanner() {
   return (
@@ -15,7 +16,7 @@ export function ClaimBanner() {
         </div>
         <Link
           href="/claim"
-          className="flex h-[52px] w-full items-center justify-center rounded-xl bg-asphalt px-6 font-display text-xl font-extrabold uppercase tracking-[.05em] text-offwhite hover:bg-green sm:w-auto"
+          className={buttonClass({ variant: "dark", size: "lg", block: true, className: "sm:w-auto" })}
         >
           Claim profile
         </Link>

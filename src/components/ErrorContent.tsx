@@ -2,6 +2,7 @@ import Link from "next/link";
 import StatusPage from "@/components/StatusPage";
 import { getCopy, type Locale } from "@/shared/i18n/locale";
 import { ERROR_COPY } from "@/shared/i18n/status-copy";
+import { buttonClass } from "@/shared/ui/Button";
 
 type ErrorContentProps = {
   lang?: Locale;
@@ -23,13 +24,13 @@ export default function ErrorContent({ lang = "EN", digest, retry }: ErrorConten
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <button
           onClick={() => retry()}
-          className="flex h-[60px] items-center justify-center rounded-xl bg-amber px-8 font-display text-xl font-extrabold uppercase tracking-[.05em] text-asphalt hover:bg-amber-hover"
+          className={buttonClass({ size: "xl", wrap: true })}
         >
           {c.retryLabel}
         </button>
         <Link
           href={c.homeHref}
-          className="flex h-[60px] items-center justify-center rounded-xl border-2 border-offwhite px-8 font-display text-xl font-extrabold uppercase tracking-[.05em] text-offwhite"
+          className={buttonClass({ variant: "outlineLight", size: "xl", wrap: true })}
         >
           {c.homeLabel}
         </Link>

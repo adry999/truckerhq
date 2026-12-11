@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { Button } from "@/shared/ui/Button";
+import { Button, buttonClass } from "@/shared/ui/Button";
 import GuidesList, { GuidesListView } from "@/features/guides/ui/GuidesList";
 
 export function GuidesIndex() {
@@ -45,7 +45,7 @@ export function GuidesIndex() {
             </span>
             <Link
               href="/tools/profit-per-mile"
-              className="mt-1 flex h-12 w-fit items-center rounded-lg bg-asphalt px-6 font-display text-lg font-extrabold uppercase tracking-[.05em] text-offwhite"
+              className={buttonClass({ variant: "dark", wrap: true, className: "mt-1 w-fit" })}
             >
               Open calculator
             </Link>

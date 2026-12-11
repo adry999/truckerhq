@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { MODES, SEARCH_PATH, searchPlaceholder } from "@/features/carriers/model/lookup";
+import { buttonClass } from "@/shared/ui/Button";
 
 // The mode lives in client state so the landing page stays static; it travels
 // to the search route as a hidden field.
@@ -46,7 +47,7 @@ export function LookupSearchBox() {
         </div>
         <button
           type="submit"
-          className="min-h-[60px] rounded-md bg-amber px-8 font-display text-2xl font-extrabold uppercase tracking-[.05em] text-asphalt hover:bg-amber-hover"
+          className={buttonClass({ size: "xl", wrap: true })}
         >
           Search
         </button>

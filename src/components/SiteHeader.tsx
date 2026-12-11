@@ -11,6 +11,7 @@ import {
   SiteHeaderMobileMenuProvider,
 } from "./SiteHeaderMobileMenu";
 import SiteHeaderNavLink from "./SiteHeaderNavLink";
+import { buttonClass } from "@/shared/ui/Button";
 
 const NAV = [
   { label: "Dispatch", href: "/dispatch" },
@@ -101,7 +102,7 @@ export default function SiteHeader({
 
             <Link
               href={startHref}
-              className="hidden h-12 items-center rounded-[10px] bg-amber px-[22px] font-display text-[19px] font-extrabold uppercase tracking-[.05em] text-asphalt hover:bg-amber-hover lg:flex"
+              className={buttonClass({ className: "max-lg:hidden" })}
             >
               {t("Get started", "Начать")}
             </Link>

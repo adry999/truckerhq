@@ -8,6 +8,7 @@ import { getConsentServerSnapshot, getConsentSnapshot, subscribeConsent } from "
 import { useBodyInset } from "@/shared/hooks/useBodyInset";
 import type { Locale } from "@/shared/i18n/locale";
 import { CallLink } from "./CallLink";
+import { buttonClass } from "./Button";
 
 // Pages where "Get started" (the dispatch wizard) is the next step. Not on the wizard itself,
 // and not on /hire-drivers, whose visitors are fleets looking for drivers, not dispatch.
@@ -45,14 +46,14 @@ export function MobileCtaBar({
     >
       <Link
         href={startHref}
-        className="flex h-12 items-center justify-center rounded-[10px] bg-amber px-4 font-display text-xl font-extrabold text-asphalt hover:bg-amber-hover"
+        className={buttonClass()}
       >
         {startLabel}
       </Link>
       <CallLink
         placement="mobile_bar"
         lang={lang}
-        className="flex h-12 items-center justify-center rounded-[10px] border-2 border-offwhite px-4 font-display text-xl font-extrabold text-offwhite"
+        className={buttonClass({ variant: "outlineLight" })}
       >
         {callLabel}
       </CallLink>

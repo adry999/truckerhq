@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cx } from "@/shared/ui/cx";
 import type { DispatchCopy } from "@/features/dispatch/data/dispatch-copy";
+import { buttonClass } from "@/shared/ui/Button";
 
 const CARD_ROWS = "row-span-6 grid grid-rows-subgrid";
 
@@ -59,12 +60,12 @@ export function DispatchPricing({ c }: { c: DispatchCopy }) {
                 </ul>
                 <Link
                   href={c.startHref}
-                  className={cx(
-                    "mt-1.5 flex h-14 items-center justify-center rounded-xl font-display text-xl font-extrabold uppercase tracking-[.05em]",
-                    p.featured
-                      ? "bg-amber text-asphalt hover:bg-amber-hover"
-                      : "border-2 border-asphalt text-asphalt hover:bg-asphalt hover:text-offwhite",
-                  )}
+                  className={buttonClass({
+                    variant: p.featured ? "primary" : "outline",
+                    size: "lg",
+                    wrap: true,
+                    className: "mt-1.5",
+                  })}
                 >
                   {p.cta}
                 </Link>

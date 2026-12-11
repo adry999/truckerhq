@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { NEW_MC_COPY } from "@/features/compliance/data/new-mc-checklist";
 import { getCopy, type Locale } from "@/shared/i18n/locale";
+import { buttonClass } from "@/shared/ui/Button";
 
 export function NewMcCta({ lang = "EN" }: { lang?: Locale }) {
   const c = getCopy(NEW_MC_COPY, lang).cta;
@@ -22,13 +23,13 @@ export function NewMcCta({ lang = "EN" }: { lang?: Locale }) {
           <div className="flex w-full min-w-[280px] flex-col gap-3 sm:w-auto">
             <Link
               href={c.primaryHref}
-              className="flex h-[60px] items-center justify-center rounded-xl bg-amber px-7 font-display text-2xl font-extrabold uppercase tracking-[.05em] text-asphalt hover:bg-amber-hover"
+              className={buttonClass({ size: "xl", wrap: true })}
             >
               {c.primary}
             </Link>
             <Link
               href={c.secondaryHref}
-              className="flex h-[60px] items-center justify-center rounded-xl border-2 border-offwhite px-6 font-display text-2xl font-extrabold uppercase tracking-[.05em] text-offwhite hover:bg-offwhite hover:text-asphalt"
+              className={buttonClass({ variant: "outlineLight", size: "xl", wrap: true })}
             >
               {c.secondary}
             </Link>

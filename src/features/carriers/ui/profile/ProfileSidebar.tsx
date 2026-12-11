@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ProfileCta } from "@/features/carriers/model/profile";
+import { buttonClass } from "@/shared/ui/Button";
 
 export function ProfileSidebar({ cta, dot }: { cta: ProfileCta; dot: string }) {
   return (
@@ -15,7 +16,7 @@ export function ProfileSidebar({ cta, dot }: { cta: ProfileCta; dot: string }) {
           <div className="text-[15px] leading-relaxed text-on-green">{cta.body}</div>
           <Link
             href={cta.href}
-            className="flex h-14 items-center justify-center rounded-xl bg-amber font-display text-xl font-extrabold uppercase tracking-[.05em] text-asphalt hover:bg-amber-hover"
+            className={buttonClass({ size: "lg", wrap: true })}
           >
             {cta.btn}
           </Link>
@@ -30,7 +31,7 @@ export function ProfileSidebar({ cta, dot }: { cta: ProfileCta; dot: string }) {
         </div>
         <Link
           href={`/tools/compliance-alerts?dot=${encodeURIComponent(dot)}`}
-          className="flex h-12 items-center justify-center rounded-[10px] border-2 border-asphalt font-display text-lg font-extrabold uppercase tracking-[.05em] hover:bg-asphalt hover:text-offwhite"
+          className={buttonClass({ variant: "outline", wrap: true })}
         >
           Set alert
         </Link>

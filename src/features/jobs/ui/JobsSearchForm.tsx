@@ -3,6 +3,7 @@
 import { getCopy, type Locale } from "@/shared/i18n/locale";
 import { JOBS_COPY } from "@/features/jobs/data/jobs-copy";
 import { useSearchParam } from "@/shared/hooks/useSearchParam";
+import { buttonClass } from "@/shared/ui/Button";
 
 type JobsSearchFormViewProps = { lang: Locale; q: string; type?: string; equip?: string };
 
@@ -27,7 +28,7 @@ export function JobsSearchFormView({ lang, q, type = "All", equip = "All" }: Job
       />
       <button
         type="submit"
-        className="min-h-[58px] rounded bg-amber px-8 font-display text-xl font-extrabold uppercase tracking-[.05em] text-asphalt"
+        className={buttonClass({ size: "xl", wrap: true })}
       >
         {c.searchButton}
       </button>
