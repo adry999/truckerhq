@@ -1,16 +1,8 @@
 import "server-only";
 import { serverEnv } from "@/server/env";
 import { sendEmail } from "@/server/messaging/email";
-
-const ESCAPES: Record<string, string> = {
-  "&": "&amp;",
-  "<": "&lt;",
-  ">": "&gt;",
-  '"': "&quot;",
-  "'": "&#39;",
-};
-
-const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (c) => ESCAPES[c]);
+import { escapeHtml } from "@/server/messaging/html";
+import { sendTelegram } from "@/server/messaging/telegram";
 
 /** `driver_count` -> `Driver count` */
 const humanize = (key: string) => {
@@ -20,8 +12,36 @@ const humanize = (key: string) => {
 
 const asText = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 
-/** Emails the team a table of the saved lead row; never throws, and no-ops without LEADS_NOTIFY_TO. */
-export async function sendLeadAlert(label: string, row: Record<string, unknown>): Promise<void> {
+// Consent evidence is in the email and in Supabase; the chat summary stays short.
+const SUMMARY_SKIP = new Set(["sms_consent_version", "sms_consent_at", "consent_ip", "consent_user_agent"]);
+const SUMMARY_VALUE_CHARS = 200;
+
+function summaryValue(value: unknown): string {
+  if (value === null || value === undefined) return "";
+  if (Array.isArray(value)) return value.map(String).join(", ");
+  if (typeof value === "object") {
+    return Object.entries(value)
+      .filter(([, on]) => on === true)
+      .map(([key]) => key)
+      .join(", ");
+  }
+  return String(value).trim();
+}
+
+/** Plain-text lead summary for the team chat: one `Field: value` line per non-empty field. */
+export function leadSummary(label: string, row: Record<string, unknown>): string {
+  const lines = Object.entries(row)
+    .filter(([key]) => !SUMMARY_SKIP.has(key))
+    .map(([key, value]) => [humanize(key), summaryValue(value)] as const)
+    .filter(([, value]) => value !== "")
+    .map(([key, value]) => {
+      const short = value.length > SUMMARY_VALUE_CHARS ? `${value.slice(0, SUMMARY_VALUE_CHARS)}…` : value;
+      return `${key}: ${short}`;
+    });
+  return [`New lead: ${label}`, ...lines].join("\n");
+}
+
+async function emailTeam(label: string, row: Record<string, unknown>): Promise<void> {
   const recipients = (serverEnv().LEADS_NOTIFY_TO ?? "")
     .split(",")
     .map((address) => address.trim())
@@ -47,4 +67,13 @@ export async function sendLeadAlert(label: string, row: Record<string, unknown>)
   } catch {
     console.error(`[lead-alert] failed: label="${label}"`);
   }
+}
+
+/**
+ * Tells the team about a saved lead: an email with the full row (needs LEADS_NOTIFY_TO)
+ * and a short Telegram message (needs TELEGRAM_*). Never throws; each channel no-ops
+ * when it is not configured.
+ */
+export async function sendLeadAlert(label: string, row: Record<string, unknown>): Promise<void> {
+  await Promise.all([emailTeam(label, row), sendTelegram(leadSummary(label, row))]);
 }

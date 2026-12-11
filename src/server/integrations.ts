@@ -5,6 +5,7 @@ export type Integrations = {
   supabase: boolean;
   sms: boolean;
   email: boolean;
+  telegram: boolean;
   turnstile: boolean;
   fmcsa: boolean;
   originSecret: boolean;
@@ -17,6 +18,7 @@ export function integrationStatus(): Integrations {
     supabase: Boolean(env.SUPABASE_URL && env.SUPABASE_SECRET_KEY),
     sms: Boolean(env.TWILIO_ACCOUNT_SID && env.TWILIO_AUTH_TOKEN && env.TWILIO_FROM),
     email: Boolean(env.RESEND_API_KEY && env.LEADS_NOTIFY_TO),
+    telegram: Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID),
     turnstile: Boolean(env.TURNSTILE_SECRET_KEY),
     fmcsa: Boolean(env.FMCSA_WEBKEY),
     originSecret: Boolean(env.CF_ORIGIN_SECRET),
@@ -27,6 +29,7 @@ const LABELS: Record<keyof Integrations, string> = {
   supabase: "supabase",
   sms: "twilio-sms",
   email: "resend-email",
+  telegram: "telegram",
   turnstile: "turnstile",
   fmcsa: "fmcsa",
   originSecret: "cf-origin-secret",
