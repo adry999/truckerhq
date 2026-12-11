@@ -11,7 +11,7 @@ describe("renderOfferEmail", () => {
     expect(html).toContain("<li>0% dispatch fee on every load for your first 7 days.</li>");
     expect(html).toContain("<li>After that, our normal fee: 3% of each load.</li>");
     expect(html).toContain("<li>No card and no contract.</li>");
-    expect(html).toContain("<li>For new carriers only, once per MC number.</li>");
+    expect(html).toContain("<li>For new Trucker HQ clients only, once per MC number.</li>");
     expect(html).toContain(`href="${URL_EN}"`);
     expect(html).toContain("Send my details");
   });
