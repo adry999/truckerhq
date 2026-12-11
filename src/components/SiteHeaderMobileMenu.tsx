@@ -47,22 +47,34 @@ export function SiteHeaderMobileMenuProvider({ children }: { children: React.Rea
   return <MenuContext.Provider value={{ open, setOpen, buttonRef }}>{children}</MenuContext.Provider>;
 }
 
-export function SiteHeaderMobileMenuButton() {
+export function SiteHeaderMobileMenuButton({
+  openLabel,
+  closeLabel,
+}: {
+  openLabel: string;
+  closeLabel: string;
+}) {
   const { open, setOpen, buttonRef } = useMenu();
   return (
     <button
       ref={buttonRef}
       type="button"
       onClick={() => setOpen((v) => !v)}
-      aria-label="Menu"
+      aria-label={open ? closeLabel : openLabel}
       aria-expanded={open}
       aria-controls="mobile-menu"
       className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-white/30 lg:hidden"
     >
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F7F7F5" strokeWidth="2.5" strokeLinecap="round">
-        <path d="M4 6h16" />
-        <path d="M4 12h16" />
-        <path d="M4 18h16" />
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F7F7F5" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+        {open ? (
+          <path d="M6 6l12 12M18 6 6 18" />
+        ) : (
+          <>
+            <path d="M4 6h16" />
+            <path d="M4 12h16" />
+            <path d="M4 18h16" />
+          </>
+        )}
       </svg>
     </button>
   );
@@ -73,6 +85,7 @@ type SiteHeaderMobileMenuPanelProps = {
   startHref: string;
   startLabel: string;
   callLabel: string;
+  navLabel: string;
 };
 
 export function SiteHeaderMobileMenuPanel({
@@ -80,6 +93,7 @@ export function SiteHeaderMobileMenuPanel({
   startHref,
   startLabel,
   callLabel,
+  navLabel,
 }: SiteHeaderMobileMenuPanelProps) {
   const { open, setOpen } = useMenu();
   const pathname = usePathname();
@@ -87,7 +101,7 @@ export function SiteHeaderMobileMenuPanel({
   return (
     <nav
       id="mobile-menu"
-      aria-label="Mobile"
+      aria-label={navLabel}
       className="flex max-h-[calc(100dvh-60px)] flex-col gap-1 overflow-y-auto border-t border-white/10 px-4 pb-5 pt-2 lg:hidden"
     >
       {items.map((item) => {
@@ -108,13 +122,13 @@ export function SiteHeaderMobileMenuPanel({
       <Link
         href={startHref}
         onClick={() => setOpen(false)}
-        className="mt-3 flex h-14 items-center justify-center rounded-xl bg-amber font-display text-[22px] font-extrabold uppercase tracking-[.05em] text-asphalt"
+        className="mt-3 flex min-h-14 items-center justify-center rounded-xl bg-amber py-2 text-center font-display text-xl leading-tight sm:text-[22px] font-extrabold uppercase tracking-[.05em] text-asphalt"
       >
         {startLabel}
       </Link>
       <CallLink
         placement="mobile_menu"
-        className="flex h-14 items-center justify-center gap-2 rounded-xl border-2 border-offwhite font-display text-[22px] font-extrabold uppercase tracking-[.05em] text-offwhite"
+        className="flex min-h-14 items-center justify-center gap-2 rounded-xl border-2 border-offwhite py-2 text-center font-display text-xl leading-tight sm:text-[22px] font-extrabold uppercase tracking-[.05em] text-offwhite"
       >
         {callLabel} · {PHONE_DISPLAY}
       </CallLink>

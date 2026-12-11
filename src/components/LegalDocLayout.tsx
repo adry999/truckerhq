@@ -54,12 +54,12 @@ export default function LegalDocLayout({
             </div>
           ))}
 
-          <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-6">
+          <div className="flex flex-wrap gap-x-6 border-t border-border pt-4">
             {otherDocs.map((d) => (
               <Link
                 key={d.href}
                 href={d.href}
-                className="text-[15px] font-semibold text-green hover:underline"
+                className="inline-flex min-h-11 items-center text-[15px] font-semibold text-green hover:underline"
               >
                 {d.label} →
               </Link>

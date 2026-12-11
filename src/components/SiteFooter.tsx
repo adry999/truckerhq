@@ -47,19 +47,19 @@ export default function SiteFooter({ lang = "EN" }: { lang?: Locale }) {
         </div>
         <div className="flex flex-wrap justify-between gap-3 border-t border-white/12 pt-6 text-[13px] text-faint">
           <span>{c.legalLine}</span>
-          <span className="flex flex-wrap gap-x-4 gap-y-1.5">
+          <span className="flex flex-wrap items-center gap-x-4">
             {c.legal.map((l) => (
-              <Link key={l.t} href={l.href} className="text-on-dark-muted hover:text-amber">
+              <Link key={l.t} href={l.href} className="inline-flex min-h-11 items-center text-on-dark-muted hover:text-amber">
                 {l.t}
               </Link>
             ))}
-            <CookieSettingsButton className="text-on-dark-muted hover:text-amber" label={c.cookieSettings} />
-            <span>
-              <Link href="/" className="text-on-dark-muted hover:text-amber">
+            <CookieSettingsButton className="inline-flex min-h-11 items-center text-on-dark-muted hover:text-amber" label={c.cookieSettings} />
+            <span className="inline-flex items-center">
+              <Link href="/" className="inline-flex min-h-11 items-center text-on-dark-muted hover:text-amber">
                 English
               </Link>
               {" · "}
-              <Link href="/ru" className="text-on-dark-muted hover:text-amber">
+              <Link href="/ru" className="inline-flex min-h-11 items-center text-on-dark-muted hover:text-amber">
                 Русский
               </Link>
             </span>

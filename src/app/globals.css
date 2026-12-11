@@ -13,7 +13,7 @@
   --color-border: #dedfdb;
   --color-ink-2: #4b5058;
   --color-ink-3: #3f444b;
-  --color-input-border: #9ca0a8;
+  --color-input-border: #8a8f98;
   --color-green-tint: #e2f0e8;
   --color-amber-tint: #fff7e0;
   --color-divider: #ecedea;
@@ -62,6 +62,8 @@
 
 html {
   overflow-x: clip;
+  /* Anchor jumps land below the sticky header (60px, 72px from sm). */
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -72,7 +74,9 @@ body {
 
 /* Visible keyboard-focus indicator. Wins over any `outline-none` utility
    because these selectors carry an extra type selector, so they always
-   apply once an element is keyboard-focused (WCAG 2.4.7). */
+   apply once an element is keyboard-focused (WCAG 2.4.7).
+   Two rings, dark inside and light outside, so one of them contrasts on
+   every surface: offwhite and white, asphalt, green and amber. */
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
@@ -80,8 +84,9 @@ button:focus-visible,
 summary:focus-visible,
 a:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--color-green);
+  outline: 2px solid var(--color-offwhite);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-asphalt);
 }
 
 .road-line {
