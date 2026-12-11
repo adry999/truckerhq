@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { GuideBlock, GuideBodyData } from "@/features/guides/data/guide-body";
 import { FaqList } from "@/shared/ui/FaqList";
 
-const P = "text-[17px] leading-relaxed text-ink-3";
+const P = "text-lead leading-relaxed text-ink-3";
 
 /** Turns [label](/internal-path) into a Next link; everything else stays text. */
 function Inline({ text }: { text: string }) {
@@ -101,7 +101,7 @@ export function GuideBody({ body, draft }: { body: GuideBodyData; draft: boolean
         </div>
       )}
 
-      <p className="text-[17px] leading-relaxed">{body.summary}</p>
+      <p className="text-lead leading-relaxed">{body.summary}</p>
 
       {body.sections.map((section) => (
         <section key={section.heading} className="flex flex-col gap-5">

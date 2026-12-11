@@ -36,10 +36,10 @@ export default function CarriersIndexPage() {
               <Link
                 key={s.slug}
                 href={`/carriers/${s.slug}`}
-                className="flex h-11 items-center gap-2 rounded-[10px] border-[1.5px] border-border bg-white px-3.5 text-[15px] font-semibold hover:border-green"
+                className="flex h-11 items-center gap-2 rounded-control border-[1.5px] border-border bg-white px-3.5 text-data font-semibold hover:border-green"
               >
                 {s.name}
-                <span className="text-[13px] font-medium text-grey">{s.count}</span>
+                <span className="text-meta font-medium text-grey">{s.count}</span>
               </Link>
             ))}
           </div>

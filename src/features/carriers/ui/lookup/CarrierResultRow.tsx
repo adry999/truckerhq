@@ -20,9 +20,9 @@ export function CarrierResultRow({
     <>
       <span className="col-span-2 flex flex-col gap-0.5 md:col-span-1">
         <span className="flex flex-wrap items-center gap-2">
-          <span className="text-[17px] font-bold">{c.name}</span>
+          <span className="text-lead font-bold">{c.name}</span>
           {c.matchedBy && (
-            <span className="rounded border border-border px-1.5 py-0.5 text-[12px] font-semibold uppercase tracking-[.06em] text-grey">
+            <span className="rounded border border-border px-1.5 py-0.5 text-xs font-semibold uppercase tracking-[.05em] text-grey">
               Matched {c.matchedBy}
             </span>
           )}
@@ -34,12 +34,12 @@ export function CarrierResultRow({
           {[`DOT ${c.dot}`, c.mc].filter((v) => v !== "—").join(" · ")}
         </span>
       </span>
-      <span className="hidden text-[15px] md:block">{c.dot}</span>
-      <span className="hidden text-[15px] md:block">{c.mc}</span>
-      <span className="hidden text-[15px] md:block">{c.trucks || "—"}</span>
+      <span className="hidden text-data md:block">{c.dot}</span>
+      <span className="hidden text-data md:block">{c.mc}</span>
+      <span className="hidden text-data md:block">{c.trucks || "—"}</span>
       <span>
         <span
-          className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-display text-[15px] font-extrabold tracking-[.08em]"
+          className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-display text-data font-extrabold tracking-[.08em]"
           style={{ background: sc.bg, color: sc.fg }}
         >
           <span className="h-2 w-2 rounded-full" style={{ background: sc.dot }} />
@@ -47,7 +47,7 @@ export function CarrierResultRow({
         </span>
       </span>
       <span className="flex justify-end">
-        <span className="flex items-center gap-1.5 rounded-[10px] border-[1.5px] border-border py-0.5 pl-1 pr-1.5">
+        <span className="flex items-center gap-1.5 rounded-control border-[1.5px] border-border py-0.5 pl-1 pr-1.5">
           <span
             className="flex h-7 w-7 items-center justify-center rounded-full font-display text-base font-extrabold"
             style={{
@@ -58,7 +58,7 @@ export function CarrierResultRow({
             {c.score}
           </span>
           <span
-            className="pr-1 font-display text-sm font-extrabold tracking-[.06em]"
+            className="pr-1 font-display text-sm font-extrabold tracking-[.05em]"
             style={{ color: healthTextColor(c.score) }}
           >
             {healthLabel(c.score)}

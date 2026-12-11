@@ -6,7 +6,7 @@ export function HomeFacts({ c }: { c: HomeCopy }) {
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-8 gap-y-4 px-4 py-5 sm:grid-cols-3 sm:px-6">
         {c.facts.map((f) => (
           <div key={f.k} className="flex flex-col gap-0.5">
-            <span className="text-[13px] text-grey">{f.k}</span>
+            <span className="text-meta text-grey">{f.k}</span>
             <span className="text-base font-semibold">{f.v}</span>
           </div>
         ))}

@@ -15,14 +15,14 @@ export function ProfitGuide({ lang = "EN" }: { lang?: Locale }) {
         <p className="text-sm text-grey">{t.updated(t.updatedDate)}</p>
         <h2 className="font-display text-4xl font-extrabold md:text-5xl">{t.heading}</h2>
         <p className="text-lg leading-relaxed text-ink-2">{t.intro}</p>
-        <ol className="flex list-decimal flex-col gap-2 pl-5 text-[17px] leading-relaxed text-ink-2">
+        <ol className="flex list-decimal flex-col gap-2 pl-5 text-lead leading-relaxed text-ink-2">
           {t.steps.map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
 
         <h3 className="mt-4 font-display text-3xl font-extrabold">{t.exampleHeading}</h3>
-        <p className="text-[17px] leading-relaxed text-ink-2">
+        <p className="text-lead leading-relaxed text-ink-2">
           {t.exampleText({
             loadPay: usd(inputs.loadPay),
             loadedMiles: miles(inputs.loadedMiles),
@@ -35,7 +35,7 @@ export function ProfitGuide({ lang = "EN" }: { lang?: Locale }) {
             weekMiles: miles(inputs.weekMiles),
           })}
         </p>
-        <ul className="flex list-disc flex-col gap-2 pl-5 text-[17px] leading-relaxed text-ink-2">
+        <ul className="flex list-disc flex-col gap-2 pl-5 text-lead leading-relaxed text-ink-2">
           <li>{`${t.totalMiles}: ${miles(result.totalMiles)}`}</li>
           <li>{`${t.fuel}: ${usd(result.fuel)}`}</li>
           <li>{`${t.maintenance}: ${usd(result.maintenance)}`}</li>
@@ -50,7 +50,7 @@ export function ProfitGuide({ lang = "EN" }: { lang?: Locale }) {
         </ul>
 
         <h3 className="mt-4 font-display text-3xl font-extrabold">{t.goodHeading}</h3>
-        <p className="text-[17px] leading-relaxed text-ink-2">
+        <p className="text-lead leading-relaxed text-ink-2">
           {t.goodBefore}
           <b>{t.goodWord}</b>
           {t.goodMid1(usd(GOOD_PER_MILE))}
@@ -65,7 +65,7 @@ export function ProfitGuide({ lang = "EN" }: { lang?: Locale }) {
           {faq.map((f) => (
             <div key={f.q}>
               <dt className="text-lg font-bold">{f.q}</dt>
-              <dd className="mt-1 text-[17px] leading-relaxed text-ink-2">{f.a}</dd>
+              <dd className="mt-1 text-lead leading-relaxed text-ink-2">{f.a}</dd>
             </div>
           ))}
         </dl>

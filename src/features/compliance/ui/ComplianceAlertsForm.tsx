@@ -99,7 +99,7 @@ export default function ComplianceAlertsForm({ lang = "EN", initialDot = "" }: {
             <button
               type="button"
               onClick={watchAnother}
-              className="flex h-[52px] items-center px-2 font-sans text-[15px] font-semibold text-green underline"
+              className="flex h-[52px] items-center px-2 font-sans text-data font-semibold text-green underline"
             >
               {copy.watchAnother}
             </button>
@@ -173,7 +173,7 @@ export default function ComplianceAlertsForm({ lang = "EN", initialDot = "" }: {
             </div>
           </div>
 
-          <span className="text-[13px] leading-relaxed text-grey">
+          <span className="text-meta leading-relaxed text-grey">
             {copy.disclosure.before}{" "}
             <Link href="/sms-terms" className="underline hover:text-asphalt">
               {copy.disclosure.smsTerms}
@@ -203,17 +203,17 @@ export default function ComplianceAlertsForm({ lang = "EN", initialDot = "" }: {
 
       <aside className="flex flex-col gap-4">
         <div className="flex flex-col gap-3.5 rounded-lg bg-asphalt p-6 text-offwhite">
-          <span className="font-display text-[15px] font-bold tracking-[.1em] text-amber">
+          <span className="font-display text-data font-bold tracking-[.08em] text-amber">
             {copy.sampleEyebrow}
           </span>
-          <div className="max-w-[340px] rounded-2xl rounded-bl-md bg-chat-bubble p-4 text-[15px] leading-relaxed">
+          <div className="max-w-[340px] rounded-2xl rounded-bl-md bg-chat-bubble p-4 text-data leading-relaxed">
             {getCopy(SAMPLES, textLang)}
           </div>
-          <span className="text-[13px] text-on-dark-muted">{copy.sampleStamp}</span>
+          <span className="text-meta text-on-dark-muted">{copy.sampleStamp}</span>
         </div>
         <div className="flex flex-col gap-2.5 rounded-lg border border-border bg-white p-[22px]">
           <h2 className="font-display text-2xl font-extrabold">{copy.whyHeading}</h2>
-          <p className="text-[15px] leading-relaxed text-ink-3">{copy.whyBody}</p>
+          <p className="text-data leading-relaxed text-ink-3">{copy.whyBody}</p>
         </div>
       </aside>
     </div>

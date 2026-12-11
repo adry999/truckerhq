@@ -42,7 +42,7 @@ describe("Button", () => {
     const cls = buttonClass();
     expect(cls).toContain("uppercase");
     expect(cls).toContain("tracking-[.04em]");
-    expect(cls).toContain("rounded-[10px]");
+    expect(cls).toContain("rounded-control");
     expect(cls).toContain("active:translate-y-px");
   });
 

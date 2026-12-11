@@ -14,7 +14,7 @@ export function LookupSearchFallback({ query }: { query: string }) {
       <section className="bg-asphalt">
         <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
           <div className="flex max-w-2xl gap-1.5 rounded-lg border-2 border-amber bg-white p-1.5">
-            <div className="min-h-[50px] flex-1 px-3.5 py-3 font-sans text-[17px] text-asphalt">{query}</div>
+            <div className="min-h-[50px] flex-1 px-3.5 py-3 font-sans text-lead text-asphalt">{query}</div>
             <div className={buttonClass({ wrap: true })}>
               Search
             </div>

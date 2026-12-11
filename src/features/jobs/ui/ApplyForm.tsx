@@ -52,7 +52,7 @@ export default function ApplyForm({ jobSlug }: { jobSlug: string }) {
         >
           Application sent
         </h2>
-        <span className="text-[15px] leading-relaxed text-ink-2">
+        <span className="text-data leading-relaxed text-ink-2">
           A Trucker HQ recruiter will call you within one business day. Keep your phone on.
         </span>
       </div>
@@ -121,7 +121,7 @@ export default function ApplyForm({ jobSlug }: { jobSlug: string }) {
         {status === "submitting" ? "Sending..." : "Send application"}
       </Button>
       <FormError message={error} />
-      <span className="text-[13px] leading-relaxed text-grey">
+      <span className="text-meta leading-relaxed text-grey">
         A recruiter calls you back within one business day. By submitting,
         you agree to receive a call and text about your application at this
         number. Msg &amp; data rates may apply. Reply STOP to opt out. See{" "}

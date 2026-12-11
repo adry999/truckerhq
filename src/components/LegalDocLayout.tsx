@@ -38,7 +38,7 @@ export default function LegalDocLayout({
 
           <p className="text-sm text-grey">Last updated: {lastUpdated}</p>
 
-          <div className="rounded-lg bg-amber-tint p-5 text-[15px] leading-relaxed text-ink-2">
+          <div className="rounded-lg bg-amber-tint p-5 text-data leading-relaxed text-ink-2">
             Outline only. The final text must be written or reviewed by a
             lawyer before launch.
           </div>
@@ -59,7 +59,7 @@ export default function LegalDocLayout({
               <Link
                 key={d.href}
                 href={d.href}
-                className="inline-flex min-h-11 items-center text-[15px] font-semibold text-green hover:underline"
+                className="inline-flex min-h-11 items-center text-data font-semibold text-green hover:underline"
               >
                 {d.label} →
               </Link>

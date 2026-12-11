@@ -19,18 +19,18 @@ export function SummaryAside({ step, data, c }: { step: number; data: DispatchDa
   return (
     <aside className="flex flex-col gap-4 min-[900px]:sticky min-[900px]:top-24 min-[900px]:self-start">
       <div className="flex flex-col gap-2 rounded-lg bg-asphalt p-5 text-offwhite">
-        <span className="font-display text-[13px] font-bold tracking-[.14em] text-amber">
+        <span className="font-display text-meta font-bold tracking-[.14em] text-amber">
           {a.price}
         </span>
         <span className="font-display text-4xl font-extrabold text-offwhite">{DISPATCH_PERCENT}</span>
-        <span className="text-[13px] leading-relaxed text-on-dark-muted">
+        <span className="text-meta leading-relaxed text-on-dark-muted">
           {a.note}
         </span>
       </div>
 
       <Card className="flex flex-col gap-2.5 p-5">
         <span className="font-display text-lg font-extrabold uppercase">{a.soFar}</span>
-        <div className="flex flex-col gap-2 text-[15px]">
+        <div className="flex flex-col gap-2 text-data">
           <SummaryRow label={a.equipment} value={label(data.trailer)} />
           <SummaryRow label={a.trucks} value={String(trucks)} />
           <SummaryRow label={a.drivers} value={label(data.driver)} />

@@ -28,7 +28,7 @@ export function FormError({ message }: { message: string | null }) {
       tabIndex={-1}
       role="alert"
       aria-live="assertive"
-      className="text-[13px] font-semibold text-red outline-none"
+      className="text-meta font-semibold text-red outline-none"
     >
       {message}
     </p>

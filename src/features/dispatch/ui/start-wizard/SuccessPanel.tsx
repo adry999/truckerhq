@@ -37,7 +37,7 @@ export function SuccessPanel({
         <span className="font-display text-lg font-extrabold uppercase">{s.readyHeading}</span>
         <ul className="mt-3 flex flex-col gap-2.5">
           {s.ready.map((item) => (
-            <li key={item} className="flex items-start gap-2.5 text-[15px] leading-relaxed">
+            <li key={item} className="flex items-start gap-2.5 text-data leading-relaxed">
               <CheckIcon size={20} strokeWidth={3.5} className="mt-0.5 shrink-0 text-green" />
               {item}
             </li>

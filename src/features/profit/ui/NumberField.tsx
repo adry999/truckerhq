@@ -29,8 +29,8 @@ export function NumberField({
       <label htmlFor={id} className="text-sm font-semibold">
         {label}
       </label>
-      <span className="flex h-14 items-center overflow-hidden rounded-[10px] border-[1.5px] border-input-border focus-within:border-green">
-        <span aria-hidden="true" className="pl-3.5 text-[17px] text-grey">
+      <span className="flex h-14 items-center overflow-hidden rounded-control border-[1.5px] border-input-border focus-within:border-green">
+        <span aria-hidden="true" className="pl-3.5 text-lead text-grey">
           {prefix}
         </span>
         <input
@@ -49,12 +49,12 @@ export function NumberField({
         </span>
       </span>
       {error && (
-        <span id={errorId} className="text-[13px] font-semibold text-red">
+        <span id={errorId} className="text-meta font-semibold text-red">
           {error}
         </span>
       )}
       {note && (
-        <span id={noteId} className="text-[13px] text-grey">
+        <span id={noteId} className="text-meta text-grey">
           {note}
         </span>
       )}

@@ -15,7 +15,7 @@ type CardBase = {
 function CardText({ title, description }: Pick<CardBase, "title" | "description">) {
   return (
     <span className="flex flex-col gap-0.5">
-      <span className="font-display text-lg font-extrabold tracking-[.02em]">{title}</span>
+      <span className="font-display text-lg font-extrabold">{title}</span>
       {description && <span className="text-sm text-ink-2">{description}</span>}
     </span>
   );
@@ -109,7 +109,7 @@ export function ChoiceGroup({
       <legend className="mb-2 text-sm font-semibold">{legend}</legend>
       <div className={className ?? "flex flex-col gap-2.5"}>{children}</div>
       {error && (
-        <div id={errorId} role="alert" className="text-[13px] font-semibold text-red">
+        <div id={errorId} role="alert" className="text-meta font-semibold text-red">
           {error}
         </div>
       )}

@@ -42,7 +42,7 @@ export function StateHero({
           <span className="text-amber">{stateName}</span>
         </div>
         <div className="flex flex-wrap items-center gap-3.5">
-          <span className="flex h-14 min-w-[72px] items-center justify-center rounded-[10px] border-2 border-offwhite bg-green px-3 font-display text-[34px] font-extrabold">
+          <span className="flex h-14 min-w-[72px] items-center justify-center rounded-control border-2 border-offwhite bg-green px-3 font-display text-4xl font-extrabold">
             {stateAbbr}
           </span>
           <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl md:text-7xl">

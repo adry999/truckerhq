@@ -18,7 +18,7 @@ export function StateCtas({
   return (
     <section className="mx-auto grid w-full max-w-6xl gap-5 px-4 py-8 sm:px-6 md:py-14">
       <div className="grid gap-5 md:grid-cols-2">
-        <div className="rounded-[10px] bg-green p-1.5">
+        <div className="rounded-control bg-green p-1.5">
           <div className="flex h-full flex-col gap-3.5 rounded-md border-[1.5px] border-white/70 p-6 text-offwhite">
             <Eyebrow tone="amberOnGreen">
               {dispatchCtaEyebrow}
@@ -36,7 +36,7 @@ export function StateCtas({
             </ButtonRow>
           </div>
         </div>
-        <div className="flex flex-col gap-3.5 rounded-[10px] bg-asphalt p-6 text-offwhite shadow-[inset_0_0_0_1.5px_rgba(247,247,245,.14)]">
+        <div className="flex flex-col gap-3.5 rounded-control bg-asphalt p-6 text-offwhite shadow-[inset_0_0_0_1.5px_rgba(247,247,245,.14)]">
           <Eyebrow tone="amber">
             HIRING IN {stateName.toUpperCase()}?
           </Eyebrow>

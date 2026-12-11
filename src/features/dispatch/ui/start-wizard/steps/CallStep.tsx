@@ -55,10 +55,10 @@ export function CallStep({ data, dispatch, headingRef, c, fieldErrors }: StepPro
           label={c.call.language}
           labels={c.options}
           containerClassName="grid max-w-[340px] grid-cols-2 gap-2"
-          buttonClassName="h-[50px] px-3 font-sans text-[15px] font-semibold"
+          buttonClassName="h-[50px] px-3 font-sans text-data font-semibold"
         />
       </div>
-      <p className="text-[13px] leading-relaxed text-grey">
+      <p className="text-meta leading-relaxed text-grey">
         {c.call.disclosure.before}
         <Link href="/sms-terms" className="underline">
           {c.call.disclosure.sms}

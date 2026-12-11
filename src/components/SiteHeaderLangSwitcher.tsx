@@ -49,7 +49,7 @@ export default function SiteHeaderLangSwitcher({ ru, enHref, ruHref }: SiteHeade
         aria-label={ru ? "Язык: русский" : "Language: English"}
         aria-expanded={langOpen}
         aria-controls="lang-menu"
-        className="flex h-11 items-center gap-2 rounded-[10px] border border-white/30 px-2.5 font-display text-lg font-extrabold tracking-[.06em] text-offwhite hover:border-amber sm:h-12 sm:px-3"
+        className="flex h-11 items-center gap-2 rounded-control border border-white/30 px-2.5 font-display text-lg font-extrabold tracking-[.05em] text-offwhite hover:border-amber sm:h-12 sm:px-3"
       >
         {ru ? "RU" : "EN"}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2A900" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -82,7 +82,7 @@ export default function SiteHeaderLangSwitcher({ ru, enHref, ruHref }: SiteHeade
                   }`}
                 >
                   {name}
-                  <span className="font-display text-[15px] font-extrabold tracking-[.06em] text-grey">
+                  <span className="font-display text-data font-extrabold tracking-[.05em] text-grey">
                     {code}
                   </span>
                 </Link>

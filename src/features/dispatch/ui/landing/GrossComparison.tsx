@@ -9,12 +9,12 @@ function money(n: number) {
   return "$" + Math.round(n).toLocaleString("en-US");
 }
 
-const HEAD = "py-2.5 font-display text-sm font-bold tracking-[.12em] text-faint";
-const NAME = "border-t border-white/14 py-3.5 text-[15px] leading-snug sm:text-base";
+const HEAD = "py-2.5 font-display text-sm font-bold tracking-[.14em] text-faint";
+const NAME = "border-t border-white/14 py-3.5 text-data leading-snug sm:text-base";
 const NUMERIC = "pl-4 text-right sm:pl-6";
-const VALUE = `${NUMERIC} border-t border-white/14 py-3.5 font-display text-2xl font-extrabold sm:text-[28px]`;
-const MATRIX_HEAD = "whitespace-nowrap p-3 font-display text-[15px] font-extrabold tracking-[.04em] sm:p-4 sm:text-[17px] sm:tracking-[.06em]";
-const MATRIX_CELL = "border-t border-divider p-3 text-[13px] leading-snug sm:p-4 sm:text-sm";
+const VALUE = `${NUMERIC} border-t border-white/14 py-3.5 font-display text-2xl font-extrabold sm:text-3xl`;
+const MATRIX_HEAD = "whitespace-nowrap p-3 font-display text-data font-extrabold tracking-[.04em] sm:p-4 sm:text-lead sm:tracking-[.05em]";
+const MATRIX_CELL = "border-t border-divider p-3 text-meta leading-snug sm:p-4 sm:text-sm";
 
 export function GrossComparison({ lang = "EN" }: { lang?: Locale }) {
   const [gross, setGross] = useState(8000);
@@ -29,7 +29,7 @@ export function GrossComparison({ lang = "EN" }: { lang?: Locale }) {
 
   return (
     <div className="grid gap-6 md:grid-cols-2">
-      <div className="flex flex-col gap-[22px] rounded-[10px] bg-surface-dark p-6 shadow-[inset_0_0_0_1.5px_rgba(247,247,245,.14)]">
+      <div className="flex flex-col gap-[22px] rounded-control bg-surface-dark p-6 shadow-[inset_0_0_0_1.5px_rgba(247,247,245,.14)]">
         <label className="flex flex-col gap-3">
           <span className="flex items-baseline justify-between gap-3">
             <span className="text-base font-semibold">
@@ -48,7 +48,7 @@ export function GrossComparison({ lang = "EN" }: { lang?: Locale }) {
             onChange={(e) => setGross(Number(e.target.value))}
             className="h-11 w-full accent-amber [&::-webkit-slider-thumb]:h-7 [&::-webkit-slider-thumb]:w-7 [&::-moz-range-thumb]:h-7 [&::-moz-range-thumb]:w-7"
           />
-          <span className="flex justify-between text-[13px] text-faint">
+          <span className="flex justify-between text-meta text-faint">
             <span>$3,000</span>
             <span>$16,000</span>
           </span>
@@ -70,7 +70,7 @@ export function GrossComparison({ lang = "EN" }: { lang?: Locale }) {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-[10px] bg-white text-asphalt">
+      <div className="overflow-hidden rounded-control bg-white text-asphalt">
         <div className="grid grid-cols-[1.1fr_1fr_1fr] md:h-full md:grid-rows-[auto] md:auto-rows-fr">
           <div className="bg-surface-muted p-3 sm:p-4" />
           <div className={`${MATRIX_HEAD} bg-surface-muted`}>{c.percentageHead}</div>

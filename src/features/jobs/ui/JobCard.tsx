@@ -35,18 +35,18 @@ export default function JobCard({
     <>
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
-          <span className="font-display text-[26px] font-extrabold uppercase leading-tight">{title}</span>
+          <span className="font-display text-2xl font-extrabold uppercase leading-tight">{title}</span>
           <span className="text-sm text-ink-2">{meta}</span>
         </div>
         {score !== undefined && (
           <span className="flex shrink-0 items-center gap-1.5 rounded-2xl border-[1.5px] border-border py-0.5 pl-1 pr-2">
             <HealthBadge score={score} size="sm" />
-            <span className="text-[13px] font-semibold text-ink-2">{healthLabel}</span>
+            <span className="text-meta font-semibold text-ink-2">{healthLabel}</span>
           </span>
         )}
       </div>
       <div className="flex flex-wrap items-baseline gap-2">
-        <span className="font-display text-[34px] font-extrabold tabular-nums text-green">{pay}</span>
+        <span className="font-display text-4xl font-extrabold tabular-nums text-green">{pay}</span>
         {payNote && <span className="text-sm text-ink-2">{payNote}</span>}
       </div>
       <div className="flex flex-wrap gap-1.5">
@@ -61,10 +61,10 @@ export default function JobCard({
           </Badge>
         ))}
       </div>
-      <div className="flex justify-between border-t border-divider pt-3 text-[13px] text-grey">
+      <div className="flex justify-between border-t border-divider pt-3 text-meta text-grey">
         <span>{posted}</span>
         {ctaLabel && (
-          <span className="font-display text-[17px] font-bold tracking-[.05em] text-green">{ctaLabel}</span>
+          <span className="font-display text-lead font-bold tracking-[.05em] text-green">{ctaLabel}</span>
         )}
       </div>
     </>

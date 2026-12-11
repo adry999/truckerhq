@@ -1,7 +1,7 @@
 import { MAX_TRUCKS } from "@/features/dispatch/model/dispatch-start";
 
 const BUTTON =
-  "flex h-[50px] w-[50px] items-center justify-center rounded-[10px] border-[1.5px] border-input-border font-display text-2xl font-extrabold text-asphalt disabled:opacity-30";
+  "flex h-[50px] w-[50px] items-center justify-center rounded-control border-[1.5px] border-input-border font-display text-2xl font-extrabold text-asphalt disabled:opacity-30";
 
 export function TruckCounter({
   value,
@@ -27,7 +27,7 @@ export function TruckCounter({
       </button>
       <output
         aria-live="polite"
-        className="flex h-[50px] w-[70px] items-center justify-center rounded-[10px] border-[1.5px] border-border bg-white font-display text-2xl font-extrabold tabular-nums"
+        className="flex h-[50px] w-[70px] items-center justify-center rounded-control border-[1.5px] border-border bg-white font-display text-2xl font-extrabold tabular-nums"
       >
         {value}
       </output>

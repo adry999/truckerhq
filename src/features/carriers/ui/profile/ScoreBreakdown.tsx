@@ -5,12 +5,12 @@ import { factorPercent, isFactorHealthy } from "@/features/carriers/ui/profile/f
 export function ScoreBreakdown({ factors }: { factors: ScoreFactor[] }) {
   return (
     <div className="flex flex-col gap-4 rounded-lg border border-border bg-white p-[22px]">
-      <h2 className="font-display text-[28px] font-extrabold uppercase">
+      <h2 className="font-display text-3xl font-extrabold uppercase">
         Score breakdown
       </h2>
       {factors.map((b) => (
         <div key={b.t} className="flex flex-col gap-1.5">
-          <div className="flex justify-between gap-3 text-[15px]">
+          <div className="flex justify-between gap-3 text-data">
             <span className="font-semibold">{b.t}</span>
             <span className="tabular-nums text-ink-2">
               <b className="text-asphalt">{b.v}</b> / {b.max}

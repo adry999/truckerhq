@@ -39,7 +39,7 @@ export function FilterChips({
             href={buildFilterHref(basePath, current, param, option)}
             aria-current={isActive ? "page" : undefined}
             className={cx(
-              "flex h-11 shrink-0 items-center rounded-[10px] border-[1.5px] px-3.5 font-display text-base font-extrabold",
+              "flex h-11 shrink-0 items-center rounded-control border-[1.5px] px-3.5 font-display text-base font-extrabold",
               isActive
                 ? "border-asphalt bg-asphalt text-offwhite"
                 : "border-border bg-white text-asphalt",

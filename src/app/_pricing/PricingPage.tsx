@@ -42,11 +42,11 @@ export function PricingPage({ lang }: { lang: Locale }) {
               </h1>
               <p className="max-w-xl text-lg leading-relaxed text-on-dark">{t.intro}</p>
             </div>
-            <div className="grid grid-cols-3 divide-x divide-white/20 rounded-[10px] border-[1.5px] border-white/30 py-5 sm:py-6">
+            <div className="grid grid-cols-3 divide-x divide-white/20 rounded-control border-[1.5px] border-white/30 py-5 sm:py-6">
               {t.facts.map((f) => (
                 <div key={f.label} className="flex min-w-0 flex-col gap-1 px-3 sm:px-5">
                   <div className="font-display text-xl font-extrabold leading-none text-amber sm:text-3xl">{f.value}</div>
-                  <div className="text-[13px] leading-snug text-on-green-muted sm:text-sm">{f.label}</div>
+                  <div className="text-meta leading-snug text-on-green-muted sm:text-sm">{f.label}</div>
                 </div>
               ))}
             </div>
@@ -64,11 +64,11 @@ export function PricingPage({ lang }: { lang: Locale }) {
             <p className="max-w-2xl text-lg leading-relaxed text-ink-2">{t.hireIntro}</p>
             <div className="grid gap-4 md:grid-cols-2">
               {[fallback.jobPost, fallback.full].map((plan) => (
-                <div key={plan.name} className="flex flex-col gap-3.5 rounded-[10px] border-[1.5px] border-border bg-white p-6">
+                <div key={plan.name} className="flex flex-col gap-3.5 rounded-control border-[1.5px] border-border bg-white p-6">
                   <div className="font-display text-4xl font-extrabold uppercase">{plan.name}</div>
                   <ul className="flex flex-1 flex-col gap-2.5">
                     {plan.items.map((it) => (
-                      <li key={it} className="flex gap-2.5 text-[15px] leading-snug">
+                      <li key={it} className="flex gap-2.5 text-data leading-snug">
                         <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-sm bg-amber" />
                         {it}
                       </li>

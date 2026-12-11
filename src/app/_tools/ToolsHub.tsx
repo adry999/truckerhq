@@ -59,7 +59,7 @@ export function ToolsHub({ lang }: { lang: Locale }) {
             <div className="font-display text-5xl font-extrabold uppercase leading-[0.92] md:text-6xl">
               {t.lookup.title}
             </div>
-            <p className="max-w-md text-[17px] leading-relaxed text-on-green">{t.lookup.desc}</p>
+            <p className="max-w-md text-lead leading-relaxed text-on-green">{t.lookup.desc}</p>
             {t.lookup.note && <p className="text-sm text-amber">{t.lookup.note}</p>}
             <div className="mt-auto flex flex-col gap-[18px]">
               <div className="flex max-w-md items-center gap-3.5 rounded-md bg-white p-4 text-asphalt">
@@ -69,11 +69,11 @@ export function ToolsHub({ lang }: { lang: Locale }) {
                   </div>
                 </div>
                 <div className="flex min-w-0 flex-col gap-0.5">
-                  <span className="w-fit rounded border border-border px-1.5 py-0.5 text-[12px] font-semibold uppercase tracking-[.08em] text-grey">
+                  <span className="w-fit rounded border border-border px-1.5 py-0.5 text-xs font-semibold uppercase tracking-[.08em] text-grey">
                     {t.lookup.demoLabel}
                   </span>
                   <span className="text-base font-bold">{t.lookup.demoName}</span>
-                  <span className="text-[13px] text-ink-2">{t.lookup.demoMeta}</span>
+                  <span className="text-meta text-ink-2">{t.lookup.demoMeta}</span>
                 </div>
               </div>
               <div className="flex items-center gap-2 font-display text-xl font-extrabold uppercase tracking-[.05em] text-amber">
@@ -92,10 +92,10 @@ export function ToolsHub({ lang }: { lang: Locale }) {
                 i < 2 ? "md:col-span-2" : "md:col-span-3",
               )}
             >
-              <div className="font-display text-[30px] font-extrabold uppercase leading-tight">
+              <div className="font-display text-3xl font-extrabold uppercase leading-tight">
                 {tool.name}
               </div>
-              <div className="flex-1 text-[15px] leading-relaxed text-ink-3">{tool.desc}</div>
+              <div className="flex-1 text-data leading-relaxed text-ink-3">{tool.desc}</div>
               <div className="flex items-center gap-2 font-display text-lg font-extrabold uppercase tracking-[.05em] text-green">
                 {tool.cta}
                 <Arrow size={16} />
@@ -113,7 +113,7 @@ export function ToolsHub({ lang }: { lang: Locale }) {
                 <Link
                   key={s.slug}
                   href={`/carriers/${s.slug}`}
-                  className="flex h-11 items-center rounded-md border-[1.5px] border-border bg-offwhite px-3.5 text-[15px] font-semibold hover:border-green hover:text-green"
+                  className="flex h-11 items-center rounded-md border-[1.5px] border-border bg-offwhite px-3.5 text-data font-semibold hover:border-green hover:text-green"
                 >
                   {s.name}
                 </Link>

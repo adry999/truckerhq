@@ -2,7 +2,7 @@ import { healthColor, healthOnColor } from "@/shared/lib/health-score";
 import { cx } from "@/shared/ui/cx";
 
 const SIZES = {
-  sm: "h-[26px] w-[26px] text-[15px]",
+  sm: "h-[26px] w-[26px] text-data",
   md: "h-7 w-7 text-base",
 } as const;
 

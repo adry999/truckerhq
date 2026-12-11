@@ -26,7 +26,7 @@ export function DispatchHero({ c, lang = "EN" }: { c: DispatchCopy; lang?: Local
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-asphalt/94 via-asphalt/70 to-asphalt/35" />
       <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:items-center md:py-28 lg:grid-cols-[minmax(0,1fr)_400px]">
         <div className="flex flex-col gap-5">
-          <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl lg:text-[80px]">
+          <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl lg:text-7xl">
             {c.h1Line1}
             <br />
             <span className="text-amber lg:whitespace-nowrap">{c.h1Line2}</span>
@@ -41,7 +41,7 @@ export function DispatchHero({ c, lang = "EN" }: { c: DispatchCopy; lang?: Local
             </CallLink>
           </ButtonRow>
         </div>
-        <div className="justify-self-end w-full max-w-[420px] rounded-[10px] bg-green p-1.5">
+        <div className="justify-self-end w-full max-w-[420px] rounded-control bg-green p-1.5">
           <div className="flex flex-col gap-3.5 rounded-md border-[1.5px] border-white/70 p-6">
             <Eyebrow tone="amberOnGreen">
               {c.cardEyebrow}

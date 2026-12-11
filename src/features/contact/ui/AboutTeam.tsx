@@ -14,7 +14,7 @@ export function AboutTeam() {
               <div className="aspect-[4/5] w-20 shrink-0 rounded-lg bg-border sm:w-auto" />
               <div className="flex flex-col gap-0.5">
                 <span className="text-lg font-bold">{p.name}</span>
-                <span className="text-[15px] text-ink-2">{p.role}</span>
+                <span className="text-data text-ink-2">{p.role}</span>
                 <span className="text-sm text-grey">{p.note}</span>
               </div>
             </div>

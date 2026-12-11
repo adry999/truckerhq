@@ -65,7 +65,7 @@ export function SiteHeaderMobileMenuButton({
       aria-label={open ? closeLabel : openLabel}
       aria-expanded={open}
       aria-controls="mobile-menu"
-      className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-white/30 lg:hidden"
+      className="flex h-11 w-11 items-center justify-center rounded-control border border-white/30 lg:hidden"
     >
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F7F7F5" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
         {open ? (

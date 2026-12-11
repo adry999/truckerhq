@@ -24,7 +24,7 @@ export function ProfilePanels({ panels }: { panels: ProfilePanel[] }) {
               {p.rows.map(([k, v, color]) => (
                 <div
                   key={k}
-                  className="-mt-px flex items-center justify-between gap-3 border-t border-divider py-3.5 text-[15px] tabular-nums"
+                  className="-mt-px flex items-center justify-between gap-3 border-t border-divider py-3.5 text-data tabular-nums"
                 >
                   <span className="shrink-0 whitespace-nowrap text-ink-2">{k}</span>
                   <span className="text-right font-semibold" style={color ? { color } : undefined}>

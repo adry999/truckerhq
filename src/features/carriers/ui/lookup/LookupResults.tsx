@@ -51,7 +51,7 @@ export function LookupResults({
               defaultValue={query}
               aria-label="Search carriers"
               placeholder="DOT, MC or name"
-              className="min-h-[50px] min-w-0 flex-1 border-0 bg-transparent px-3.5 font-sans text-[17px] text-asphalt outline-none"
+              className="min-h-[50px] min-w-0 flex-1 border-0 bg-transparent px-3.5 font-sans text-lead text-asphalt outline-none"
             />
             <button
               type="submit"
@@ -68,7 +68,7 @@ export function LookupResults({
           <div className="flex flex-col gap-1.5">
             <Link
               href={LOOKUP_PATH}
-              className="flex min-h-11 w-fit items-center font-display text-[17px] font-bold uppercase tracking-[.04em] text-green"
+              className="flex min-h-11 w-fit items-center font-display text-lead font-bold uppercase tracking-[.04em] text-green"
             >
               ← New search
             </Link>
@@ -82,14 +82,14 @@ export function LookupResults({
               <Link
                 key={s}
                 href={statusHref(query, s, mode)}
-                className={`flex h-11 items-center gap-2 rounded-[10px] px-3.5 font-display text-base font-extrabold tracking-[.06em] ${
+                className={`flex h-11 items-center gap-2 rounded-control px-3.5 font-display text-base font-extrabold tracking-[.05em] ${
                   status === s
                     ? "border-[1.5px] border-asphalt bg-asphalt text-offwhite"
                     : "border-[1.5px] border-border bg-white text-asphalt"
                 }`}
               >
                 {s}
-                <span className="font-sans text-[13px] font-semibold opacity-75">
+                <span className="font-sans text-meta font-semibold opacity-75">
                   {countByStatus(matched, s)}
                 </span>
               </Link>
@@ -98,7 +98,7 @@ export function LookupResults({
         </div>
 
         <div className="overflow-hidden rounded-lg border border-border bg-white">
-          <div className="hidden grid-cols-[2.4fr_1fr_1fr_80px_130px_110px] gap-4 bg-asphalt px-5 py-3.5 font-display text-[15px] font-bold tracking-[.1em] text-offwhite md:grid">
+          <div className="hidden grid-cols-[2.4fr_1fr_1fr_80px_130px_110px] gap-4 bg-asphalt px-5 py-3.5 font-display text-data font-bold tracking-[.08em] text-offwhite md:grid">
             <span>CARRIER</span>
             <span>DOT</span>
             <span>MC</span>
@@ -124,7 +124,7 @@ export function LookupResults({
             </div>
           )}
         </div>
-        <div className="text-[13px] text-grey">
+        <div className="text-meta text-grey">
           {dataSourceNote(usingLiveData, liveSearchAvailable)}
         </div>
       </section>

@@ -11,7 +11,7 @@ export function AboutHero() {
           <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-t-2 border-white/16 pt-5">
             {FACTS.map((f) => (
               <div key={f.label} className="flex flex-col gap-0.5">
-                <span className="text-[13px] text-on-dark-muted">{f.label}</span>
+                <span className="text-meta text-on-dark-muted">{f.label}</span>
                 <span className="text-base font-semibold">{f.value}</span>
               </div>
             ))}

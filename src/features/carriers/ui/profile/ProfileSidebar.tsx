@@ -11,10 +11,10 @@ export function ProfileSidebar({ cta, dot }: { cta: ProfileCta; dot: string }) {
           <Eyebrow tone="amberOnGreen">
             {cta.eyebrow}
           </Eyebrow>
-          <div className="font-display text-[34px] font-extrabold uppercase leading-[0.95]">
+          <div className="font-display text-4xl font-extrabold uppercase leading-[0.95]">
             {cta.title}
           </div>
-          <div className="text-[15px] leading-relaxed text-on-green">{cta.body}</div>
+          <div className="text-data leading-relaxed text-on-green">{cta.body}</div>
           <Link
             href={cta.href}
             className={buttonClass({ size: "lg", wrap: true })}

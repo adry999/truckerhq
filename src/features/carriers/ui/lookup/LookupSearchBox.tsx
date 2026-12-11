@@ -18,7 +18,7 @@ export function LookupSearchBox() {
             type="button"
             aria-pressed={mode === m}
             onClick={() => setMode(m)}
-            className={`flex h-11 items-center rounded-[10px] px-4 font-display text-[17px] font-extrabold tracking-[.06em] ${
+            className={`flex h-11 items-center rounded-control px-4 font-display text-lead font-extrabold tracking-[.05em] ${
               mode === m ? "bg-amber text-asphalt" : "border border-white/30 text-offwhite"
             }`}
           >

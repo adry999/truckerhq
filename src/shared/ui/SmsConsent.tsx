@@ -14,7 +14,7 @@ export function SmsConsent({
   locale?: Locale;
 }) {
   return (
-    <label className="flex items-start gap-2.5 text-[13px] leading-relaxed text-grey">
+    <label className="flex items-start gap-2.5 text-meta leading-relaxed text-grey">
       <input
         type="checkbox"
         name="smsConsent"

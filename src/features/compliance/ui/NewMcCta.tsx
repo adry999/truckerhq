@@ -8,7 +8,7 @@ export function NewMcCta({ lang = "EN" }: { lang?: Locale }) {
   const c = getCopy(NEW_MC_COPY, lang).cta;
   return (
     <section className="px-4 pb-14 sm:px-6 md:pb-24">
-      <div className="mx-auto max-w-5xl rounded-[24px] bg-green p-2">
+      <div className="mx-auto max-w-5xl rounded-3xl bg-green p-2">
         <div className="flex flex-wrap items-center justify-between gap-7 rounded-xl border-2 border-white/75 px-6 py-10 text-offwhite sm:px-12 sm:py-14">
           <div className="flex max-w-xl flex-col gap-3">
             <Eyebrow tone="amberOnGreen">

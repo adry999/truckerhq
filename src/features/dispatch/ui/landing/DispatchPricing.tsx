@@ -20,7 +20,7 @@ export function DispatchPricing({ c }: { c: DispatchCopy }) {
               key={p.name}
               className={cx(
                 CARD_ROWS,
-                "gap-y-0 rounded-[10px]",
+                "gap-y-0 rounded-control",
                 p.featured ? "bg-green p-1.5" : "border-[1.5px] border-border",
               )}
             >
@@ -34,7 +34,7 @@ export function DispatchPricing({ c }: { c: DispatchCopy }) {
                 <div className="flex min-h-7 items-center justify-between gap-2">
                   <span
                     className={cx(
-                      "font-display text-[15px] font-bold tracking-[.14em]",
+                      "font-display text-data font-bold tracking-[.14em]",
                       p.featured ? "text-amber-on-green" : "text-grey",
                     )}
                   >
@@ -46,14 +46,14 @@ export function DispatchPricing({ c }: { c: DispatchCopy }) {
                     </Badge>
                   )}
                 </div>
-                <div className="font-display text-[34px] font-extrabold uppercase leading-[0.95]">{p.name}</div>
-                <div className={cx("text-[15px] leading-snug", p.featured ? "text-on-green-muted" : "text-ink-2")}>
+                <div className="font-display text-4xl font-extrabold uppercase leading-[0.95]">{p.name}</div>
+                <div className={cx("text-data leading-snug", p.featured ? "text-on-green-muted" : "text-ink-2")}>
                   {p.desc}
                 </div>
                 <div className={cx("h-px", p.featured ? "bg-white/25" : "bg-border")} />
                 <ul className="flex flex-col gap-2.5">
                   {p.items.map((it) => (
-                    <li key={it} className="flex gap-2.5 text-[15px] leading-snug">
+                    <li key={it} className="flex gap-2.5 text-data leading-snug">
                       <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-sm bg-amber" />
                       {it}
                     </li>

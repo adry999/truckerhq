@@ -14,7 +14,7 @@ export function AboutContact() {
               Write to us or leave your number. Dispatch is answered 24/7.
             </p>
           </div>
-          <div className="overflow-hidden rounded-[10px] border-[1.5px] border-border">
+          <div className="overflow-hidden rounded-control border-[1.5px] border-border">
             {CONTACTS.map((c, i) => (
               <a
                 key={c.label}
