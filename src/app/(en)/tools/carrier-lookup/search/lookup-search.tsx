@@ -1,9 +1,9 @@
-import { LookupResults, searchCarriers } from "@/features/carriers";
+import { LookupResults, searchCarriers, type LookupMode } from "@/features/carriers";
 
 // Awaits FMCSA, so it renders inside a Suspense boundary and streams in after the shell.
-export async function LookupSearch({ query, status }: { query: string; status: string }) {
-  const search = await searchCarriers(query, status);
-  return <LookupResults query={query} status={status} {...search} />;
+export async function LookupSearch({ query, status, mode }: { query: string; status: string; mode: LookupMode }) {
+  const search = await searchCarriers(query, status, mode);
+  return <LookupResults query={query} status={status} mode={mode} {...search} />;
 }
 
 // Search bar stays usable while the upstream call is pending.
