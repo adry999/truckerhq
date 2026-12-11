@@ -1,6 +1,6 @@
 # Project status: where we continue
 
-_Last updated: 2026-12-11 (#36 and #38 merged; design audit 2026-12-10 ready on its branch; #32 visual check done)._
+_Last updated: 2026-12-11 (Dependabot round merged; audit PR 1 open as #48)._
 
 ## In progress
 
@@ -8,7 +8,9 @@ Read this first, from your phone or from the cloud. The lead (`Cloud code`) upda
 
 | What | Who | Where | State |
 |---|---|---|---|
-| UI/UX design audit 2026-12-10: 79 findings, a plan of 6 PRs, 6 owner decisions | `Local UI UX` | branch `docs/design-audit-2026-12-10`, `docs/audit/2026-12-10-design-audit.md` | no PR yet; the lead reviews it |
+| UI/UX design audit 2026-12-10: 79 findings, a plan of 6 PRs, 6 owner decisions | `Local UI UX` (archived) | branch `docs/design-audit-2026-12-10`, `docs/audit/2026-12-10-design-audit.md` | report not merged into `main` yet |
+| Audit PR 1: mobile and a11y blockers (V-1, V-2/MK-13, DS-1, DS-3–7, DS-12, DS-17, DS-18, MK-19, MK-20) | `Cloud code` | #48 (draft) | CI green; waiting for the owner's go to merge |
+| TypeScript 7 | Dependabot | #44 | red: `typescript-eslint` does not support TS 7 yet; left open |
 
 **Waiting on the owner:** decisions 2 to 6 from the 2026-12-10 design audit:
 2. the "price is given by phone" message;
@@ -19,13 +21,19 @@ Read this first, from your phone or from the cloud. The lead (`Cloud code`) upda
 
 Decision 1 is made (2026-12-10): buttons stay uppercase, as in the design. This undoes the part of #32 that removed uppercase from `Button` (audit DS-2, MK-25).
 
-**Next (P0 from the audit):** V-1, the menu button goes off screen at 320 px; DS-1, the focus ring is invisible on asphalt and green backgrounds; MK-1, the placeholder phone number is callable and its calls are not tracked; PR-1, a 5–7 digit MC is looked up as a DOT (`fmcsa.ts`).
+**Next (P0 from the audit):** V-1 and DS-1 are in #48. Still open: MK-1, the placeholder phone number is callable and most calls skip `CallLink` (audit PR 2); PR-1, a 5–7 digit MC is looked up as a DOT (`fmcsa.ts`, audit PR 3).
 
 **Owner, on GitHub:** turn on Dependabot alerts (Settings → Code security). The `dependabot.yml` from #38 only opens update PRs.
 
-**Maintenance:** 8 moderate in `npm audit` (`next` 16.4.3 → 16.5.1, `minimatch`, `@typescript-eslint`) go into the weekly maintenance PR.
+**Maintenance:** `npm audit` shows 7 moderate, all in the `minimatch` / `@typescript-eslint` chain; 0 high, 0 critical. Dependabot opens the weekly PRs; majors of `@types/node` are ignored (raise them by hand with the Node runtime).
 
 **Merged recently (2026-12-11):**
+- #42, minor and patch group: `next` 16.5.1, React 19.3.1, Vitest 5.1, Playwright 1.65 and more (`6ad1122`)
+- #39, #40, #41: `actions/checkout`, `upload-artifact`, `setup-node` v7 (`38be712`, `7f58a5c`, `38af03d`)
+- #47, Dependabot ignores `@types/node` majors (`71837a6`); #43 (`@types/node` 26) and #49 closed
+- #45, `@testing-library/jest-dom` 8 (`8deb609`); #46, `jsdom` 31 (`e17539e`)
+- #51, `@types/node` ^24, matching Node 24 on hosting (`1263d51`)
+- #50, ESLint 10 (`deaadf1`)
 - #36, `cross-spawn` 7.1.2, the only critical in `npm audit` (`0f0296d`)
 - #38, Dependabot (npm weekly, minor and patch grouped; Actions monthly) and an `npm audit --audit-level=high` step in CI (`f270963`). A new high or critical advisory now fails CI on every PR until it is fixed.
 
