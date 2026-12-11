@@ -18,7 +18,7 @@ export function siteGraphSchema() {
         url: SITE_URL,
         logo: `${SITE_URL}/icon.svg`,
         description:
-          "Flat-rate truck dispatch, CDL driver jobs and free carrier tools built on public FMCSA data.",
+          "Truck dispatch for 3% of each load, CDL driver jobs and free carrier tools built on public FMCSA data.",
         areaServed: { "@type": "Country", name: "United States" },
         knowsLanguage: ["en", "ru"],
         // sameAs stays out until real profile URLs exist.
@@ -55,7 +55,7 @@ export function dispatchServiceSchema(offer?: { price: string; currency?: string
     serviceType: "Truck dispatching",
     url: `${SITE_URL}/dispatch`,
     description:
-      "Dispatch for owner-operators and small fleets at one flat weekly price per truck, never a percentage of the load.",
+      "Dispatch for owner-operators and small fleets for 3% of each load, where most dispatchers charge 6–8%.",
     provider: { "@id": ORG_ID },
     areaServed: { "@type": "Country", name: "United States" },
     audience: {

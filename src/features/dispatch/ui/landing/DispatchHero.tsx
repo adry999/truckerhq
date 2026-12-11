@@ -1,3 +1,4 @@
+import { DISPATCH_PERCENT } from "@/shared/config/pricing";
 import { buttonClass } from "@/shared/ui/Button";
 import { ButtonRow } from "@/shared/ui/ButtonRow";
 import Image from "next/image";
@@ -51,7 +52,7 @@ export function DispatchHero({ c, lang = "EN" }: { c: DispatchCopy; lang?: Local
                 <div className="text-sm text-on-green-muted">{c.statTimezone}</div>
               </div>
               <div>
-                <div className="font-display text-3xl font-extrabold">0%</div>
+                <div className="font-display text-3xl font-extrabold">{DISPATCH_PERCENT}</div>
                 <div className="text-sm text-on-green-muted">{c.statGross}</div>
               </div>
               <div>

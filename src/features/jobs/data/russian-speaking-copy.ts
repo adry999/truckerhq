@@ -60,7 +60,7 @@ export const RUSSIAN_SPEAKING_COPY = {
     },
   ] satisfies RussianSpeakingSection[],
   dispatchHeading: "Own a truck?",
-  dispatchBody: "Russian-speaking dispatch for owner-operators at a flat weekly price, not a cut of every load.",
+  dispatchBody: "Russian-speaking dispatch for owner-operators for 3% of each load, not the usual 6–8%.",
   dispatchEn: "Dispatch for owner-operators",
   dispatchRu: "Диспетчер на русском",
   faqHeading: "Questions drivers ask",
@@ -87,7 +87,7 @@ export const RUSSIAN_SPEAKING_COPY = {
     },
     {
       q: "I own my truck. Can I get a Russian-speaking dispatcher?",
-      a: "Yes. TruckerHQ offers dispatch for owner-operators in English and Russian at a flat weekly price.",
+      a: "Yes. TruckerHQ offers dispatch for owner-operators in English and Russian for 3% of each load.",
     },
     {
       q: "Are these listings real openings?",

@@ -116,7 +116,7 @@ export function profileCta(c: Carrier): ProfileCta {
   return {
     eyebrow: "OWNER-OPERATOR",
     title: "Keep more of every load",
-    body: "Flat weekly dispatch, no percentage. 24/7 on your time zone.",
+    body: "Dispatch for 3% of each load, not 6–8%. 24/7 on your time zone.",
     btn: "See dispatch",
     href: "/dispatch",
   };

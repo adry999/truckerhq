@@ -8,9 +8,9 @@ describe("PricingPage", () => {
   it("shows the English heading, every dispatch package and the pricing FAQ", () => {
     render(<PricingPage lang="EN" />);
     expect(
-      screen.getByRole("heading", { level: 1, name: "One flat weekly price per truck" }),
+      screen.getByRole("heading", { level: 1, name: "3% of each load. Not 6–8%." }),
     ).toBeInTheDocument();
-    for (const name of ["Starter MC", "Owner-Operator Flat", "Fleet", "Web & Brand"]) {
+    for (const name of ["Starter MC", "Owner-Operator", "Fleet", "Web & Brand"]) {
       expect(screen.getAllByText(name).length).toBeGreaterThan(0);
     }
     expect(screen.getByText("When am I billed?")).toBeInTheDocument();
@@ -20,7 +20,7 @@ describe("PricingPage", () => {
   it("shows the Russian heading and sends every start link to the Russian wizard", () => {
     render(<PricingPage lang="RU" />);
     expect(
-      screen.getByRole("heading", { level: 1, name: "Одна фиксированная цена за грузовик в неделю" }),
+      screen.getByRole("heading", { level: 1, name: "3% с каждого груза. Не 6–8%." }),
     ).toBeInTheDocument();
     expect(screen.getByText("Когда я плачу?")).toBeInTheDocument();
     const start = screen.getAllByRole("link", { name: /Начать диспетчинг/ });

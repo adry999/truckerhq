@@ -122,7 +122,7 @@ const EN: StartWizardCopy = {
   aside: {
     price: "HOW YOU PAY",
     unit: (n) => `/ week × ${n} truck${n === 1 ? "" : "s"}`,
-    note: "Flat, week to week. No percentage and no contract.",
+    note: "of each load. Most dispatchers take 6–8%. Week to week, no contract.",
     soFar: "So far",
     equipment: "Equipment",
     trucks: "Trucks",
@@ -249,7 +249,7 @@ const RU: StartWizardCopy = {
   aside: {
     price: "КАК ВЫ ПЛАТИТЕ",
     unit: (n) => `/ неделя × ${n} ${trucksRu(n)}`,
-    note: "Фиксированная цена, неделя за неделей. Без процента и без контракта.",
+    note: "с каждого груза. Большинство диспетчеров берут 6–8%. Неделя за неделей, без контракта.",
     soFar: "Что выбрано",
     equipment: "Оборудование",
     trucks: "Траки",
