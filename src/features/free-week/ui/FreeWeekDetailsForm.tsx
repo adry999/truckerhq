@@ -152,7 +152,7 @@ export function FreeWeekDetailsForm({ lang = "EN", claimRef }: { lang?: Locale; 
         {status === "submitting" ? t.submitting : t.submit}
       </Button>
       <FormError message={error} />
-      <Disclosure copy={t.disclosure} className="text-[13px] text-grey" />
+      <Disclosure copy={t.disclosure} className="text-meta text-grey" />
     </form>
   );
 }
