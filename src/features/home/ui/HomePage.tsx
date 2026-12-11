@@ -22,7 +22,7 @@ export function HomePage({ lang, jobRows }: { lang: Locale; jobRows: readonly Ho
       <HomeDispatch c={c} ru={lang === "RU"} />
       <HomeTools c={c} />
       <HomeSteps c={c} />
-      <HomePricing c={c} />
+      <HomePricing c={c} lang={lang} />
       <HomeJobs c={c} rows={jobRows} />
       <HomeTeam c={c} />
       <HomeQuotes c={c} />

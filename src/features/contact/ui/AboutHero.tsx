@@ -3,8 +3,8 @@ import { FACTS } from "@/features/contact/data/about";
 export function AboutHero() {
   return (
     <section className="bg-asphalt text-offwhite">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:py-24">
-        <div className="flex flex-col gap-[18px]">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-24">
+        <div className="flex max-w-2xl flex-col gap-[18px]">
           <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.95] sm:text-6xl">
             A small team that knows trucking
           </h1>
@@ -17,7 +17,6 @@ export function AboutHero() {
             ))}
           </div>
         </div>
-        <div className="aspect-[4/3] rounded-lg bg-border" />
       </div>
       <div className="road-line relative h-1.5" />
     </section>

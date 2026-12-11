@@ -68,6 +68,9 @@ export function ToolsHub({ lang }: { lang: Locale }) {
                   </div>
                 </div>
                 <div className="flex min-w-0 flex-col gap-0.5">
+                  <span className="w-fit rounded border border-border px-1.5 py-0.5 text-[12px] font-semibold uppercase tracking-[.08em] text-grey">
+                    {t.lookup.demoLabel}
+                  </span>
                   <span className="text-base font-bold">{t.lookup.demoName}</span>
                   <span className="text-[13px] text-ink-2">{t.lookup.demoMeta}</span>
                 </div>

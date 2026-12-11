@@ -14,11 +14,14 @@ export function ProfileHeader({ carrier: c }: { carrier: Carrier }) {
           href="/tools/carrier-lookup"
           className="flex min-h-11 w-fit items-center font-display text-[17px] font-bold uppercase tracking-[.04em] text-amber"
         >
-          ← Back to results
+          ← Carrier Lookup
         </Link>
         <div className="flex flex-wrap items-center justify-between gap-7">
           <div className="flex min-w-0 flex-1 basis-[420px] flex-col gap-3">
             <div className="flex flex-wrap gap-2">
+              <span className="flex h-[30px] items-center rounded-lg bg-offwhite px-3 font-display text-base font-extrabold tracking-[.08em] text-asphalt">
+                SAMPLE
+              </span>
               <span
                 className="flex h-[30px] items-center gap-1.5 rounded-lg px-3 font-display text-base font-extrabold tracking-[.08em]"
                 style={{ background: sc.bg, color: sc.fg }}
@@ -70,7 +73,6 @@ export function ProfileHeader({ carrier: c }: { carrier: Carrier }) {
               >
                 {c.score >= 80 ? "GOOD" : c.score >= 60 ? "WATCH" : "RISK"}
               </span>
-              <span className="text-[13px] text-on-dark-muted">Updated today</span>
             </div>
           </div>
         </div>

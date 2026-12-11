@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { buttonClass, Button } from "@/shared/ui/Button";
 import { ButtonRow } from "@/shared/ui/ButtonRow";
-import { PHONE_DISPLAY, PHONE_HREF } from "@/shared/config/contact";
+import { PHONE_DISPLAY } from "@/shared/config/contact";
+import { CallLink } from "@/shared/ui/CallLink";
 import { HERO_IMAGE } from "@/features/hire-drivers/data/hire-drivers";
 
 export function HireDriversHero() {
@@ -33,9 +34,13 @@ export function HireDriversHero() {
           <Button href="#post" size="lg">
             Post a driver job
           </Button>
-          <a href={PHONE_HREF} className={buttonClass({ variant: "outlineLight", size: "lg" })}>
+          <CallLink
+            placement="hire_drivers_hero"
+            requestHref="#post"
+            className={buttonClass({ variant: "outlineLight", size: "lg" })}
+          >
             Call {PHONE_DISPLAY}
-          </a>
+          </CallLink>
         </ButtonRow>
       </div>
       <div className="road-line relative h-1.5" />

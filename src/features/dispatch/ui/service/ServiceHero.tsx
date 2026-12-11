@@ -1,6 +1,6 @@
-import { PHONE_HREF } from "@/shared/config/contact";
 import { Button, buttonClass } from "@/shared/ui/Button";
 import { ButtonRow } from "@/shared/ui/ButtonRow";
+import { CallLink } from "@/shared/ui/CallLink";
 import type { ServicePage } from "@/features/dispatch/data/service-pages";
 
 export function ServiceHero({ page }: { page: ServicePage }) {
@@ -16,9 +16,9 @@ export function ServiceHero({ page }: { page: ServicePage }) {
           <Button href="/dispatch/start" size="lg">
             Start dispatch
           </Button>
-          <a href={PHONE_HREF} className={buttonClass({ variant: "outlineLight", size: "lg" })}>
+          <CallLink placement="service_hero" className={buttonClass({ variant: "outlineLight", size: "lg" })}>
             Call us
-          </a>
+          </CallLink>
         </ButtonRow>
       </div>
       <div className="road-line relative h-1.5" />

@@ -14,14 +14,14 @@ export function DispatchPage({ lang }: { lang: Locale }) {
 
   return (
     <>
-      <DispatchHero c={c} />
+      <DispatchHero c={c} lang={lang} />
       <DispatchIncluded c={c} />
+      <DispatchGross c={c} lang={lang} />
       <DispatchPricing c={c} />
       <DispatchEquipment c={c} />
       <DispatchSteps c={c} />
-      <DispatchGross c={c} lang={lang} />
       <DispatchFaq c={c} />
-      <DispatchCta c={c} />
+      <DispatchCta c={c} lang={lang} />
     </>
   );
 }
