@@ -23,7 +23,7 @@ Read this first, from your phone or from the cloud. The lead (`Cloud code`) upda
 
 Still open from the audit: consent texts need a legal review; claims to confirm (no setup fee, 2–5 days, we call within 15 minutes).
 
-**Owner, on GitHub:** turn on Dependabot alerts (Settings → Code security). The `dependabot.yml` from #38 only opens update PRs.
+**Owner, on GitHub:** Dependabot alerts stay off until launch (owner's decision, 2026-12-12); see step 9 in "Blocked on the client". The `dependabot.yml` from #38 only opens update PRs.
 
 **Maintenance:** `npm audit` shows 7 moderate, all in the `minimatch` / `@typescript-eslint` chain; 0 high, 0 critical. Dependabot opens the weekly PRs; majors of `@types/node` are ignored (raise them by hand with the Node runtime).
 
@@ -148,6 +148,7 @@ The migrations revoke anon access and add CHECKs that reject values an older bui
    - consent text, including the RU cookie banner (`src/components/ConsentBanner.tsx`);
    - RU tools (PR #26): `src/features/profit/data/profit-copy.ts`, `src/features/compliance/data/new-mc-checklist.ts`, `src/features/compliance/data/compliance-alerts-copy.ts`, `src/app/_tools/tools-hub-copy.ts`. Unsure terms: "Ставка безубыточности", "Толлы и весовые", "страховая подача (filing)", "Узнайте раньше брокера".
 8. Twilio A2P 10DLC. Happens after launch, because it needs the privacy/terms URLs live.
+9. Activează Dependabot alerts + security updates: https://github.com/adry999/truckerhq/settings/security_analysis (proprietarul, din UI; tokenul gh local nu are Administration write, API-ul dă 403).
 
 Go-live steps: follow `docs/launch-runbook.md` top to bottom.
 
