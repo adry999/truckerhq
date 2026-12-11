@@ -4,6 +4,7 @@ import { LookupGuide } from "@/features/carriers/ui/lookup/LookupGuide";
 import { LookupSearchBox } from "@/features/carriers/ui/lookup/LookupSearchBox";
 import { RECENT_SEARCHES, SCORE_FACTORS, SEARCH_PATH } from "@/features/carriers/model/lookup";
 import { Eyebrow } from "@/shared/ui/Eyebrow";
+import { Badge } from "@/shared/ui/Badge";
 
 export function LookupLanding() {
   return (
@@ -11,9 +12,9 @@ export function LookupLanding() {
       <section className="bg-asphalt text-offwhite">
         <div className="mx-auto flex max-w-6xl flex-col gap-[22px] px-4 py-14 sm:px-6 md:py-24">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-7 items-center rounded-lg bg-amber px-2.5 font-display text-[15px] font-extrabold tracking-[.08em] text-asphalt">
+            <Badge variant="solid" className="tracking-[.08em]">
               FREE
-            </span>
+            </Badge>
             <Eyebrow tone="amber" as="span">
               TRUCKER HQ TOOLS · CARRIER LOOKUP
             </Eyebrow>

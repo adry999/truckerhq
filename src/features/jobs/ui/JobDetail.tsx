@@ -6,6 +6,7 @@ import { DEFAULT_CARRIER_SCORE, jobFacts, jobSections } from "@/features/jobs/mo
 import type { Job, JobCarrier } from "@/features/jobs/model/jobs.types";
 import ApplyForm from "./ApplyForm";
 import { Eyebrow } from "@/shared/ui/Eyebrow";
+import { Badge } from "@/shared/ui/Badge";
 
 export function JobDetail({ job, carrier }: { job: Job; carrier?: JobCarrier }) {
   const score = carrier?.score ?? DEFAULT_CARRIER_SCORE;
@@ -23,9 +24,9 @@ export function JobDetail({ job, carrier }: { job: Job; carrier?: JobCarrier }) 
             ← All jobs
           </Link>
           <div className="flex flex-wrap gap-1.5">
-            <span className="flex h-[30px] items-center rounded-lg bg-amber px-3 font-display text-base font-extrabold tracking-[.08em] text-asphalt">
+            <Badge variant="solid" className="tracking-[.08em] text-base">
               {job.type}
-            </span>
+            </Badge>
             <span className="flex h-[30px] items-center rounded-lg border border-white/35 px-3 font-display text-base font-bold tracking-[.08em]">
               {job.equipment.toUpperCase()}
             </span>
