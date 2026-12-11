@@ -6,6 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { ProfitCalculator, ProfitGuide, profitFaq } from "@/features/profit";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 
 export const metadata: Metadata = buildMetadata({
   title: "Калькулятор прибыли на милю для дальнобойщиков",
@@ -30,9 +31,9 @@ export default function ProfitCalculatorRuPage() {
               <span className="flex h-7 items-center rounded-lg bg-amber px-2.5 font-display text-[15px] font-extrabold tracking-[.08em] text-asphalt">
                 БЕСПЛАТНО
               </span>
-              <span className="font-display text-[15px] font-bold tracking-[.16em] text-amber">
+              <Eyebrow tone="amber" as="span">
                 ИНСТРУМЕНТЫ TRUCKER HQ
-              </span>
+              </Eyebrow>
             </div>
             <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl md:text-7xl">
               Прибыль на милю

@@ -7,6 +7,7 @@ import heroImage from "@/assets/images/dispatch-hero.jpg";
 import type { Locale } from "@/shared/i18n/locale";
 import { CallLink } from "@/shared/ui/CallLink";
 import type { DispatchCopy } from "@/features/dispatch/data/dispatch-copy";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 
 export function DispatchHero({ c, lang = "EN" }: { c: DispatchCopy; lang?: Locale }) {
   return (
@@ -42,9 +43,9 @@ export function DispatchHero({ c, lang = "EN" }: { c: DispatchCopy; lang?: Local
         </div>
         <div className="justify-self-end w-full max-w-[420px] rounded-[10px] bg-green p-1.5">
           <div className="flex flex-col gap-3.5 rounded-md border-[1.5px] border-white/70 p-6">
-            <div className="font-display text-[15px] font-bold tracking-[.14em] text-amber-on-green">
+            <Eyebrow tone="amberOnGreen">
               {c.cardEyebrow}
-            </div>
+            </Eyebrow>
             <div className="h-1 bg-[repeating-linear-gradient(90deg,var(--color-amber)_0_24px,transparent_24px_40px)]" />
             <div className="grid grid-cols-2 gap-3.5">
               <div>

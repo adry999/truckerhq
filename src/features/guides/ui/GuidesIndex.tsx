@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { Button, buttonClass } from "@/shared/ui/Button";
 import GuidesList, { GuidesListView } from "@/features/guides/ui/GuidesList";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 
 export function GuidesIndex() {
   return (
@@ -26,9 +27,9 @@ export function GuidesIndex() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-3 rounded-lg bg-green p-6 text-offwhite">
-            <span className="font-display text-[15px] font-bold tracking-[.14em] text-amber-on-green">
+            <Eyebrow tone="amberOnGreen" as="span">
               NEW MC CHECKLIST
-            </span>
+            </Eyebrow>
             <span className="font-display text-2xl font-extrabold uppercase leading-tight">
               A step-by-step checklist for your first 6 months.
             </span>
@@ -37,9 +38,9 @@ export function GuidesIndex() {
             </Button>
           </div>
           <div className="flex flex-col gap-3 rounded-lg border-[1.5px] border-border bg-white p-6">
-            <span className="font-display text-[15px] font-bold tracking-[.14em] text-grey">
+            <Eyebrow as="span">
               PROFIT PER MILE
-            </span>
+            </Eyebrow>
             <span className="font-display text-2xl font-extrabold uppercase leading-tight">
               Put the numbers from the guide into the calculator.
             </span>
