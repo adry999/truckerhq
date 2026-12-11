@@ -12,8 +12,8 @@ function LeadCard({ lead }: { lead: LeadListItem }) {
     <Card className="flex flex-col gap-2 p-4">
       <div className="flex flex-wrap items-center gap-2 text-sm text-ink-2">
         <time dateTime={lead.createdAt}>{formatTimestamp(lead.createdAt)}</time>
-        <Badge variant="muted" className="text-[13px]">{lead.typeLabel}</Badge>
-        {lead.repeatMc && <Badge variant="amber" className="text-[13px]">REPEAT MC</Badge>}
+        <Badge variant="muted" className="text-meta">{lead.typeLabel}</Badge>
+        {lead.repeatMc && <Badge variant="amber" className="text-meta">REPEAT MC</Badge>}
         {lead.details && (
           <Link href={leadPath(lead.details)} className="font-semibold text-green underline underline-offset-4">
             Details received

@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { Badge } from "@/shared/ui/Badge";
 import { Card } from "@/shared/ui/Card";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 import { fieldLabel, formatFieldValue, formatTimestamp } from "@/features/admin-leads/model/format";
 import { leadPath, listPath } from "@/features/admin-leads/model/paths";
 import { rowId } from "@/features/admin-leads/model/row-values";
 import type { LeadDetail } from "@/features/admin-leads/server/leads";
-import { Eyebrow } from "./Eyebrow";
 
 function FieldValue({ name, value }: { name: string; value: unknown }) {
   const shown = formatFieldValue(name, value);
@@ -26,11 +26,11 @@ export function LeadDetailView({ detail }: { detail: LeadDetail }) {
         ← All {type.label.toLowerCase()} leads
       </Link>
       <div className="flex flex-col gap-2">
-        <Eyebrow>{type.label}</Eyebrow>
+        <Eyebrow as="p">{type.label}</Eyebrow>
         <h1 className="font-display text-3xl font-extrabold uppercase leading-none">
           {type.who(row) || `${type.label} #${rowId(row)}`}
         </h1>
-        {detail.repeatMc && <Badge variant="amber" className="text-[13px]">REPEAT MC</Badge>}
+        {detail.repeatMc && <Badge variant="amber" className="text-meta">REPEAT MC</Badge>}
       </div>
 
       {detail.related.length > 0 && (
