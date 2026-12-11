@@ -2,11 +2,13 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 import { cx } from "./cx";
 
+// Filled variants carry a transparent 2px border so every variant has the same box:
+// a filled and an outlined button side by side wrap and size alike.
 const VARIANTS = {
-  primary: "bg-amber text-asphalt hover:bg-amber-hover",
+  primary: "border-2 border-transparent bg-amber text-asphalt hover:bg-amber-hover",
   outline: "border-2 border-asphalt text-asphalt hover:bg-asphalt hover:text-offwhite",
   outlineLight: "border-2 border-offwhite text-offwhite hover:bg-offwhite hover:text-asphalt",
-  dark: "bg-asphalt text-offwhite hover:bg-green",
+  dark: "border-2 border-transparent bg-asphalt text-offwhite hover:bg-green",
   ghost: "text-green underline underline-offset-4",
 } as const;
 
