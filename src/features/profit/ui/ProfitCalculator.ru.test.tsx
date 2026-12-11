@@ -36,6 +36,6 @@ describe("ProfitCalculator in Russian", () => {
 
   it("links to the Russian dispatch page from the percentage card", () => {
     render(<ProfitCalculator lang="RU" />);
-    expect(screen.getByRole("link", { name: "Диспетчинг с фиксированной ценой" })).toHaveAttribute("href", "/ru/dispatch");
+    expect(screen.getByRole("link", { name: "Диспетчинг за 3%" })).toHaveAttribute("href", "/ru/dispatch");
   });
 });

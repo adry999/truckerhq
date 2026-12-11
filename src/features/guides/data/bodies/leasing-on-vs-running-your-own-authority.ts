@@ -80,7 +80,7 @@ export const body: GuideBodyData = {
         },
         {
           type: "p",
-          text: "The [profit per mile calculator](/tools/profit-per-mile) handles the per-mile math. If you run your own authority and want help with freight, see [dispatch](/dispatch): a flat weekly rate, not a cut of each load.",
+          text: "The [profit per mile calculator](/tools/profit-per-mile) handles the per-mile math. If you run your own authority and want help with freight, see [dispatch](/dispatch): 3% of each load, not the usual 6–8%.",
         },
       ],
     },

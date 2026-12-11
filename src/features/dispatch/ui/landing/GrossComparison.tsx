@@ -2,6 +2,7 @@
 
 import { getCopy, type Locale } from "@/shared/i18n/locale";
 import { Fragment, useDeferredValue, useState } from "react";
+import { DISPATCH_RATE, MARKET_RATE_HIGH, MARKET_RATE_LOW } from "@/shared/config/pricing";
 import { GROSS_COMPARISON_COPY } from "@/features/dispatch/data/gross-comparison-copy";
 
 function money(n: number) {
@@ -21,9 +22,10 @@ export function GrossComparison({ lang = "EN" }: { lang?: Locale }) {
   const c = getCopy(GROSS_COMPARISON_COPY, lang);
 
   const rows = [
-    { name: c.tenPercent, week: money(deferredGross * 0.1), year: money(deferredGross * 0.1 * 50) },
-    { name: c.eightPercent, week: money(deferredGross * 0.08), year: money(deferredGross * 0.08 * 50) },
-  ];
+    { name: c.marketHigh, rate: MARKET_RATE_HIGH, ours: false },
+    { name: c.marketLow, rate: MARKET_RATE_LOW, ours: false },
+    { name: c.ours, rate: DISPATCH_RATE, ours: true },
+  ].map((r) => ({ ...r, week: money(deferredGross * r.rate), year: money(deferredGross * r.rate * 50) }));
 
   return (
     <div className="grid gap-6 md:grid-cols-2">
@@ -57,9 +59,9 @@ export function GrossComparison({ lang = "EN" }: { lang?: Locale }) {
           <div className={`${HEAD} ${NUMERIC}`}>{c.perYearHead}</div>
           {rows.map((r) => (
             <Fragment key={r.name}>
-              <div className={NAME}>{r.name}</div>
-              <div className={VALUE}>{r.week}</div>
-              <div className={VALUE}>{r.year}</div>
+              <div className={r.ours ? `${NAME} font-semibold text-amber` : NAME}>{r.name}</div>
+              <div className={r.ours ? `${VALUE} text-amber` : VALUE}>{r.week}</div>
+              <div className={r.ours ? `${VALUE} text-amber` : VALUE}>{r.year}</div>
             </Fragment>
           ))}
         </div>

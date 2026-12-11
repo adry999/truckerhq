@@ -1,4 +1,5 @@
 import { Button } from "@/shared/ui/Button";
+import { DISPATCH_RATE, MARKET_RATE_HIGH } from "@/shared/config/pricing";
 import { getCopy, type Locale } from "@/shared/i18n/locale";
 import { Card } from "@/shared/ui/Card";
 import { PROFIT_COPY } from "../data/profit-copy";
@@ -121,7 +122,9 @@ export function ProfitResults({ result, lang = "EN" }: { result: ProfitResult; l
         <div className="font-display text-xl font-extrabold uppercase">{t.percentTitle}</div>
         <div className="text-sm leading-relaxed text-ink-2">
           {t.percentBefore}
-          <b className="text-asphalt">{money(loadPay * 0.1)}</b>
+          <b className="text-asphalt">{money(loadPay * MARKET_RATE_HIGH)}</b>
+          {t.percentMiddle}
+          <b className="text-green">{money(loadPay * DISPATCH_RATE)}</b>
           {t.percentAfter}
         </div>
         <Button href={t.dispatchHref}>{t.percentCta}</Button>

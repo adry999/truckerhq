@@ -29,9 +29,9 @@ export const DISPATCH_SERVICE_PAGES: ServicePage[] = [
     name: "Dry van",
     title: "Dry Van Dispatch for Owner-Operators",
     description:
-      "Dry van dispatch for owner-operators and small fleets. A flat weekly price, a dispatcher on your time zone, rate negotiation and broker checks on every load.",
+      "Dry van dispatch for owner-operators and small fleets. 3% of each load, a dispatcher on your time zone, rate negotiation and broker checks on every load.",
     eyebrow: "DRY VAN DISPATCH",
-    h1: "Dry van dispatch, one flat weekly price",
+    h1: "Dry van dispatch for 3% of the load",
     intro:
       "Dry van is the biggest part of the spot market, and that is the problem. Every broker has a van to cover and every carrier is bidding for it. A dispatcher earns the fee by finding the loads that pay and refusing the ones that do not.",
     sections: [
@@ -77,7 +77,7 @@ export const DISPATCH_SERVICE_PAGES: ServicePage[] = [
       {
         heading: "How the price works",
         paragraphs: [
-          "You pay a flat weekly price per truck. It is never a percentage of the load, so a better rate is all yours. See the current pricing below on this page.",
+          "You pay 3% of each load. Most dispatchers charge 6–8%, so more of every rate stays with you. See the current pricing below on this page.",
         ],
       },
       {
@@ -92,7 +92,7 @@ export const DISPATCH_SERVICE_PAGES: ServicePage[] = [
     faq: [
       {
         q: "Do you book dry van loads for a single truck?",
-        a: "Yes. Most of our dry van work is one truck run by its owner. Fleets pay the same kind of flat price per truck.",
+        a: "Yes. Most of our dry van work is one truck run by its owner. Fleets pay the same 3% per load.",
       },
       {
         q: "Can I choose drop-and-hook only?",
@@ -113,7 +113,7 @@ export const DISPATCH_SERVICE_PAGES: ServicePage[] = [
     name: "Reefer",
     title: "Reefer Dispatch for Owner-Operators",
     description:
-      "Reefer dispatch for owner-operators and small fleets. Flat weekly price, a dispatcher on your time zone, and reefer-specific load checks before you book.",
+      "Reefer dispatch for owner-operators and small fleets. 3% of each load, a dispatcher on your time zone, and reefer-specific load checks before you book.",
     eyebrow: "REEFER DISPATCH",
     h1: "Reefer dispatch that watches the details",
     intro:
@@ -196,7 +196,7 @@ export const DISPATCH_SERVICE_PAGES: ServicePage[] = [
     name: "Flatbed",
     title: "Flatbed Dispatch for Owner-Operators",
     description:
-      "Flatbed dispatch for owner-operators and small fleets. Flat weekly price, a dispatcher on your time zone, tarp pay and securement checked before you book.",
+      "Flatbed dispatch for owner-operators and small fleets. 3% of each load, a dispatcher on your time zone, tarp pay and securement checked before you book.",
     eyebrow: "FLATBED DISPATCH",
     h1: "Flatbed dispatch built around the work on the deck",
     intro:
@@ -244,7 +244,7 @@ export const DISPATCH_SERVICE_PAGES: ServicePage[] = [
       {
         heading: "Rates, brokers and paperwork",
         paragraphs: [
-          "We negotiate the line rate and the extras, such as tarp, stop-off and layover. Before booking we check the broker's authority, credit and days to pay. Afterward we send the BOL, invoice and factoring packet. You pay a flat weekly price, not a share of the load.",
+          "We negotiate the line rate and the extras, such as tarp, stop-off and layover. Before booking we check the broker's authority, credit and days to pay. Afterward we send the BOL, invoice and factoring packet. You pay 3% of the load, not the usual 6–8%.",
         ],
       },
       {
@@ -279,7 +279,7 @@ export const DISPATCH_SERVICE_PAGES: ServicePage[] = [
     name: "Step deck",
     title: "Step Deck Dispatch for Owner-Operators",
     description:
-      "Step deck dispatch for owner-operators and small fleets. Flat weekly price, a dispatcher on your time zone, and loads checked for height and securement.",
+      "Step deck dispatch for owner-operators and small fleets. 3% of each load, a dispatcher on your time zone, and loads checked for height and securement.",
     eyebrow: "STEP DECK DISPATCH",
     h1: "Step deck dispatch for taller and heavier freight",
     intro:
@@ -327,7 +327,7 @@ export const DISPATCH_SERVICE_PAGES: ServicePage[] = [
       {
         heading: "Broker checks and paperwork",
         paragraphs: [
-          "We check the broker's authority, credit and payment record. After delivery we send the BOL and invoice, to your factoring company or to the broker. The price is the same flat weekly amount whatever the load pays.",
+          "We check the broker's authority, credit and payment record. After delivery we send the BOL and invoice, to your factoring company or to the broker. You pay 3% of the load, not the usual 6–8%.",
         ],
       },
       {
@@ -341,7 +341,7 @@ export const DISPATCH_SERVICE_PAGES: ServicePage[] = [
     faq: [
       {
         q: "What is the difference between step deck and flatbed dispatch?",
-        a: "The load search differs. Step deck loads are often taller or heavier and need exact dimensions, ramps and chains. The service and the flat weekly price are the same.",
+        a: "The load search differs. Step deck loads are often taller or heavier and need exact dimensions, ramps and chains. The service and the 3% are the same.",
       },
       {
         q: "Can you find loads that need a permit?",
@@ -362,7 +362,7 @@ export const DISPATCH_SERVICE_PAGES: ServicePage[] = [
     name: "Power only",
     title: "Power Only Dispatch for Owner-Operators",
     description:
-      "Power only dispatch for owner-operators with a tractor and no trailer. Flat weekly price, a dispatcher on your time zone, and trailer pool loads checked.",
+      "Power only dispatch for owner-operators with a tractor and no trailer. 3% of each load, a dispatcher on your time zone, and trailer pool loads checked.",
     eyebrow: "POWER ONLY DISPATCH",
     h1: "Power only dispatch when you bring the tractor",
     intro:
@@ -408,7 +408,7 @@ export const DISPATCH_SERVICE_PAGES: ServicePage[] = [
       {
         heading: "Paperwork and pay",
         paragraphs: [
-          "Power only loads still need a rate confirmation, a trailer interchange record and a signed delivery. We handle the invoice and the factoring packet, and we check the broker's authority, credit and payment record before booking. You pay one flat weekly price per truck.",
+          "Power only loads still need a rate confirmation, a trailer interchange record and a signed delivery. We handle the invoice and the factoring packet, and we check the broker's authority, credit and payment record before booking. You pay 3% of each load.",
         ],
       },
       {
@@ -444,7 +444,7 @@ export const DISPATCH_SERVICE_PAGES: ServicePage[] = [
     name: "New authority",
     title: "Dispatch for New MC Authority, First 90 Days",
     description:
-      "Dispatch for new MC authorities under 6 months. Broker setup packets, brokers that accept new MCs, and a flat weekly price with no percentage of your loads.",
+      "Dispatch for new MC authorities under 6 months. Broker setup packets, brokers that accept new MCs, and 3% of each load instead of the usual 6–8%.",
     eyebrow: "NEW AUTHORITY DISPATCH",
     h1: "Dispatch for a new MC, from the first load",
     intro:
@@ -491,9 +491,9 @@ export const DISPATCH_SERVICE_PAGES: ServicePage[] = [
         ],
       },
       {
-        heading: "A flat weekly price while you grow",
+        heading: "3% of the load while you grow",
         paragraphs: [
-          "The Starter MC package is a flat weekly price per truck for MCs under 6 months. We never take a percentage of your loads, and you can stop with one week's notice. See the pricing below on this page.",
+          "The Starter MC package is 3% of each load for MCs under 6 months, less than half of what most dispatchers charge. You can stop with one week's notice. See the pricing below on this page.",
         ],
       },
       {

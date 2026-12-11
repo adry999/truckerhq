@@ -8,9 +8,9 @@ import { faqSchema } from "@/shared/seo/structured-data";
 import { DISPATCH_COPY, DispatchPage } from "@/features/dispatch";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Диспетчинг для дальнобойщиков, фиксированная цена в неделю",
+  title: "Диспетчинг для дальнобойщиков за 3% с груза",
   description:
-    "Диспетчинг для owner-operator и небольших автопарков. Одна фиксированная цена за грузовик в неделю, диспетчеры 24/7, проверка брокеров, документы включены.",
+    "Диспетчинг для owner-operator и небольших автопарков. 3% с каждого груза вместо обычных 6–8%, диспетчеры 24/7, проверка брокеров, документы включены.",
   path: "/ru/dispatch",
   ogImage: false,
   locale: "ru_RU",

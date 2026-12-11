@@ -52,11 +52,11 @@ export function buildMetadata({
 export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Trucker HQ: Flat-Rate Truck Dispatch, CDL Jobs, Carrier Tools",
+    default: "Trucker HQ: Truck Dispatch for 3%, CDL Jobs, Carrier Tools",
     template: "%s | Trucker HQ",
   },
   description:
-    "Truck dispatch for a flat weekly fee, never a percentage. English and Russian-speaking dispatchers 24/7. CDL jobs and free carrier lookup.",
+    "Truck dispatch for 3% of each load, not the usual 6–8%. English and Russian-speaking dispatchers 24/7. CDL jobs and free carrier lookup.",
   openGraph: {
     siteName: "Trucker HQ",
     type: "website",

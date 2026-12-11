@@ -1,7 +1,7 @@
 import { ogImageSize, ogImageContentType, renderOgImage } from "@/shared/seo/og";
 import { ruOgFontConfig } from "@/shared/seo/og-fonts-ru";
 
-export const alt = "Trucker HQ — диспетчинг: фиксированная цена в неделю, без процентов";
+export const alt = "Trucker HQ — диспетчинг за 3% с груза, а не 6–8%";
 export const size = ogImageSize;
 export const contentType = ogImageContentType;
 
@@ -10,9 +10,9 @@ export default function OpengraphImage() {
     ...ruOgFontConfig,
     theme: "green",
     kicker: "Диспетчинг · 24/7",
-    heading: "Фиксированная цена в неделю. Без процентов.",
+    heading: "3% с груза. Не 6–8%.",
     headingSize: 100,
     paragraph: "Диспетчеры во всех часовых поясах США.",
-    big: "Диспетчер для траков за фикс в неделю.",
+    big: "Диспетчинг за 3%.",
   });
 }

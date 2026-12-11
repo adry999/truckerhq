@@ -1,4 +1,5 @@
 import { Card } from "@/shared/ui/Card";
+import { DISPATCH_PERCENT } from "@/shared/config/pricing";
 import { optionLabel, type StartWizardCopy } from "@/features/dispatch/data/start-wizard-copy";
 import type { DispatchData } from "@/features/dispatch/model/dispatch-start";
 
@@ -21,6 +22,7 @@ export function SummaryAside({ step, data, c }: { step: number; data: DispatchDa
         <span className="font-display text-[13px] font-bold tracking-[.14em] text-amber">
           {a.price}
         </span>
+        <span className="font-display text-4xl font-extrabold text-offwhite">{DISPATCH_PERCENT}</span>
         <span className="text-[13px] leading-relaxed text-on-dark-muted">
           {a.note}
         </span>

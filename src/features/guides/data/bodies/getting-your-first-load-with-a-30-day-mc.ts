@@ -48,7 +48,7 @@ export const body: GuideBodyData = {
             "Direct shippers and local freight. Smaller shippers near your base often care more about showing up than authority age.",
             "Smaller brokers and regional freight companies. Ask what their new carrier requirements are.",
             "Other carriers with overflow freight, if your contract and authority allow it.",
-            "A dispatcher who already has broker relationships. Trucker HQ dispatch works on a flat weekly rate, with no percentage of your load. See [dispatch](/dispatch).",
+            "A dispatcher who already has broker relationships. Trucker HQ dispatch costs 3% of each load, less than half of what most dispatchers take. See [dispatch](/dispatch).",
           ],
         },
       ],

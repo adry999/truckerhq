@@ -32,6 +32,7 @@ export type ProfitCopy = {
     breakEvenNote: string;
     percentTitle: string;
     percentBefore: string;
+    percentMiddle: string;
     percentAfter: string;
     percentCta: string;
     dispatchHref: string;
@@ -108,9 +109,10 @@ export const PROFIT_COPY: Record<Locale, ProfitCopy> = {
       perLoadedMile: (rate) => `${rate} per loaded mile`,
       breakEvenNote: "Below this, the load costs you money.",
       percentTitle: "Paying a percentage?",
-      percentBefore: "A 10% dispatcher takes ",
-      percentAfter: " of this load. Our flat weekly price does not change with the rate.",
-      percentCta: "See flat dispatch",
+      percentBefore: "An 8% dispatcher takes ",
+      percentMiddle: " of this load. We take ",
+      percentAfter: ", 3%.",
+      percentCta: "See dispatch for 3%",
       dispatchHref: "/dispatch",
     },
     guide: {
@@ -194,9 +196,10 @@ export const PROFIT_COPY: Record<Locale, ProfitCopy> = {
       perLoadedMile: (rate) => `${rate} за милю с грузом`,
       breakEvenNote: "Ниже этой суммы груз обходится вам в минус.",
       percentTitle: "Платите процент?",
-      percentBefore: "Диспетчер на 10% забирает ",
-      percentAfter: " с этого груза. Наша фиксированная цена в неделю не зависит от ставки.",
-      percentCta: "Диспетчинг с фиксированной ценой",
+      percentBefore: "Диспетчер на 8% забирает ",
+      percentMiddle: " с этого груза. Мы берём ",
+      percentAfter: ", это 3%.",
+      percentCta: "Диспетчинг за 3%",
       dispatchHref: "/ru/dispatch",
     },
     guide: {
