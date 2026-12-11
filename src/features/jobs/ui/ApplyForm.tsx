@@ -115,7 +115,7 @@ export default function ApplyForm({ jobSlug }: { jobSlug: string }) {
       <Button
         type="submit"
         size="lg"
-        disabled={status === "submitting" || !turnstile.ready}
+        disabled={status === "submitting"}
         className="mt-1 w-full"
       >
         {status === "submitting" ? "Sending..." : "Send application"}

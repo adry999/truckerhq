@@ -64,6 +64,8 @@ export function DispatchStartWizard({ locale = "EN" }: { locale?: Locale }) {
     }
     const website = new FormData(e.currentTarget).get("website");
     clearFieldErrors();
+    const gate = await turnstile.gate();
+    if (!gate) return;
     dispatch({ type: "submitStart" });
     const result = await postJson(
       "/api/dispatch-start",
@@ -71,7 +73,7 @@ export function DispatchStartWizard({ locale = "EN" }: { locale?: Locale }) {
         ...buildPayload(data, typeof website === "string" ? website : ""),
         smsConsent,
         smsConsentVersion: SMS_CONSENT_VERSION,
-        ...(turnstile.token ? { turnstileToken: turnstile.token } : {}),
+        ...(gate.token ? { turnstileToken: gate.token } : {}),
       },
     );
     if (!result.ok) {
@@ -136,7 +138,7 @@ export function DispatchStartWizard({ locale = "EN" }: { locale?: Locale }) {
                   <WizardNav
                     step={step}
                     submitting={status === "submitting"}
-                    blocked={step === CALL_STEP && !turnstile.ready}
+                    blocked={turnstile.waiting}
                     onBack={() => dispatch({ type: "back" })}
                     c={c.nav}
                   />

@@ -38,7 +38,7 @@ describe("ProfitResults", () => {
     render(<ProfitResults result={calcProfit({ ...EXAMPLE, loadedMiles: 0, deadheadMiles: 0, tolls: 0 })} />);
     expect(screen.queryByText("THIN MARGIN")).not.toBeInTheDocument();
     expect(screen.queryByText("LOSING MONEY")).not.toBeInTheDocument();
-    expect(screen.getByText("—")).toBeInTheDocument();
+    expect(screen.getAllByText("—")).toHaveLength(2);
   });
 
   it("formats miles with the en-US separator", () => {

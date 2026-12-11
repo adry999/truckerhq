@@ -9,13 +9,16 @@ function TestForm({
   turnstile,
 }: {
   onSuccess?: () => void;
-  turnstile?: { token: string | null; reset: () => void };
+  turnstile?: { token: string | null; reset: () => void; gate?: () => Promise<{ token: string | null } | null> };
 }) {
   const { status, error, onSubmit } = useFormSubmit({
     endpoint: "/api/test",
     buildBody: (form) => ({ name: new FormData(form).get("name") }),
     onSuccess,
-    turnstile,
+    turnstile: turnstile && {
+      reset: turnstile.reset,
+      gate: turnstile.gate ?? (async () => ({ token: turnstile.token })),
+    },
   });
   return (
     <form onSubmit={onSubmit}>
@@ -64,6 +67,14 @@ describe("useFormSubmit", () => {
     await userEvent.click(screen.getByRole("button", { name: "Go" }));
     await screen.findByRole("alert");
     expect(reset).toHaveBeenCalledOnce();
+  });
+
+  it("posts nothing and returns to idle when the check failed", async () => {
+    const fetchMock = stubFetch(async () => new Response("{}", { status: 200 }));
+    render(<TestForm turnstile={{ token: null, reset: vi.fn(), gate: async () => null }} />);
+    await userEvent.click(screen.getByRole("button", { name: "Go" }));
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(screen.getByTestId("status")).toHaveTextContent("idle");
   });
 
   it("marks the form sent, calls onSuccess and posts the body with the honeypot", async () => {

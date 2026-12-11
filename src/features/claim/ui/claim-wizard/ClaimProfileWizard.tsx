@@ -55,12 +55,14 @@ export function ClaimProfileWizard() {
     }
     const website = new FormData(e.currentTarget).get("website");
     clearFieldErrors();
+    const gate = await turnstile.gate();
+    if (!gate) return;
     dispatch({ type: "submitStart" });
     const result = await postJson(
       "/api/claim",
       {
         ...buildPayload(data, typeof website === "string" ? website : ""),
-        ...(turnstile.token ? { turnstileToken: turnstile.token } : {}),
+        ...(gate.token ? { turnstileToken: gate.token } : {}),
       },
     );
     if (!result.ok) {
@@ -129,7 +131,7 @@ export function ClaimProfileWizard() {
                   ) : (
                     <span className="hidden sm:block" />
                   )}
-                  <Button type="submit" size="lg" className="w-full px-7 sm:w-auto" disabled={!canAdvance(step, data) || submitting || (step === DETAILS_STEP && !turnstile.ready)}>
+                  <Button type="submit" size="lg" className="w-full px-7 sm:w-auto" disabled={!canAdvance(step, data) || submitting || turnstile.waiting}>
                     {step === 0 ? "Continue" : submitting ? "Submitting..." : "Submit claim"}
                   </Button>
                 </div>

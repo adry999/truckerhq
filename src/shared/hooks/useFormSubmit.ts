@@ -19,7 +19,7 @@ export function useFormSubmit<T extends object>({
   buildBody: (form: HTMLFormElement) => T;
   onSuccess?: () => void;
   /** Adds `turnstileToken` to every body and resets the widget after a failed submit. */
-  turnstile?: Pick<TurnstileController, "token" | "reset">;
+  turnstile?: Pick<TurnstileController, "reset" | "gate">;
   /** Body keys the form shows inline. Server field errors for other keys fall back to the global message. */
   knownFields?: readonly string[];
   genericError?: string;
@@ -51,7 +51,13 @@ export function useFormSubmit<T extends object>({
     setError(null);
     clearFieldErrors();
     const website = new FormData(form).get("website");
-    const token = turnstile?.token;
+    const gate = turnstile ? await turnstile.gate() : { token: null };
+    if (!gate) {
+      // The widget showed its own error; the form stays as it was.
+      setStatus("idle");
+      return;
+    }
+    const { token } = gate;
     const result = await postJson(endpoint, {
       ...buildBody(form),
       website,

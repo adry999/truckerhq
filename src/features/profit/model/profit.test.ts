@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calcProfit, verdictFor, type ProfitInputs } from "./profit";
+import { calcProfit, verdictFor, verdictOf, type ProfitInputs } from "./profit";
 
 const EXAMPLE: ProfitInputs = {
   loadPay: 2400,
@@ -18,7 +18,7 @@ const EXAMPLE: ProfitInputs = {
 };
 
 function expectFinite(result: ReturnType<typeof calcProfit>) {
-  for (const value of Object.values(result)) {
+  for (const value of Object.values(result).filter((v) => typeof v === "number")) {
     expect(Number.isFinite(value)).toBe(true);
   }
 }
@@ -113,5 +113,23 @@ describe("verdictFor", () => {
   it("gives no per-mile verdict at zero miles with nothing lost", () => {
     const r = calcProfit({ ...EXAMPLE, loadedMiles: 0, deadheadMiles: 0, tolls: 0 });
     expect(verdictFor(r.profit, r.perMile, r.totalMiles)).toBeNull();
+  });
+});
+
+describe("verdictOf", () => {
+  it("rates a complete input set", () => {
+    expect(verdictOf(calcProfit(EXAMPLE))?.key).toBe("good");
+  });
+
+  it("gives no verdict while mpg is empty or zero", () => {
+    const r = calcProfit({ ...EXAMPLE, mpg: 0 });
+    expect(r.missing).toEqual(["mpg"]);
+    expect(verdictOf(r)).toBeNull();
+  });
+
+  it("gives no verdict while miles per week is zero", () => {
+    const r = calcProfit({ ...EXAMPLE, weekMiles: 0 });
+    expect(r.missing).toEqual(["weekMiles"]);
+    expect(verdictOf(r)).toBeNull();
   });
 });

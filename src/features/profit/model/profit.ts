@@ -14,6 +14,9 @@ export type ProfitInputs = {
   weekMiles: number;
 };
 
+/** Inputs that must be above zero for the result to mean anything. */
+export type RequiredInput = "mpg" | "weekMiles";
+
 export type ProfitResult = {
   loadPay: number;
   totalMiles: number;
@@ -26,6 +29,8 @@ export type ProfitResult = {
   perMile: number;
   ratePerLoadedMile: number;
   breakEvenPerLoadedMile: number;
+  /** Required inputs that are empty or zero. While any is missing there is no verdict. */
+  missing: RequiredInput[];
 };
 
 export type VerdictKey = "good" | "thin" | "losing";
@@ -62,6 +67,9 @@ export function calcProfit(inputs: ProfitInputs): ProfitResult {
   const fixed = divide(weeklyFixed, clamp(inputs.weekMiles)) * totalMiles;
   const totalCost = fuel + maintenance + tolls + fixed;
   const profit = loadPay - totalCost;
+  const missing: RequiredInput[] = [];
+  if (clamp(inputs.mpg) <= 0) missing.push("mpg");
+  if (clamp(inputs.weekMiles) <= 0) missing.push("weekMiles");
 
   return {
     loadPay,
@@ -75,6 +83,7 @@ export function calcProfit(inputs: ProfitInputs): ProfitResult {
     perMile: divide(profit, totalMiles),
     ratePerLoadedMile: divide(loadPay, loadedMiles),
     breakEvenPerLoadedMile: divide(totalCost, loadedMiles),
+    missing,
   };
 }
 
@@ -88,4 +97,10 @@ export function verdictFor(
   if (totalMiles <= 0) return null;
   const key: VerdictKey = perMile >= GOOD_PER_MILE ? "good" : "thin";
   return { key, label: VERDICT_LABELS[key] };
+}
+
+/** Verdict for a full result: `null` while a required input (mpg, miles per week) is missing. */
+export function verdictOf(result: ProfitResult): { key: VerdictKey; label: string } | null {
+  if (result.missing.length > 0) return null;
+  return verdictFor(result.profit, result.perMile, result.totalMiles);
 }

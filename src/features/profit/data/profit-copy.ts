@@ -20,6 +20,8 @@ export type ProfitCopy = {
   groups: Record<"load" | "running" | "fixed", { title: string; hint: string }>;
   fields: Record<keyof ProfitInputs, FieldCopy>;
   reset: string;
+  missing: Record<"mpg" | "weekMiles", string>;
+  bar: { label: string; view: string };
   results: {
     eyebrow: string;
     perMileUnit: string;
@@ -91,6 +93,8 @@ export const PROFIT_COPY: Record<Locale, ProfitCopy> = {
       weekMiles: { label: "Miles per week", suffix: "mi", note: "Spreads fixed costs per mile" },
     },
     reset: "Reset to example",
+    missing: { mpg: "Enter your mpg to get a verdict.", weekMiles: "Enter miles per week to get a verdict." },
+    bar: { label: "PROFIT / MI", view: "See result" },
     results: {
       eyebrow: "PROFIT PER MILE · ALL MILES",
       perMileUnit: "/ mi",
@@ -178,6 +182,8 @@ export const PROFIT_COPY: Record<Locale, ProfitCopy> = {
       weekMiles: { label: "Миль в неделю", suffix: "mi", note: "Делит постоянные расходы на мили" },
     },
     reset: "Вернуть пример",
+    missing: { mpg: "Укажите mpg, чтобы получить оценку.", weekMiles: "Укажите мили в неделю, чтобы получить оценку." },
+    bar: { label: "ПРИБЫЛЬ / MI", view: "К результату" },
     results: {
       eyebrow: "ПРИБЫЛЬ НА МИЛЮ · ВСЕ МИЛИ",
       perMileUnit: "/ mi",
