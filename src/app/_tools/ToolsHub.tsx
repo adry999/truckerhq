@@ -18,6 +18,7 @@ function Arrow({ size, className }: { size: number; className?: string }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
+      aria-hidden="true"
     >
       <path d="M5 12h14" />
       <path d="m12 5 7 7-7 7" />

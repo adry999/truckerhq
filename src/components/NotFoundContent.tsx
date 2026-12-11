@@ -32,6 +32,7 @@ export default function NotFoundContent({ lang = "EN" }: { lang?: Locale }) {
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
+              aria-hidden="true"
             >
               <path d="M5 12h14" />
               <path d="m13 6 6 6-6 6" />
@@ -42,7 +43,7 @@ export default function NotFoundContent({ lang = "EN" }: { lang?: Locale }) {
 
       <a
         href={PHONE_HREF}
-        className="mt-8 text-base font-semibold text-amber hover:underline"
+        className="mt-6 inline-flex min-h-11 items-center text-base font-semibold text-amber hover:underline"
       >
         {c.callPrefix}{PHONE_DISPLAY}
       </a>
