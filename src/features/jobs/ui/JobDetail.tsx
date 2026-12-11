@@ -87,7 +87,7 @@ export function JobDetail({ job, carrier }: { job: Job; carrier?: JobCarrier }) 
               <div
                 className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full"
                 style={{
-                  background: `conic-gradient(${healthColor(score)} ${score}%, #E3E4E0 0)`,
+                  background: `conic-gradient(${healthColor(score)} ${score}%, var(--color-track) 0)`,
                 }}
               >
                 <div className="flex h-[58px] w-[58px] items-center justify-center rounded-full bg-white font-display text-3xl font-extrabold">

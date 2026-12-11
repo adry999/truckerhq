@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { healthColor, healthTextColor, healthLabel } from "@/shared/lib/health-score";
+import { healthColor, healthLabel, healthOnColor, healthTextColor } from "@/shared/lib/health-score";
 import { STATUS_COLORS } from "@/features/carriers/ui/status-colors";
 import type { Carrier } from "@/features/carriers/model/carriers.types";
 
@@ -52,7 +52,7 @@ export function CarrierResultRow({
             className="flex h-7 w-7 items-center justify-center rounded-full font-display text-base font-extrabold"
             style={{
               background: healthColor(c.score),
-              color: c.score >= 60 && c.score < 80 ? "#16181B" : "#F7F7F5",
+              color: healthOnColor(c.score),
             }}
           >
             {c.score}

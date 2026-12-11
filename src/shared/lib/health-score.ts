@@ -1,18 +1,18 @@
 // Carrier Health Score bands: >=80 GOOD, 60-79 WATCH, <60 RISK.
 export function healthColor(score: number): string {
-  if (score >= 80) return "#0E5C3A";
-  if (score >= 60) return "#F2A900";
-  return "#B42318";
+  if (score >= 80) return "var(--color-green)";
+  if (score >= 60) return "var(--color-amber)";
+  return "var(--color-red)";
 }
 
 export function healthOnColor(score: number): string {
-  return score >= 60 && score < 80 ? "#16181B" : "#F7F7F5";
+  return score >= 60 && score < 80 ? "var(--color-asphalt)" : "var(--color-offwhite)";
 }
 
 export function healthTextColor(score: number): string {
-  if (score >= 80) return "#0E5C3A";
-  if (score >= 60) return "#7A5300";
-  return "#B42318";
+  if (score >= 80) return "var(--color-green)";
+  if (score >= 60) return "var(--color-amber-ink)";
+  return "var(--color-red)";
 }
 
 export function healthLabel(score: number): string {

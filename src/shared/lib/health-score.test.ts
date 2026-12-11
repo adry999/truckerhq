@@ -17,14 +17,14 @@ describe("health score bands", () => {
       const color = healthColor(score);
       const textColor = healthTextColor(score);
       if (label === "GOOD") {
-        expect(color).toBe("#0E5C3A");
-        expect(textColor).toBe("#0E5C3A");
+        expect(color).toBe("var(--color-green)");
+        expect(textColor).toBe("var(--color-green)");
       } else if (label === "WATCH") {
-        expect(color).toBe("#F2A900");
-        expect(textColor).toBe("#7A5300");
+        expect(color).toBe("var(--color-amber)");
+        expect(textColor).toBe("var(--color-amber-ink)");
       } else {
-        expect(color).toBe("#B42318");
-        expect(textColor).toBe("#B42318");
+        expect(color).toBe("var(--color-red)");
+        expect(textColor).toBe("var(--color-red)");
       }
     }
   });
@@ -32,9 +32,9 @@ describe("health score bands", () => {
 
 describe("healthOnColor", () => {
   it("uses dark text only on the amber WATCH band", () => {
-    expect(healthOnColor(79)).toBe("#16181B");
-    expect(healthOnColor(60)).toBe("#16181B");
-    expect(healthOnColor(80)).toBe("#F7F7F5");
-    expect(healthOnColor(59)).toBe("#F7F7F5");
+    expect(healthOnColor(79)).toBe("var(--color-asphalt)");
+    expect(healthOnColor(60)).toBe("var(--color-asphalt)");
+    expect(healthOnColor(80)).toBe("var(--color-offwhite)");
+    expect(healthOnColor(59)).toBe("var(--color-offwhite)");
   });
 });

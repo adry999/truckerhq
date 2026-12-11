@@ -72,7 +72,7 @@ export function LookupLanding() {
             <b>0–59</b> Risk
           </span>
         </div>
-        <div className="my-3 h-1 bg-[repeating-linear-gradient(90deg,#16181B_0_28px,transparent_28px_48px)] opacity-15" />
+        <div className="my-3 h-1 bg-[repeating-linear-gradient(90deg,var(--color-asphalt)_0_28px,transparent_28px_48px)] opacity-15" />
         <div className="flex flex-col gap-3.5">
           <h3 className="font-display text-2xl font-extrabold uppercase">
             Browse carriers by state

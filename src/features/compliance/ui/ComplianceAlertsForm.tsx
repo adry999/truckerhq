@@ -206,7 +206,7 @@ export default function ComplianceAlertsForm({ lang = "EN", initialDot = "" }: {
           <span className="font-display text-[15px] font-bold tracking-[.1em] text-amber">
             {copy.sampleEyebrow}
           </span>
-          <div className="max-w-[340px] rounded-2xl rounded-bl-md bg-[#2A2D32] p-4 text-[15px] leading-relaxed">
+          <div className="max-w-[340px] rounded-2xl rounded-bl-md bg-chat-bubble p-4 text-[15px] leading-relaxed">
             {getCopy(SAMPLES, textLang)}
           </div>
           <span className="text-[13px] text-on-dark-muted">{copy.sampleStamp}</span>

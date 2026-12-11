@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from "react";
 import { cx } from "./cx";
+import { CheckIcon } from "./icons";
 
 const CARD =
   "flex min-h-[64px] cursor-pointer items-center gap-3.5 rounded-lg border-[1.5px] border-border bg-white px-3.5 py-2.5 text-left peer-checked:border-green peer-checked:bg-green-tint peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-green";
@@ -75,6 +76,16 @@ export function CheckCard({
         className="peer sr-only"
       />
       <span className={cx(CARD, className)}>
+        {/* A tick, not only the colour change, marks the selected card. */}
+        <span
+          aria-hidden="true"
+          className={cx(
+            "flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-md border-2",
+            checked ? "border-green bg-green text-offwhite" : "border-input-border",
+          )}
+        >
+          {checked && <CheckIcon size={14} strokeWidth={3.5} />}
+        </span>
         <CardText title={title} description={description} />
       </span>
     </label>

@@ -6,15 +6,15 @@ import { PROFIT_COPY } from "../data/profit-copy";
 import { verdictOf, type ProfitResult, type VerdictKey } from "../model/profit";
 
 const TONE: Record<VerdictKey, string> = {
-  good: "text-[#5FD39B]",
+  good: "text-good-on-dark",
   thin: "text-amber",
-  losing: "text-[#FF7A6B]",
+  losing: "text-bad-on-dark",
 };
 
 const VERDICT_BADGE: Record<VerdictKey, { badge: string; dot: string }> = {
   good: { badge: "bg-green-tint text-green", dot: "bg-green" },
-  thin: { badge: "bg-amber-soft text-[#7A5300]", dot: "bg-amber" },
-  losing: { badge: "bg-[#FBE9E7] text-red", dot: "bg-red" },
+  thin: { badge: "bg-amber-soft text-amber-ink", dot: "bg-amber" },
+  losing: { badge: "bg-red-tint text-red", dot: "bg-red" },
 };
 
 function money(value: number, decimals = 0) {
@@ -78,7 +78,7 @@ export function ProfitResults({ result, lang = "EN" }: { result: ProfitResult; l
           )}
         </div>
         <div className="flex flex-col gap-2 px-6 pb-5">
-          <div className="flex h-4 overflow-hidden rounded-md bg-[#33373D]">
+          <div className="flex h-4 overflow-hidden rounded-md bg-track-dark">
             {segments.map((s) => (
               <div key={s.label} className={s.color} style={{ width: share(s.amount) }} />
             ))}

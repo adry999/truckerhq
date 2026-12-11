@@ -56,7 +56,7 @@ export function ProfileHeader({ carrier: c }: { carrier: Carrier }) {
           <div className="flex w-full items-center gap-[18px] rounded-[10px] bg-surface-dark p-[22px] sm:w-auto shadow-[inset_0_0_0_1.5px_rgba(247,247,245,.14)]">
             <div
               className="flex h-28 w-28 shrink-0 items-center justify-center rounded-full"
-              style={{ background: `conic-gradient(${healthColor(c.score)} ${c.score}%, #33373D 0)` }}
+              style={{ background: `conic-gradient(${healthColor(c.score)} ${c.score}%, var(--color-track-dark) 0)` }}
             >
               <div className="flex h-[90px] w-[90px] flex-col items-center justify-center rounded-full bg-surface-dark">
                 <span className="font-display text-4xl font-extrabold">{c.score}</span>
@@ -69,7 +69,7 @@ export function ProfileHeader({ carrier: c }: { carrier: Carrier }) {
               </span>
               <span
                 className="font-display text-[30px] font-extrabold leading-none"
-                style={{ color: c.score >= 80 ? "#5FD39B" : c.score >= 60 ? "#F2A900" : "#FF7A6B" }}
+                style={{ color: c.score >= 80 ? "var(--color-good-on-dark)" : c.score >= 60 ? "var(--color-amber)" : "var(--color-bad-on-dark)" }}
               >
                 {c.score >= 80 ? "GOOD" : c.score >= 60 ? "WATCH" : "RISK"}
               </span>
