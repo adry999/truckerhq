@@ -4,7 +4,9 @@ import { getCopy, type Locale } from "@/shared/i18n/locale";
 import { JOBS_COPY } from "@/features/jobs/data/jobs-copy";
 import { useSearchParam } from "@/shared/hooks/useSearchParam";
 
-export function JobsSearchFormView({ lang, q }: { lang: Locale; q: string }) {
+type JobsSearchFormViewProps = { lang: Locale; q: string; type?: string; equip?: string };
+
+export function JobsSearchFormView({ lang, q, type = "All", equip = "All" }: JobsSearchFormViewProps) {
   const c = getCopy(JOBS_COPY, lang);
 
   return (
@@ -12,6 +14,8 @@ export function JobsSearchFormView({ lang, q }: { lang: Locale; q: string }) {
       action={c.basePath}
       className="flex max-w-3xl flex-col gap-1.5 rounded-lg border-[3px] border-amber bg-white p-1.5 sm:flex-row"
     >
+      {type !== "All" && <input type="hidden" name="type" value={type} />}
+      {equip !== "All" && <input type="hidden" name="equip" value={equip} />}
       <input
         name="q"
         type="search"
@@ -32,5 +36,12 @@ export function JobsSearchFormView({ lang, q }: { lang: Locale; q: string }) {
 }
 
 export default function JobsSearchForm({ lang }: { lang: Locale }) {
-  return <JobsSearchFormView lang={lang} q={useSearchParam("q", "").trim().toLowerCase()} />;
+  return (
+    <JobsSearchFormView
+      lang={lang}
+      q={useSearchParam("q", "").trim()}
+      type={useSearchParam("type", "All")}
+      equip={useSearchParam("equip", "All")}
+    />
+  );
 }
