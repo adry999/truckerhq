@@ -47,12 +47,10 @@ export const PRICING_COPY: Record<Locale, PricingCopy> = {
     faqHeading: "Pricing questions",
     faq: [
       {
-        // REVIEW: client to confirm the billing cycle (weekly invoice for the loads booked that week).
         q: "When am I billed?",
         a: "Once a week. You get one invoice for 3% of the loads we booked for you that week.",
       },
       {
-        // REVIEW: client to confirm what the 3% is taken from (line haul only, or with accessorials).
         q: "3% of what?",
         a: "Of the gross on the rate confirmation for each load we book for you.",
       },
@@ -131,12 +129,10 @@ export const PRICING_COPY: Record<Locale, PricingCopy> = {
     faqHeading: "Вопросы о ценах",
     faq: [
       {
-        // REVIEW: client to confirm the billing cycle (weekly invoice for the loads booked that week).
         q: "Когда я плачу?",
         a: "Раз в неделю. Вы получаете один инвойс на 3% от грузов, которые мы забронировали для вас за эту неделю.",
       },
       {
-        // REVIEW: client to confirm what the 3% is taken from (line haul only, or with accessorials).
         q: "3% от чего?",
         a: "От gross в rate confirmation каждого груза, который мы для вас бронируем.",
       },
