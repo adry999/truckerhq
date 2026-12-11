@@ -13,6 +13,7 @@ export type ToolsHubCopy = {
     note?: string;
     demoName: string;
     demoMeta: string;
+    demoLabel: string;
     cta: string;
   };
   statesHeading: string;
@@ -58,6 +59,7 @@ export const TOOLS_HUB_COPY: Record<Locale, ToolsHubCopy> = {
       desc: "Search any carrier or broker by DOT, MC or name. Authority, insurance, inspections and crashes, summed up in a Health Score from 0 to 100.",
       demoName: "Carpathian Freight",
       demoMeta: "DOT 3412897 · Authorized · Insured",
+      demoLabel: "Example",
       cta: "Check a carrier",
     },
     statesHeading: "Carriers by state",
@@ -100,6 +102,7 @@ export const TOOLS_HUB_COPY: Record<Locale, ToolsHubCopy> = {
       note: "Поиск работает на английском",
       demoName: "Carpathian Freight",
       demoMeta: "DOT 3412897 · Authorized · Insured",
+      demoLabel: "Пример",
       cta: "Проверить перевозчика",
     },
     statesHeading: "Перевозчики по штатам",
