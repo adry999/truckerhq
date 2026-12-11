@@ -3,6 +3,7 @@ import { Badge } from "@/shared/ui/Badge";
 import { Card } from "@/shared/ui/Card";
 import { CheckIcon } from "@/shared/ui/icons";
 import { CARRIER, DETAILS_STEP, alsoShowLabels, type ClaimData } from "@/features/claim/model/claim";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 
 function PreviewRow({ label, value }: { label: string; value: string }) {
   return (
@@ -20,7 +21,7 @@ export function PreviewAside({ step, data }: { step: number; data: ClaimData }) 
 
   return (
     <aside className="flex flex-col gap-3 md:sticky md:top-6 md:self-start">
-      <span className="font-display text-sm font-bold tracking-[.14em] text-grey">PREVIEW</span>
+      <Eyebrow as="span">PREVIEW</Eyebrow>
       <Card className="flex flex-col gap-4 border p-5">
         <div className="flex items-center gap-4">
           <div

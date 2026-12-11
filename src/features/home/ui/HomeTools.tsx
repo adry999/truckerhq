@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { HomeCopy } from "@/features/home/data/home-copy";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 
 export function HomeTools({ c }: { c: HomeCopy }) {
   return (
@@ -10,7 +11,7 @@ export function HomeTools({ c }: { c: HomeCopy }) {
             <span className="flex h-7 items-center rounded-md bg-asphalt px-2.5 font-display text-[15px] font-extrabold tracking-[.08em] text-amber">
               {c.toolsFreeBadge}
             </span>
-            <span className="font-display text-[15px] font-bold tracking-[.16em] text-grey">{c.toolsEyebrowLabel}</span>
+            <Eyebrow as="span">{c.toolsEyebrowLabel}</Eyebrow>
           </div>
           <h2 className="col-span-2 row-start-2 font-display text-3xl font-extrabold sm:col-span-1 md:text-4xl">{c.toolsHeading}</h2>
           <Link

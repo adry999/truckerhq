@@ -3,6 +3,7 @@ import { STATE_DIRECTORY } from "@/features/carriers/model/states";
 import { LookupGuide } from "@/features/carriers/ui/lookup/LookupGuide";
 import { LookupSearchBox } from "@/features/carriers/ui/lookup/LookupSearchBox";
 import { RECENT_SEARCHES, SCORE_FACTORS, SEARCH_PATH } from "@/features/carriers/model/lookup";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 
 export function LookupLanding() {
   return (
@@ -13,9 +14,9 @@ export function LookupLanding() {
             <span className="flex h-7 items-center rounded-lg bg-amber px-2.5 font-display text-[15px] font-extrabold tracking-[.08em] text-asphalt">
               FREE
             </span>
-            <span className="font-display text-[15px] font-bold tracking-[.16em] text-amber">
+            <Eyebrow tone="amber" as="span">
               TRUCKER HQ TOOLS · CARRIER LOOKUP
-            </span>
+            </Eyebrow>
           </div>
           <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl md:text-7xl">
             MC &amp; DOT number lookup.
