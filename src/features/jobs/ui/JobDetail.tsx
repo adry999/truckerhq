@@ -5,6 +5,8 @@ import { Notice } from "@/shared/ui/Notice";
 import { DEFAULT_CARRIER_SCORE, jobFacts, jobSections } from "@/features/jobs/model/jobs";
 import type { Job, JobCarrier } from "@/features/jobs/model/jobs.types";
 import ApplyForm from "./ApplyForm";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
+import { Badge } from "@/shared/ui/Badge";
 
 export function JobDetail({ job, carrier }: { job: Job; carrier?: JobCarrier }) {
   const score = carrier?.score ?? DEFAULT_CARRIER_SCORE;
@@ -22,9 +24,9 @@ export function JobDetail({ job, carrier }: { job: Job; carrier?: JobCarrier }) 
             ← All jobs
           </Link>
           <div className="flex flex-wrap gap-1.5">
-            <span className="flex h-[30px] items-center rounded-lg bg-amber px-3 font-display text-base font-extrabold tracking-[.08em] text-asphalt">
+            <Badge variant="solid" className="tracking-[.08em] text-base">
               {job.type}
-            </span>
+            </Badge>
             <span className="flex h-[30px] items-center rounded-lg border border-white/35 px-3 font-display text-base font-bold tracking-[.08em]">
               {job.equipment.toUpperCase()}
             </span>
@@ -55,9 +57,9 @@ export function JobDetail({ job, carrier }: { job: Job; carrier?: JobCarrier }) 
           <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-border bg-white sm:grid-cols-3">
             {facts.map(([k, v, c]) => (
               <div key={k} className="flex flex-col gap-1 border-b border-r border-divider p-4 sm:p-5">
-                <span className="font-display text-sm font-bold tracking-[.12em] text-grey">
+                <Eyebrow as="span">
                   {k}
-                </span>
+                </Eyebrow>
                 <span className={`font-display text-xl font-extrabold tabular-nums leading-tight text-balance sm:text-2xl ${c}`}>
                   {v}
                 </span>
@@ -95,9 +97,9 @@ export function JobDetail({ job, carrier }: { job: Job; carrier?: JobCarrier }) 
                 </div>
               </div>
               <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <span className="font-display text-sm font-bold tracking-[.12em] text-grey">
+                <Eyebrow as="span">
                   ABOUT THE CARRIER
-                </span>
+                </Eyebrow>
                 <span className="text-lg font-bold">{carrier.name}</span>
                 <span className="text-sm text-ink-2">
                   DOT {carrier.dot} · {carrier.trucks} trucks · Health Score {score}

@@ -8,6 +8,7 @@ import { getCopy, type Locale } from "@/shared/i18n/locale";
 import { breadcrumbSchema, faqSchema } from "@/shared/seo/structured-data";
 import { FaqList } from "@/shared/ui/FaqList";
 import { PRICING_COPY } from "./pricing-copy";
+import { Badge } from "@/shared/ui/Badge";
 
 export function PricingPage({ lang }: { lang: Locale }) {
   const t = getCopy(PRICING_COPY, lang);
@@ -33,9 +34,9 @@ export function PricingPage({ lang }: { lang: Locale }) {
         <section className="bg-asphalt text-offwhite">
           <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 md:items-center md:py-20">
             <div className="flex flex-col gap-4">
-              <span className="flex h-7 w-fit items-center rounded-md bg-amber px-2.5 font-display text-[15px] font-extrabold tracking-[.08em] text-asphalt">
+              <Badge variant="solid" className="tracking-[.08em]">
                 {t.badge}
-              </span>
+              </Badge>
               <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl md:text-7xl">
                 {t.h1}
               </h1>

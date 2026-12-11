@@ -2,6 +2,7 @@ import Link from "next/link";
 import { cx } from "@/shared/ui/cx";
 import type { DispatchCopy } from "@/features/dispatch/data/dispatch-copy";
 import { buttonClass } from "@/shared/ui/Button";
+import { Badge } from "@/shared/ui/Badge";
 
 const CARD_ROWS = "row-span-6 grid grid-rows-subgrid";
 
@@ -40,9 +41,9 @@ export function DispatchPricing({ c }: { c: DispatchCopy }) {
                     {p.who}
                   </span>
                   {p.popular && (
-                    <span className="flex h-7 items-center rounded-md bg-amber px-2.5 font-display text-sm font-extrabold tracking-[.08em] text-asphalt">
+                    <Badge variant="solid" className="tracking-[.08em] text-sm">
                       {c.mostPopular}
-                    </span>
+                    </Badge>
                   )}
                 </div>
                 <div className="font-display text-[34px] font-extrabold uppercase leading-[0.95]">{p.name}</div>

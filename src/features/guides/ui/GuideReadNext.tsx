@@ -1,12 +1,13 @@
 import Link from "next/link";
 import type { Guide } from "@/features/guides/data/guides";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 
 export function GuideReadNext({ guides }: { guides: Guide[] }) {
   return (
     <div className="mt-4 flex flex-col gap-3 border-t border-border pt-6">
-      <span className="font-display text-sm font-bold tracking-[.12em] text-grey">
+      <Eyebrow as="span">
         READ NEXT
-      </span>
+      </Eyebrow>
       <div className="flex flex-col gap-2.5">
         {guides.map((g) => (
           <Link

@@ -6,6 +6,8 @@ import JsonLd from "@/components/JsonLd";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { PROFIT_FAQ, ProfitCalculator, ProfitGuide } from "@/features/profit";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
+import { Badge } from "@/shared/ui/Badge";
 
 export const metadata: Metadata = buildMetadata({
   title: "Trucking Profit per Mile Calculator",
@@ -26,12 +28,12 @@ export default function ProfitCalculatorPage() {
         <section className="bg-asphalt text-offwhite">
           <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 sm:px-6 md:py-16">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-7 items-center rounded-lg bg-amber px-2.5 font-display text-[15px] font-extrabold tracking-[.08em] text-asphalt">
+              <Badge variant="solid" className="tracking-[.08em]">
                 FREE
-              </span>
-              <span className="font-display text-[15px] font-bold tracking-[.16em] text-amber">
+              </Badge>
+              <Eyebrow tone="amber" as="span">
                 TRUCKER HQ TOOLS
-              </span>
+              </Eyebrow>
             </div>
             <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl md:text-7xl">
               Profit per mile

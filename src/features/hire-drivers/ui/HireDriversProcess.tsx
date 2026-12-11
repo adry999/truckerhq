@@ -1,5 +1,6 @@
 import { CHECKS, STATS, STEPS } from "@/features/hire-drivers/data/hire-drivers";
 import { Steps } from "@/shared/ui/Steps";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 
 export function HireDriversStats() {
   return (
@@ -32,9 +33,9 @@ export function HireDriversChecks() {
     <section className="bg-asphalt text-offwhite">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-start md:py-24">
         <div className="flex flex-col gap-[18px]">
-          <div className="font-display text-[15px] font-bold tracking-[.16em] text-amber">
+          <Eyebrow tone="amber">
             WHAT WE CHECK
-          </div>
+          </Eyebrow>
           <h2 className="font-display text-4xl font-extrabold md:text-5xl">
             You only talk to drivers who pass
           </h2>

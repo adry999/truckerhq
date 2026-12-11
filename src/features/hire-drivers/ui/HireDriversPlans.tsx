@@ -1,5 +1,6 @@
 import { buttonClass } from "@/shared/ui/Button";
 import { FULL_RECRUITING_FEATURES, JOB_POST_FEATURES } from "@/features/hire-drivers/data/hire-drivers";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 
 export function HireDriversPlans({ postHref = "#post" }: { postHref?: string } = {}) {
   return (
@@ -9,9 +10,9 @@ export function HireDriversPlans({ postHref = "#post" }: { postHref?: string } =
       </h2>
       <div className="grid gap-4 md:grid-cols-2">
         <div className="flex flex-col gap-3.5 rounded-[10px] border-[1.5px] border-border bg-white p-[30px]">
-          <div className="font-display text-[15px] font-bold tracking-[.14em] text-grey">
+          <Eyebrow>
             DO IT YOURSELF
-          </div>
+          </Eyebrow>
           <div className="font-display text-4xl font-extrabold uppercase">Job post</div>
           <ul className="flex flex-1 flex-col gap-2.5">
             {JOB_POST_FEATURES.map((it) => (
@@ -30,9 +31,9 @@ export function HireDriversPlans({ postHref = "#post" }: { postHref?: string } =
         </div>
         <div className="flex rounded-[10px] bg-green p-1.5">
           <div className="flex flex-1 flex-col gap-3.5 rounded-md border-[1.5px] border-white/70 p-6 text-offwhite">
-            <div className="font-display text-[15px] font-bold tracking-[.14em] text-amber-on-green">
+            <Eyebrow tone="amberOnGreen">
               WE DO IT FOR YOU
-            </div>
+            </Eyebrow>
             <div className="font-display text-4xl font-extrabold uppercase">Full recruiting</div>
             <ul className="flex flex-1 flex-col gap-2.5">
               {FULL_RECRUITING_FEATURES.map((it) => (

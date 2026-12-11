@@ -4,6 +4,7 @@ import { Button, buttonClass } from "@/shared/ui/Button";
 import type { Locale } from "@/shared/i18n/locale";
 import { CallLink } from "@/shared/ui/CallLink";
 import type { HomeCopy } from "@/features/home/data/home-copy";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 
 const EXAMPLE_GROSS = 8000;
 
@@ -16,7 +17,7 @@ export function HomePricing({ c, lang = "EN" }: { c: HomeCopy; lang?: Locale }) 
     <section className="bg-asphalt text-offwhite">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:py-24">
         <div className="flex flex-col gap-5">
-          <div className="font-display text-[15px] font-bold tracking-[.16em] text-amber">{c.pricingEyebrow}</div>
+          <Eyebrow tone="amber">{c.pricingEyebrow}</Eyebrow>
           <h2 className="font-display text-4xl font-extrabold leading-[0.95] md:text-6xl">
             {c.pricingHeadingLine1}
             <br />
@@ -34,7 +35,7 @@ export function HomePricing({ c, lang = "EN" }: { c: HomeCopy; lang?: Locale }) 
         </div>
         <div className="rounded-[10px] bg-green p-1.5 md:self-start">
           <div className="flex flex-col gap-[18px] rounded-md border-[1.5px] border-white/70 p-6">
-            <div className="font-display text-[15px] font-bold tracking-[.14em] text-amber-on-green">{c.exampleEyebrow}</div>
+            <Eyebrow tone="amberOnGreen">{c.exampleEyebrow}</Eyebrow>
             {[
               { label: c.exampleHighLabel, rate: MARKET_RATE_HIGH, ours: false },
               { label: c.exampleLowLabel, rate: MARKET_RATE_LOW, ours: false },
