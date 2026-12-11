@@ -19,6 +19,8 @@ export type Carrier = {
   oosDriver: number;
   crashes: number;
   equipment: string;
+  /** Live search only: which number a bare-digit query matched. */
+  matchedBy?: "DOT" | "MC";
 };
 
 export type StateContentEntry = {

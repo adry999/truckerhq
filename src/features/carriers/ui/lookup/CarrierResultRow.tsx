@@ -19,7 +19,14 @@ export function CarrierResultRow({
   const rowContent = (
     <>
       <span className="col-span-2 flex flex-col gap-0.5 md:col-span-1">
-        <span className="text-[17px] font-bold">{c.name}</span>
+        <span className="flex flex-wrap items-center gap-2">
+          <span className="text-[17px] font-bold">{c.name}</span>
+          {c.matchedBy && (
+            <span className="rounded border border-border px-1.5 py-0.5 text-[12px] font-semibold uppercase tracking-[.06em] text-grey">
+              Matched {c.matchedBy}
+            </span>
+          )}
+        </span>
         <span className="text-sm text-grey">
           {c.city}, {c.st}
         </span>

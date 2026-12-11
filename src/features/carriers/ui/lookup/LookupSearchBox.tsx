@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { MODES, SEARCH_PATH, searchPlaceholder } from "@/features/carriers/model/lookup";
 
-// The mode only changes the placeholder, so it lives in client state: the
-// landing page stays static and never reads the URL.
+// The mode lives in client state so the landing page stays static; it travels
+// to the search route as a hidden field.
 export function LookupSearchBox() {
   const [mode, setMode] = useState<string>("All");
 
@@ -29,6 +29,7 @@ export function LookupSearchBox() {
         action={SEARCH_PATH}
         className="flex max-w-3xl flex-col gap-1.5 rounded-lg border-[3px] border-amber bg-white p-1.5 sm:flex-row"
       >
+        {mode !== "All" && <input type="hidden" name="mode" value={mode} />}
         <div className="flex min-h-[60px] flex-1 items-center gap-3 px-3.5">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-asphalt" aria-hidden="true">
             <circle cx="11" cy="11" r="8" />
@@ -36,6 +37,8 @@ export function LookupSearchBox() {
           </svg>
           <input
             name="q"
+            required
+            inputMode={mode === "DOT" || mode === "MC" ? "numeric" : undefined}
             aria-label="Search carriers"
             placeholder={searchPlaceholder(mode)}
             className="min-w-0 flex-1 border-0 bg-transparent font-sans text-lg text-asphalt outline-none"

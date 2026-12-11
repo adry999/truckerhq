@@ -41,9 +41,9 @@ const SAMPLES: Record<Locale, string> = {
 const HEADING = "font-display text-xl font-extrabold uppercase";
 
 /** `lang` is the page language; the person can still pick a different SMS language. */
-export default function ComplianceAlertsForm({ lang = "EN" }: { lang?: Locale }) {
+export default function ComplianceAlertsForm({ lang = "EN", initialDot = "" }: { lang?: Locale; initialDot?: string }) {
   const copy = getCopy(COMPLIANCE_ALERTS_COPY, lang);
-  const [dot, setDot] = useState("");
+  const [dot, setDot] = useState(initialDot);
   const [phone, setPhone] = useState("");
   const [textLang, setTextLang] = useState<Locale>(lang);
   const [consent, setConsent] = useState(false);
@@ -124,7 +124,7 @@ export default function ComplianceAlertsForm({ lang = "EN" }: { lang?: Locale })
                 setDot(e.target.value);
                 clearFieldError("dot");
               }}
-              placeholder="DOT 3412897"
+              placeholder="3412897"
               inputMode="numeric"
               autoComplete="off"
               className="text-lg font-semibold tabular-nums"
