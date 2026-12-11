@@ -67,6 +67,28 @@ export type LeadTables = {
     equipment: string;
     driver_language: string;
   };
+  free_week_requests: {
+    /** Digits only, so repeat claims for one MC are easy to spot. */
+    mc_number: string;
+    phone: string;
+    email: string;
+    language: string;
+    page_path: string;
+    ref: string;
+  };
+  free_week_details: {
+    ref: string | null;
+    company_name: string;
+    dot_or_mc: string;
+    contact_name: string;
+    phone: string;
+    email: string;
+    contact_method: string;
+    best_time: string;
+    trucks: number | null;
+    notes: string;
+    language: string;
+  };
 };
 
 /**
