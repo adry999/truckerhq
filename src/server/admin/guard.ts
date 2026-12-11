@@ -2,9 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { adminAuthConfig } from "@/server/admin/config";
-import { ADMIN_SESSION_COOKIE, verifySession } from "@/server/admin/session";
-
-export const ADMIN_LOGIN_PATH = "/admin/login";
+import { ADMIN_LOGIN_PATH, ADMIN_SESSION_COOKIE, verifySession } from "@/server/admin/session";
 
 export type AdminAccess = "ok" | "disabled" | "signed-out";
 
@@ -16,9 +14,12 @@ const tokenFromCookies: SessionTokenReader = async () =>
 
 /** Whether this request may see admin data, without acting on it. */
 export async function adminAccess(readToken: SessionTokenReader = tokenFromCookies): Promise<AdminAccess> {
+  // Read the cookie first, even when admin is off: it makes every page that calls this
+  // render per request, so a build without the admin env cannot prerender a static 404.
+  const token = await readToken();
   const config = adminAuthConfig();
   if (!config.ok) return "disabled";
-  return verifySession(await readToken(), config.secret) ? "ok" : "signed-out";
+  return verifySession(token, config.secret) ? "ok" : "signed-out";
 }
 
 /**

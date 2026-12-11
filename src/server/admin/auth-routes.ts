@@ -1,9 +1,13 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import { adminAuthConfig } from "@/server/admin/config";
-import { ADMIN_LOGIN_PATH } from "@/server/admin/guard";
 import { passwordMatches } from "@/server/admin/password";
-import { ADMIN_SESSION_COOKIE, sessionCookieOptions, signSession } from "@/server/admin/session";
+import {
+  ADMIN_LOGIN_PATH,
+  ADMIN_SESSION_COOKIE,
+  sessionCookieOptions,
+  signSession,
+} from "@/server/admin/session";
 import { getClientIp, guardOrigin, readBodyText } from "@/server/http/api-guard";
 import { createRateLimiter, type RateLimiter } from "@/server/http/rate-limit";
 

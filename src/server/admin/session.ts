@@ -4,6 +4,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 export const ADMIN_SESSION_COOKIE = "thq_admin";
 /** The cookie is only sent to /admin pages and routes. */
 export const ADMIN_COOKIE_PATH = "/admin";
+export const ADMIN_LOGIN_PATH = "/admin/login";
 export const ADMIN_SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 
 // The context string keeps this MAC from being valid for anything else keyed with the same secret.
