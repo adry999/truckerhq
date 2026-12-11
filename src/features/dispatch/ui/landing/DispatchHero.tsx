@@ -22,7 +22,7 @@ export function DispatchHero({ c, lang = "EN" }: { c: DispatchCopy; lang?: Local
           sizes="100vw"
         />
       </div>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[rgba(22,24,27,.94)] via-[rgba(22,24,27,.7)] to-[rgba(22,24,27,.35)]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-asphalt/94 via-asphalt/70 to-asphalt/35" />
       <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:items-center md:py-28 lg:grid-cols-[minmax(0,1fr)_400px]">
         <div className="flex flex-col gap-5">
           <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl lg:text-[80px]">
@@ -45,7 +45,7 @@ export function DispatchHero({ c, lang = "EN" }: { c: DispatchCopy; lang?: Local
             <div className="font-display text-[15px] font-bold tracking-[.14em] text-amber-on-green">
               {c.cardEyebrow}
             </div>
-            <div className="h-1 bg-[repeating-linear-gradient(90deg,#F2A900_0_24px,transparent_24px_40px)]" />
+            <div className="h-1 bg-[repeating-linear-gradient(90deg,var(--color-amber)_0_24px,transparent_24px_40px)]" />
             <div className="grid grid-cols-2 gap-3.5">
               <div>
                 <div className="font-display text-3xl font-extrabold">24/7</div>

@@ -28,7 +28,7 @@ export function StateHero({
           sizes="100vw"
         />
       </div>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[rgba(22,24,27,.95)] via-[rgba(22,24,27,.7)] to-[rgba(22,24,27,.4)]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-asphalt/95 via-asphalt/70 to-asphalt/40" />
       <div className="relative mx-auto flex max-w-6xl flex-col gap-[18px] px-4 py-10 sm:px-6 md:py-[88px]">
         <div className="flex flex-wrap gap-2 text-sm text-on-dark-muted">
           <Link href="/tools/carrier-lookup" className="text-offwhite">

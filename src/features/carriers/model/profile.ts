@@ -5,9 +5,9 @@ const NATIONAL_OOS = { vehicle: 22.3, driver: 6.7 } as const;
 
 const NEW_MC_MONTHS = 6;
 
-const GOOD = "#0E5C3A";
-const BAD = "#B42318";
-const WARN = "#7A5300";
+const GOOD = "var(--color-green)";
+const BAD = "var(--color-red)";
+const WARN = "var(--color-amber-ink)";
 
 export type ScoreFactor = { t: string; max: number; v: number; note: string };
 

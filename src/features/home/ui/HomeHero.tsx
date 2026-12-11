@@ -18,7 +18,7 @@ export function HomeHero({ c }: { c: HomeCopy }) {
           sizes="(min-width: 1024px) 45vw, 100vw"
         />
       </div>
-      <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[rgba(22,24,27,.95)] via-[rgba(22,24,27,.75)] to-[rgba(22,24,27,.15)] lg:block" />
+      <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-asphalt/95 via-asphalt/75 to-asphalt/15 lg:block" />
 
       <div className="relative order-1 mx-auto w-full max-w-6xl px-4 pt-14 sm:px-6 lg:py-24">
         <div className="flex flex-col gap-6 lg:max-w-[min(36rem,calc(55vw-3.5rem))]">
