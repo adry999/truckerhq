@@ -22,6 +22,7 @@ function Menu() {
         startLabel="Get started"
         callLabel="Call 24/7"
         navLabel="Mobile"
+        lang="EN"
       />
     </SiteHeaderMobileMenuProvider>
   );

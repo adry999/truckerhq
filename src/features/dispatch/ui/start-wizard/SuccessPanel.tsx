@@ -1,6 +1,7 @@
 import type { Ref } from "react";
-import { PHONE_HREF } from "@/shared/config/contact";
-import { Button } from "@/shared/ui/Button";
+import { PHONE_IS_PLACEHOLDER } from "@/shared/config/contact";
+import { buttonClass } from "@/shared/ui/Button";
+import { CallLink } from "@/shared/ui/CallLink";
 import { CheckIcon } from "@/shared/ui/icons";
 import type { StartWizardCopy } from "@/features/dispatch/data/start-wizard-copy";
 import type { DispatchData } from "@/features/dispatch/model/dispatch-start";
@@ -43,9 +44,12 @@ export function SuccessPanel({
           ))}
         </ul>
       </div>
-      <Button href={PHONE_HREF} variant="outline" size="lg" className="mt-1.5 px-7">
-        {s.callNow}
-      </Button>
+      {/* No "request a call" here: the visitor has just asked for one. */}
+      {!PHONE_IS_PLACEHOLDER && (
+        <CallLink placement="wizard_success" className={buttonClass({ variant: "outline", size: "lg", className: "mt-1.5 px-7" })}>
+          {s.callNow}
+        </CallLink>
+      )}
     </div>
   );
 }

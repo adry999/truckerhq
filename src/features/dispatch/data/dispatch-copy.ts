@@ -5,7 +5,6 @@ export type DispatchCopy = {
   h1Line1: string;
   h1Line2: string;
   heroBody: string;
-  ctaSeePackages: string;
   ctaCall: string;
   cardEyebrow: string;
   cardUnit: string;
@@ -52,7 +51,6 @@ export const DISPATCH_COPY: Record<Locale, DispatchCopy> = {
     h1Line2: "Not 6–8%.",
     heroBody:
       "We find the loads, push for the rate and do the paperwork. You pay 3% of each load. Most dispatchers take 6–8% for the same work.",
-    ctaSeePackages: "See packages",
     ctaCall: `Call ${PHONE_DISPLAY}`,
     cardEyebrow: "DISPATCH AT A GLANCE",
     cardUnit: "/ week",
@@ -153,7 +151,6 @@ export const DISPATCH_COPY: Record<Locale, DispatchCopy> = {
     h1Line2: "Не 6–8%.",
     heroBody:
       "Мы находим грузы, торгуемся за ставку и делаем документы. Вы платите 3% с каждого груза. Большинство диспетчеров берут за ту же работу 6–8%.",
-    ctaSeePackages: "Смотреть пакеты",
     ctaCall: `Звонок ${PHONE_DISPLAY}`,
     cardEyebrow: "ДИСПЕТЧИНГ КОРОТКО",
     cardUnit: "/ неделя",

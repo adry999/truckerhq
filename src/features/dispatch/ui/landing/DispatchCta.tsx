@@ -1,8 +1,9 @@
-import { PHONE_HREF } from "@/shared/config/contact";
+import type { Locale } from "@/shared/i18n/locale";
+import { CallLink } from "@/shared/ui/CallLink";
 import Link from "next/link";
 import type { DispatchCopy } from "@/features/dispatch/data/dispatch-copy";
 
-export function DispatchCta({ c }: { c: DispatchCopy }) {
+export function DispatchCta({ c, lang = "EN", placement = "dispatch_cta" }: { c: DispatchCopy; lang?: Locale; placement?: string }) {
   return (
     <section className="px-4 pb-14 sm:px-6 md:pb-24">
       <div className="mx-auto max-w-5xl rounded-[24px] bg-green p-2">
@@ -19,12 +20,13 @@ export function DispatchCta({ c }: { c: DispatchCopy }) {
             >
               {c.ctaStart}
             </Link>
-            <a
-              href={PHONE_HREF}
+            <CallLink
+              placement={placement}
+              lang={lang}
               className="flex min-h-[60px] items-center justify-center rounded-xl border-2 border-offwhite px-6 py-2 text-center font-display text-xl leading-tight sm:text-2xl font-extrabold uppercase tracking-[.05em] text-offwhite hover:bg-offwhite hover:text-asphalt"
             >
               {c.ctaCall}
-            </a>
+            </CallLink>
           </div>
         </div>
       </div>

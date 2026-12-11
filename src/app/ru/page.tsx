@@ -7,6 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import { faqSchema } from "@/shared/seo/structured-data";
 import { HOME_COPY, HomePage, homeJobRows } from "@/features/home";
 import { JOBS } from "@/features/jobs";
+import { DISPATCH_COPY, DispatchCta } from "@/features/dispatch";
 
 export const metadata: Metadata = buildMetadata({
   title: "Trucker HQ: диспетчинг, работа CDL и бесплатные инструменты",
@@ -25,6 +26,8 @@ export default function HomePageRU() {
       <SiteHeader lang="RU" enHref="/" ruHref="/ru" />
       <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">
         <HomePage lang="RU" jobRows={homeJobRows("RU", JOBS)} />
+        {/* Home must not end on the FAQ: close with the dispatch call to action. */}
+        <DispatchCta c={DISPATCH_COPY.RU} lang="RU" placement="home_cta" />
       </main>
       <SiteFooter lang="RU" />
     </div>

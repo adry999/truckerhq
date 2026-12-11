@@ -89,7 +89,7 @@ export function PricingPage({ lang }: { lang: Locale }) {
           <FaqList items={t.faq} />
         </section>
 
-        <DispatchCta c={c} />
+        <DispatchCta c={c} lang={lang} placement="pricing_cta" />
       </main>
       <SiteFooter lang={lang} />
     </div>

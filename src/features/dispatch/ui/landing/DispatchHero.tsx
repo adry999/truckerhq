@@ -1,12 +1,14 @@
-import { PHONE_HREF } from "@/shared/config/contact";
 import { DISPATCH_PERCENT } from "@/shared/config/pricing";
 import { buttonClass } from "@/shared/ui/Button";
 import { ButtonRow } from "@/shared/ui/ButtonRow";
 import Image from "next/image";
+import Link from "next/link";
 import heroImage from "@/assets/images/dispatch-hero.jpg";
+import type { Locale } from "@/shared/i18n/locale";
+import { CallLink } from "@/shared/ui/CallLink";
 import type { DispatchCopy } from "@/features/dispatch/data/dispatch-copy";
 
-export function DispatchHero({ c }: { c: DispatchCopy }) {
+export function DispatchHero({ c, lang = "EN" }: { c: DispatchCopy; lang?: Locale }) {
   return (
     <section className="relative overflow-hidden bg-asphalt text-offwhite">
       <div className="absolute inset-0">
@@ -30,12 +32,12 @@ export function DispatchHero({ c }: { c: DispatchCopy }) {
           </h1>
           <p className="max-w-lg text-lg leading-relaxed text-on-dark md:text-xl">{c.heroBody}</p>
           <ButtonRow>
-            <a href="#pricing" className={buttonClass({ size: "lg" })}>
-              {c.ctaSeePackages}
-            </a>
-            <a href={PHONE_HREF} className={buttonClass({ variant: "outlineLight", size: "lg" })}>
+            <Link href={c.startHref} className={buttonClass({ size: "lg" })}>
+              {c.ctaStart}
+            </Link>
+            <CallLink placement="dispatch_hero" lang={lang} className={buttonClass({ variant: "outlineLight", size: "lg" })}>
               {c.ctaCall}
-            </a>
+            </CallLink>
           </ButtonRow>
         </div>
         <div className="justify-self-end w-full max-w-[420px] rounded-[10px] bg-green p-1.5">

@@ -59,7 +59,9 @@ export function HomeHero({ c }: { c: HomeCopy }) {
             href="/tools/carrier-lookup"
             className="flex max-w-3xl flex-wrap items-center gap-2 rounded-md border border-white/16 bg-white/7 px-4 py-3 text-offwhite hover:border-amber"
           >
-            <span className="text-[13px] text-on-dark-muted">{c.lastCheckedLabel}</span>
+            <span className="rounded border border-white/35 px-1.5 py-0.5 text-[12px] font-semibold uppercase tracking-[.08em] text-on-dark-muted">
+              {c.lastCheckedLabel}
+            </span>
             <span className="text-[15px] font-semibold">Carpathian Freight</span>
             <span className="text-sm tabular-nums text-on-dark-soft">{c.carrierStatusLine}</span>
             <span className="ml-auto flex items-center gap-2 text-[13px] text-on-dark-soft">
@@ -67,6 +69,13 @@ export function HomeHero({ c }: { c: HomeCopy }) {
               Health Score
             </span>
           </Link>
+
+          <p className="text-base text-on-dark">
+            {c.heroDispatchPrompt}{" "}
+            <Link href={c.heroDispatchHref} className="inline-flex min-h-11 items-center font-semibold text-amber underline underline-offset-4 hover:text-amber-hover">
+              {c.heroDispatchLink} →
+            </Link>
+          </p>
         </div>
       </div>
       <div className="road-line relative order-3 h-1.5" />
