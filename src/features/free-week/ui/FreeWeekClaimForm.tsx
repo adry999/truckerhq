@@ -98,7 +98,7 @@ export function FreeWeekClaimForm({
           placeholder={t.phonePlaceholder}
         />
       </Field>
-      <Field label={t.emailLabel} hint={<span className="text-[13px] text-grey">{t.emailHint}</span>} error={fieldErrors.email && t.errors.email}>
+      <Field label={t.emailLabel} hint={<span className="text-meta text-grey">{t.emailHint}</span>} error={fieldErrors.email && t.errors.email}>
         <TextInput
           type="email"
           name="email"

@@ -1,5 +1,6 @@
 import { CHECKS, STATS, STEPS } from "@/features/hire-drivers/data/hire-drivers";
 import { Steps } from "@/shared/ui/Steps";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 
 export function HireDriversStats() {
   return (
@@ -8,7 +9,7 @@ export function HireDriversStats() {
         {STATS.map((s) => (
           <div key={s.label} className="flex flex-col gap-1">
             <div className="font-display text-4xl font-extrabold text-green">{s.value}</div>
-            <div className="text-[15px] leading-snug text-ink-3">{s.label}</div>
+            <div className="text-data leading-snug text-ink-3">{s.label}</div>
           </div>
         ))}
       </div>
@@ -32,9 +33,9 @@ export function HireDriversChecks() {
     <section className="bg-asphalt text-offwhite">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-start md:py-24">
         <div className="flex flex-col gap-[18px]">
-          <div className="font-display text-[15px] font-bold tracking-[.16em] text-amber">
+          <Eyebrow tone="amber">
             WHAT WE CHECK
-          </div>
+          </Eyebrow>
           <h2 className="font-display text-4xl font-extrabold md:text-5xl">
             You only talk to drivers who pass
           </h2>
@@ -43,13 +44,13 @@ export function HireDriversChecks() {
             call.
           </p>
         </div>
-        <div className="overflow-hidden rounded-[10px] bg-white text-asphalt">
+        <div className="overflow-hidden rounded-control bg-white text-asphalt">
           {CHECKS.map((c, i) => (
             <div
               key={c.name}
               className={`flex items-center gap-3.5 px-5 py-4 ${i ? "border-t border-divider" : ""}`}
             >
-              <span className="flex shrink-0 items-center gap-1.5 rounded-lg bg-green-tint px-2.5 py-1 font-display text-[15px] font-extrabold tracking-[.08em] text-green">
+              <span className="flex shrink-0 items-center gap-1.5 rounded-lg bg-green-tint px-2.5 py-1 font-display text-data font-extrabold tracking-[.08em] text-green">
                 <span className="h-2 w-2 rounded-full bg-green" />
                 CHECKED
               </span>

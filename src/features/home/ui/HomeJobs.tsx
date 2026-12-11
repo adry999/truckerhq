@@ -24,23 +24,23 @@ export function HomeJobs({ c, rows }: { c: HomeCopy; rows: readonly HomeJobRow[]
             }`}
           >
             <div className="flex flex-col gap-1">
-              <div className="text-[17px] font-bold">{j.title}</div>
+              <div className="text-lead font-bold">{j.title}</div>
               <div className="text-sm text-grey">
                 {j.company} · {j.loc}
               </div>
             </div>
             <div className="flex items-center justify-between gap-4 md:contents">
               <div className="flex flex-wrap gap-2">
-                <span className="flex h-7 items-center rounded-md bg-green-tint px-2.5 font-display text-[15px] font-extrabold tracking-[.08em] text-green">
+                <span className="flex h-7 items-center rounded-md bg-green-tint px-2.5 font-display text-data font-extrabold tracking-[.08em] text-green">
                   {j.type}
                 </span>
-                <span className="flex h-7 items-center rounded-md bg-surface-muted px-2.5 font-display text-[15px] font-bold tracking-[.06em] text-ink-3">
+                <span className="flex h-7 items-center rounded-md bg-surface-muted px-2.5 font-display text-data font-bold tracking-[.05em] text-ink-3">
                   {j.equip}
                 </span>
               </div>
               <div className="flex shrink-0 flex-col items-end gap-0.5 md:items-start">
-                <div className="text-[17px] font-bold tabular-nums">{j.pay}</div>
-                <div className="text-[13px] text-grey">{j.posted}</div>
+                <div className="text-lead font-bold tabular-nums">{j.pay}</div>
+                <div className="text-meta text-grey">{j.posted}</div>
               </div>
             </div>
           </Link>

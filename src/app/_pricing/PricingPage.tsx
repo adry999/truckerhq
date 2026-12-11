@@ -8,6 +8,7 @@ import { getCopy, type Locale } from "@/shared/i18n/locale";
 import { breadcrumbSchema, faqSchema } from "@/shared/seo/structured-data";
 import { FaqList } from "@/shared/ui/FaqList";
 import { PRICING_COPY } from "./pricing-copy";
+import { Badge } from "@/shared/ui/Badge";
 
 export function PricingPage({ lang }: { lang: Locale }) {
   const t = getCopy(PRICING_COPY, lang);
@@ -33,19 +34,19 @@ export function PricingPage({ lang }: { lang: Locale }) {
         <section className="bg-asphalt text-offwhite">
           <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 md:items-center md:py-20">
             <div className="flex flex-col gap-4">
-              <span className="flex h-7 w-fit items-center rounded-md bg-amber px-2.5 font-display text-[15px] font-extrabold tracking-[.08em] text-asphalt">
+              <Badge variant="solid" className="tracking-[.08em]">
                 {t.badge}
-              </span>
+              </Badge>
               <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl md:text-7xl">
                 {t.h1}
               </h1>
               <p className="max-w-xl text-lg leading-relaxed text-on-dark">{t.intro}</p>
             </div>
-            <div className="grid grid-cols-3 divide-x divide-white/20 rounded-[10px] border-[1.5px] border-white/30 py-5 sm:py-6">
+            <div className="grid grid-cols-3 divide-x divide-white/20 rounded-control border-[1.5px] border-white/30 py-5 sm:py-6">
               {t.facts.map((f) => (
                 <div key={f.label} className="flex min-w-0 flex-col gap-1 px-3 sm:px-5">
                   <div className="font-display text-xl font-extrabold leading-none text-amber sm:text-3xl">{f.value}</div>
-                  <div className="text-[13px] leading-snug text-on-green-muted sm:text-sm">{f.label}</div>
+                  <div className="text-meta leading-snug text-on-green-muted sm:text-sm">{f.label}</div>
                 </div>
               ))}
             </div>
@@ -63,11 +64,11 @@ export function PricingPage({ lang }: { lang: Locale }) {
             <p className="max-w-2xl text-lg leading-relaxed text-ink-2">{t.hireIntro}</p>
             <div className="grid gap-4 md:grid-cols-2">
               {[fallback.jobPost, fallback.full].map((plan) => (
-                <div key={plan.name} className="flex flex-col gap-3.5 rounded-[10px] border-[1.5px] border-border bg-white p-6">
+                <div key={plan.name} className="flex flex-col gap-3.5 rounded-control border-[1.5px] border-border bg-white p-6">
                   <div className="font-display text-4xl font-extrabold uppercase">{plan.name}</div>
                   <ul className="flex flex-1 flex-col gap-2.5">
                     {plan.items.map((it) => (
-                      <li key={it} className="flex gap-2.5 text-[15px] leading-snug">
+                      <li key={it} className="flex gap-2.5 text-data leading-snug">
                         <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-sm bg-amber" />
                         {it}
                       </li>

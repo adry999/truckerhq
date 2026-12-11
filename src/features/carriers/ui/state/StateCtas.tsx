@@ -1,5 +1,6 @@
 import { Button } from "@/shared/ui/Button";
 import { ButtonRow } from "@/shared/ui/ButtonRow";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 
 export function StateCtas({
   stateName,
@@ -17,11 +18,11 @@ export function StateCtas({
   return (
     <section className="mx-auto grid w-full max-w-6xl gap-5 px-4 py-8 sm:px-6 md:py-14">
       <div className="grid gap-5 md:grid-cols-2">
-        <div className="rounded-[10px] bg-green p-1.5">
+        <div className="rounded-control bg-green p-1.5">
           <div className="flex h-full flex-col gap-3.5 rounded-md border-[1.5px] border-white/70 p-6 text-offwhite">
-            <div className="font-display text-[15px] font-bold tracking-[.14em] text-amber-on-green">
+            <Eyebrow tone="amberOnGreen">
               {dispatchCtaEyebrow}
-            </div>
+            </Eyebrow>
             <div className="font-display text-4xl font-extrabold uppercase leading-[0.95]">
               {dispatchCtaTitle}
             </div>
@@ -35,10 +36,10 @@ export function StateCtas({
             </ButtonRow>
           </div>
         </div>
-        <div className="flex flex-col gap-3.5 rounded-[10px] bg-asphalt p-6 text-offwhite shadow-[inset_0_0_0_1.5px_rgba(247,247,245,.14)]">
-          <div className="font-display text-[15px] font-bold tracking-[.14em] text-amber">
+        <div className="flex flex-col gap-3.5 rounded-control bg-asphalt p-6 text-offwhite shadow-[inset_0_0_0_1.5px_rgba(247,247,245,.14)]">
+          <Eyebrow tone="amber">
             HIRING IN {stateName.toUpperCase()}?
-          </div>
+          </Eyebrow>
           <div className="font-display text-4xl font-extrabold uppercase leading-[0.95]">
             Find CDL drivers near you
           </div>

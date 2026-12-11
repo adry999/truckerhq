@@ -13,7 +13,7 @@ export function Segmented({
   uppercase = false,
   labels,
   containerClassName = "flex flex-wrap gap-1.5",
-  buttonClassName = "h-[50px] flex-1 basis-[110px] font-display text-[17px] font-extrabold tracking-[.05em]",
+  buttonClassName = "h-[50px] flex-1 basis-[110px] font-display text-lead font-extrabold tracking-[.05em]",
 }: {
   options: readonly string[];
   value: string;
@@ -52,7 +52,7 @@ export function Segmented({
           aria-checked={value === o}
           tabIndex={i === Math.max(selected, 0) ? 0 : -1}
           onClick={() => onChange(o)}
-          className={`${buttonClassName} rounded-[10px] ${
+          className={`${buttonClassName} rounded-control ${
             value === o
               ? "border-[1.5px] border-green bg-green text-offwhite"
               : "border-[1.5px] border-input-border bg-white text-asphalt"

@@ -28,7 +28,7 @@ export function HomeDispatch({ c, ru }: { c: HomeCopy; ru: boolean }) {
             <div className="max-w-md text-lg font-medium leading-snug">{c.dispatchCardBody}</div>
             <ul className="grid flex-1 grid-cols-1 gap-x-5 gap-y-2.5 sm:grid-cols-2">
               {c.dispatchItems.map((it) => (
-                <li key={it} className="flex gap-2.5 text-[15px] leading-snug text-on-green">
+                <li key={it} className="flex gap-2.5 text-data leading-snug text-on-green">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2A900" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0" aria-hidden="true">
                     <path d="M20 6 9 17l-5-5" />
                   </svg>

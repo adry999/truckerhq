@@ -37,7 +37,7 @@ type Common = {
 /** Button classes for elements that cannot be a `Button`, such as `CallLink` anchors. */
 export function buttonClass({ variant = "primary", size = "md", block = false, wrap = false, className }: Common = {}) {
   return cx(
-    "inline-flex items-center justify-center rounded-[10px] px-6 font-display font-extrabold uppercase tracking-[.04em]",
+    "inline-flex items-center justify-center rounded-control px-6 font-display font-extrabold uppercase tracking-[.04em]",
     "active:translate-y-px",
     DISABLED,
     block && "w-full",

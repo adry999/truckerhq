@@ -71,7 +71,7 @@ export default function AboutContactForm() {
           label="Topic"
           uppercase
           containerClassName="grid grid-cols-2 gap-1.5"
-          buttonClassName="h-[50px] font-display text-[17px] font-extrabold tracking-[.05em]"
+          buttonClassName="h-[50px] font-display text-lead font-extrabold tracking-[.05em]"
         />
       </div>
 
@@ -139,7 +139,7 @@ export default function AboutContactForm() {
         {status === "submitting" ? "Sending..." : "Call me back"}
       </Button>
       <FormError message={error} />
-      <span className="text-[13px] text-grey">
+      <span className="text-meta text-grey">
         We call back within 15 minutes, day or night. By submitting, you
         agree to receive a call and text about your request at this number.
         Msg &amp; data rates may apply. Reply STOP to opt out. See{" "}

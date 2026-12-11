@@ -3,10 +3,11 @@ import { Badge } from "@/shared/ui/Badge";
 import { Card } from "@/shared/ui/Card";
 import { CheckIcon } from "@/shared/ui/icons";
 import { CARRIER, DETAILS_STEP, alsoShowLabels, type ClaimData } from "@/features/claim/model/claim";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 
 function PreviewRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between gap-3 py-2.5 text-[15px]">
+    <div className="flex items-center justify-between gap-3 py-2.5 text-data">
       <span className="text-ink-2">{label}</span>
       <span className="text-right font-semibold text-asphalt">{value}</span>
     </div>
@@ -20,7 +21,7 @@ export function PreviewAside({ step, data }: { step: number; data: ClaimData }) 
 
   return (
     <aside className="flex flex-col gap-3 md:sticky md:top-6 md:self-start">
-      <span className="font-display text-sm font-bold tracking-[.14em] text-grey">PREVIEW</span>
+      <Eyebrow as="span">PREVIEW</Eyebrow>
       <Card className="flex flex-col gap-4 border p-5">
         <div className="flex items-center gap-4">
           <div
@@ -56,7 +57,7 @@ export function PreviewAside({ step, data }: { step: number; data: ClaimData }) 
           {filled && notes.length > 0 && <PreviewRow label="Notes" value={notes.join(", ")} />}
         </div>
       </Card>
-      <span className="text-[13px] text-grey">Free. You can edit or hide these details any time.</span>
+      <span className="text-meta text-grey">Free. You can edit or hide these details any time.</span>
     </aside>
   );
 }

@@ -7,6 +7,7 @@ import heroImage from "@/assets/images/dispatch-hero.jpg";
 import type { Locale } from "@/shared/i18n/locale";
 import { CallLink } from "@/shared/ui/CallLink";
 import type { DispatchCopy } from "@/features/dispatch/data/dispatch-copy";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 
 export function DispatchHero({ c, lang = "EN" }: { c: DispatchCopy; lang?: Locale }) {
   return (
@@ -25,7 +26,7 @@ export function DispatchHero({ c, lang = "EN" }: { c: DispatchCopy; lang?: Local
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-asphalt/94 via-asphalt/70 to-asphalt/35" />
       <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:items-center md:py-28 lg:grid-cols-[minmax(0,1fr)_400px]">
         <div className="flex flex-col gap-5">
-          <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl lg:text-[80px]">
+          <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.9] sm:text-6xl lg:text-7xl">
             {c.h1Line1}
             <br />
             <span className="text-amber lg:whitespace-nowrap">{c.h1Line2}</span>
@@ -40,11 +41,11 @@ export function DispatchHero({ c, lang = "EN" }: { c: DispatchCopy; lang?: Local
             </CallLink>
           </ButtonRow>
         </div>
-        <div className="justify-self-end w-full max-w-[420px] rounded-[10px] bg-green p-1.5">
+        <div className="justify-self-end w-full max-w-[420px] rounded-control bg-green p-1.5">
           <div className="flex flex-col gap-3.5 rounded-md border-[1.5px] border-white/70 p-6">
-            <div className="font-display text-[15px] font-bold tracking-[.14em] text-amber-on-green">
+            <Eyebrow tone="amberOnGreen">
               {c.cardEyebrow}
-            </div>
+            </Eyebrow>
             <div className="h-1 bg-[repeating-linear-gradient(90deg,var(--color-amber)_0_24px,transparent_24px_40px)]" />
             <div className="grid grid-cols-2 gap-3.5">
               <div>

@@ -57,7 +57,7 @@ export function CityJobsView({
                 <div className="font-display text-3xl font-extrabold leading-none tabular-nums text-amber sm:text-4xl">
                   {s.big}
                 </div>
-                <div className="text-[15px] leading-snug text-on-dark">
+                <div className="text-data leading-snug text-on-dark">
                   {s.small}
                 </div>
               </div>
@@ -124,7 +124,7 @@ export function CityJobsView({
                   >
                     <span className="flex items-center gap-2.5">
                       <span
-                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-display text-[15px] font-extrabold"
+                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-display text-data font-extrabold"
                         style={{
                           background: healthColor(c.score),
                           color: healthOnColor(c.score),
@@ -132,7 +132,7 @@ export function CityJobsView({
                       >
                         {c.score}
                       </span>
-                      <span className="text-[15px] font-semibold">
+                      <span className="text-data font-semibold">
                         {c.name}
                       </span>
                     </span>
@@ -150,7 +150,7 @@ export function CityJobsView({
                   const slug = CITY_NAME_TO_SLUG[c.name];
                   const label = c.name;
                   const className =
-                    "flex h-11 items-center rounded-[10px] border-[1.5px] border-border bg-white px-3 text-sm font-semibold text-asphalt";
+                    "flex h-11 items-center rounded-control border-[1.5px] border-border bg-white px-3 text-sm font-semibold text-asphalt";
                   return slug ? (
                     <Link
                       key={c.name}
@@ -173,7 +173,7 @@ export function CityJobsView({
                 <span className="font-display text-2xl font-extrabold uppercase leading-none">
                   Hiring drivers in {cityName}?
                 </span>
-                <span className="text-[15px] leading-relaxed text-on-green">
+                <span className="text-data leading-relaxed text-on-green">
                   Post a job and reach local CDL drivers.
                 </span>
                 <Link

@@ -3,6 +3,8 @@ import { healthColor } from "@/shared/lib/health-score";
 import { STATUS_COLORS } from "@/features/carriers/ui/status-colors";
 import { isNewMc } from "@/features/carriers/model/profile";
 import type { Carrier } from "@/features/carriers/model/carriers.types";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
+import { Badge } from "@/shared/ui/Badge";
 
 export function ProfileHeader({ carrier: c }: { carrier: Carrier }) {
   const sc = STATUS_COLORS[c.status];
@@ -12,7 +14,7 @@ export function ProfileHeader({ carrier: c }: { carrier: Carrier }) {
       <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-6 sm:px-6 md:pb-10">
         <Link
           href="/tools/carrier-lookup"
-          className="flex min-h-11 w-fit items-center font-display text-[17px] font-bold uppercase tracking-[.04em] text-amber"
+          className="flex min-h-11 w-fit items-center font-display text-lead font-bold uppercase tracking-[.04em] text-amber"
         >
           ← Carrier Lookup
         </Link>
@@ -33,9 +35,9 @@ export function ProfileHeader({ carrier: c }: { carrier: Carrier }) {
                 INTERSTATE · FOR-HIRE
               </span>
               {isNewMc(c) && (
-                <span className="flex h-[30px] items-center rounded-lg bg-amber px-3 font-display text-base font-extrabold tracking-[.08em] text-asphalt">
+                <Badge variant="solid" className="tracking-[.08em] text-base">
                   NEW MC
-                </span>
+                </Badge>
               )}
             </div>
             <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.92] sm:text-6xl md:text-7xl">
@@ -53,22 +55,22 @@ export function ProfileHeader({ carrier: c }: { carrier: Carrier }) {
               </span>
             </div>
           </div>
-          <div className="flex w-full items-center gap-[18px] rounded-[10px] bg-surface-dark p-[22px] sm:w-auto shadow-[inset_0_0_0_1.5px_rgba(247,247,245,.14)]">
+          <div className="flex w-full items-center gap-[18px] rounded-control bg-surface-dark p-[22px] sm:w-auto shadow-[inset_0_0_0_1.5px_rgba(247,247,245,.14)]">
             <div
               className="flex h-28 w-28 shrink-0 items-center justify-center rounded-full"
               style={{ background: `conic-gradient(${healthColor(c.score)} ${c.score}%, var(--color-track-dark) 0)` }}
             >
               <div className="flex h-[90px] w-[90px] flex-col items-center justify-center rounded-full bg-surface-dark">
                 <span className="font-display text-4xl font-extrabold">{c.score}</span>
-                <span className="text-[11px] font-semibold tracking-[.08em] text-on-dark-muted">/100</span>
+                <span className="text-xs font-semibold tracking-[.08em] text-on-dark-muted">/100</span>
               </div>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="font-display text-sm font-bold tracking-[.14em] text-on-dark-muted">
+              <Eyebrow tone="onDarkMuted" as="span">
                 HEALTH SCORE
-              </span>
+              </Eyebrow>
               <span
-                className="font-display text-[30px] font-extrabold leading-none"
+                className="font-display text-3xl font-extrabold leading-none"
                 style={{ color: c.score >= 80 ? "var(--color-good-on-dark)" : c.score >= 60 ? "var(--color-amber)" : "var(--color-bad-on-dark)" }}
               >
                 {c.score >= 80 ? "GOOD" : c.score >= 60 ? "WATCH" : "RISK"}
