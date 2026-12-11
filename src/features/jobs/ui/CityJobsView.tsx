@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { healthColor } from "@/shared/lib/health-score";
+import { healthColor, healthOnColor } from "@/shared/lib/health-score";
 import { CITY_NAME_TO_SLUG } from "@/features/jobs/data/city-slugs";
 import CityJobsList, { CityJobsListView } from "./CityJobsList";
 import type { CityJob } from "@/features/jobs/model/jobs.types";
@@ -127,10 +127,7 @@ export function CityJobsView({
                         className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-display text-[15px] font-extrabold"
                         style={{
                           background: healthColor(c.score),
-                          color:
-                            c.score >= 60 && c.score < 80
-                              ? "#16181B"
-                              : "#F7F7F5",
+                          color: healthOnColor(c.score),
                         }}
                       >
                         {c.score}

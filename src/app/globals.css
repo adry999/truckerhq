@@ -27,6 +27,17 @@
   --color-surface-dark: #1f2226;
   --color-amber-soft: #fff1cc;
   --color-green-wash: #f2f7f4;
+  --color-green-hover: #0b4f31;
+  /* Amber text on light backgrounds (amber itself is 2:1 on white). */
+  --color-amber-ink: #7a5300;
+  --color-red-tint: #fbe9e7;
+  /* Score colours that stay readable on asphalt. */
+  --color-good-on-dark: #5fd39b;
+  --color-bad-on-dark: #ff7a6b;
+  /* Empty part of score rings and bars, on light and on dark. */
+  --color-track: #e3e4e0;
+  --color-track-dark: #33373d;
+  --color-chat-bubble: #2a2d32;
 }
 
 @theme inline {
@@ -55,6 +66,14 @@
   --color-surface-dark: var(--color-surface-dark);
   --color-amber-soft: var(--color-amber-soft);
   --color-green-wash: var(--color-green-wash);
+  --color-green-hover: var(--color-green-hover);
+  --color-amber-ink: var(--color-amber-ink);
+  --color-red-tint: var(--color-red-tint);
+  --color-good-on-dark: var(--color-good-on-dark);
+  --color-bad-on-dark: var(--color-bad-on-dark);
+  --color-track: var(--color-track);
+  --color-track-dark: var(--color-track-dark);
+  --color-chat-bubble: var(--color-chat-bubble);
   --font-display: var(--font-barlow-condensed), var(--font-roboto-condensed), sans-serif;
   --font-sans: var(--font-inter);
   --font-logo: var(--font-overpass);

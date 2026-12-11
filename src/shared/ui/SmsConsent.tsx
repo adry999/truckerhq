@@ -21,7 +21,7 @@ export function SmsConsent({
         required={required}
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 h-4 w-4 shrink-0"
+        className="mt-0.5 h-5 w-5 shrink-0 accent-green"
       />
       {SMS_CONSENT_TEXT[locale]}
     </label>

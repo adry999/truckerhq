@@ -54,6 +54,6 @@ describe("profileCta", () => {
 describe("profilePanels", () => {
   it("flags vehicle out-of-service rates above the national average", () => {
     const rows = profilePanels(make({ oosVehicle: 40 }), "#000")[1].rows;
-    expect(rows[1][2]).toBe("#B42318");
+    expect(rows[1][2]).toBe("var(--color-red)");
   });
 });
