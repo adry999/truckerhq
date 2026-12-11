@@ -4,6 +4,7 @@ import { STATUS_COLORS } from "@/features/carriers/ui/status-colors";
 import { isNewMc } from "@/features/carriers/model/profile";
 import type { Carrier } from "@/features/carriers/model/carriers.types";
 import { Eyebrow } from "@/shared/ui/Eyebrow";
+import { Badge } from "@/shared/ui/Badge";
 
 export function ProfileHeader({ carrier: c }: { carrier: Carrier }) {
   const sc = STATUS_COLORS[c.status];
@@ -34,9 +35,9 @@ export function ProfileHeader({ carrier: c }: { carrier: Carrier }) {
                 INTERSTATE · FOR-HIRE
               </span>
               {isNewMc(c) && (
-                <span className="flex h-[30px] items-center rounded-lg bg-amber px-3 font-display text-base font-extrabold tracking-[.08em] text-asphalt">
+                <Badge variant="solid" className="tracking-[.08em] text-base">
                   NEW MC
-                </span>
+                </Badge>
               )}
             </div>
             <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.92] sm:text-6xl md:text-7xl">
