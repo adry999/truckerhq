@@ -11,7 +11,7 @@ export function AboutContact() {
               Contact
             </h2>
             <p className="max-w-md text-lg leading-relaxed text-ink-3">
-              Call, text or message us. Dispatch is answered 24/7.
+              Write to us or leave your number. Dispatch is answered 24/7.
             </p>
           </div>
           <div className="overflow-hidden rounded-[10px] border-[1.5px] border-border">
@@ -31,14 +31,7 @@ export function AboutContact() {
               </a>
             ))}
           </div>
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-col gap-0.5">
-              <span className="text-sm text-grey">
-                Office Mon–Fri 9–6 CT. Dispatch line open 24/7.
-              </span>
-            </div>
-            <div className="aspect-video rounded-lg bg-border" />
-          </div>
+          <p className="text-sm text-grey">Office Mon–Fri 9–6 CT. Dispatch line open 24/7.</p>
         </div>
         <AboutContactForm />
       </div>

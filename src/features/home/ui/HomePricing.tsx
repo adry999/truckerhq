@@ -1,9 +1,10 @@
-import { PHONE_HREF } from "@/shared/config/contact";
 import { ButtonRow } from "@/shared/ui/ButtonRow";
 import { Button, buttonClass } from "@/shared/ui/Button";
+import type { Locale } from "@/shared/i18n/locale";
+import { CallLink } from "@/shared/ui/CallLink";
 import type { HomeCopy } from "@/features/home/data/home-copy";
 
-export function HomePricing({ c }: { c: HomeCopy }) {
+export function HomePricing({ c, lang = "EN" }: { c: HomeCopy; lang?: Locale }) {
   return (
     <section className="bg-asphalt text-offwhite">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:py-24">
@@ -19,9 +20,9 @@ export function HomePricing({ c }: { c: HomeCopy }) {
             <Button href={c.pricingCtaHref} size="lg">
               {c.pricingCtaLabel}
             </Button>
-            <a href={PHONE_HREF} className={buttonClass({ variant: "outlineLight", size: "lg" })}>
+            <CallLink placement="home_pricing" lang={lang} className={buttonClass({ variant: "outlineLight", size: "lg" })}>
               {c.callLabel}
-            </a>
+            </CallLink>
           </ButtonRow>
         </div>
         <div className="rounded-[10px] bg-green p-1.5 md:self-start">

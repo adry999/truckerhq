@@ -1,6 +1,7 @@
 "use client";
 
 import { PHONE_DISPLAY } from "@/shared/config/contact";
+import type { Locale } from "@/shared/i18n/locale";
 import { CallLink } from "@/shared/ui/CallLink";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -86,6 +87,7 @@ type SiteHeaderMobileMenuPanelProps = {
   startLabel: string;
   callLabel: string;
   navLabel: string;
+  lang: Locale;
 };
 
 export function SiteHeaderMobileMenuPanel({
@@ -94,6 +96,7 @@ export function SiteHeaderMobileMenuPanel({
   startLabel,
   callLabel,
   navLabel,
+  lang,
 }: SiteHeaderMobileMenuPanelProps) {
   const { open, setOpen } = useMenu();
   const pathname = usePathname();
@@ -128,6 +131,7 @@ export function SiteHeaderMobileMenuPanel({
       </Link>
       <CallLink
         placement="mobile_menu"
+        lang={lang}
         className="flex min-h-14 items-center justify-center gap-2 rounded-xl border-2 border-offwhite py-2 text-center font-display text-xl leading-tight sm:text-[22px] font-extrabold uppercase tracking-[.05em] text-offwhite"
       >
         {callLabel} · {PHONE_DISPLAY}

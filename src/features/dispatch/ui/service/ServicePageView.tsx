@@ -22,7 +22,7 @@ export function ServicePageView({ page }: { page: ServicePage }) {
       <DispatchPricing c={c} />
       <ServiceFaq faq={page.faq} name={page.name} />
       <ServiceLinks currentSlug={page.slug} />
-      <DispatchCta c={c} />
+      <DispatchCta c={c} placement="service_cta" />
     </>
   );
 }

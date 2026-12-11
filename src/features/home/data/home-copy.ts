@@ -10,6 +10,9 @@ export type HomeCopy = {
   searchButton: string;
   heroImageAlt: string;
   lastCheckedLabel: string;
+  heroDispatchPrompt: string;
+  heroDispatchLink: string;
+  heroDispatchHref: string;
   carrierStatusLine: string;
   facts: { k: string; v: string }[];
   dispatchHeading: string;
@@ -64,6 +67,9 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     searchButton: "Check",
     heroImageAlt: "One of Trucker HQ's trucks on the road",
     lastCheckedLabel: "Last checked 2 min ago",
+    heroDispatchPrompt: "Need a dispatcher?",
+    heroDispatchLink: "Start in 2 minutes",
+    heroDispatchHref: "/dispatch/start",
     carrierStatusLine: "DOT 3412897 · Authorized · Insured",
     facts: [
       { k: "Dispatch line, 24/7", v: PHONE_DISPLAY },
@@ -81,7 +87,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       "Fuel card discounts",
       "Your website and Google profile",
     ],
-    dispatchCardCtaHref: "/dispatch",
+    dispatchCardCtaHref: "/dispatch/start",
     dispatchCardCtaLabel: "Start dispatch",
     smallServices: [
       {
@@ -140,7 +146,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     pricingUnit: "/ week per truck",
     pricingBody:
       "Includes a dispatcher on your time zone, rate negotiation on every load, broker checks, fuel card discounts, invoicing, and your own website and Google profile.",
-    pricingCtaHref: "/dispatch",
+    pricingCtaHref: "/dispatch/start",
     pricingCtaLabel: "Start dispatch",
     callLabel: "Call us 24/7",
     exampleEyebrow: "A % DISPATCHER ON $8,000 GROSS A WEEK",
@@ -185,6 +191,9 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     searchButton: "Проверить",
     heroImageAlt: "Один из траков Trucker HQ на дороге",
     lastCheckedLabel: "Проверен 2 мин назад",
+    heroDispatchPrompt: "Нужен диспетчер?",
+    heroDispatchLink: "Заявка за 2 минуты",
+    heroDispatchHref: "/ru/dispatch/start",
     carrierStatusLine: "DOT 3412897 · Лицензия активна · Застрахован",
     facts: [
       { k: "Диспетчерская, 24/7", v: PHONE_DISPLAY },

@@ -1,4 +1,4 @@
-import { PHONE_DISPLAY, PHONE_HREF } from "@/shared/config/contact";
+import { PHONE_DISPLAY, PHONE_HREF, PHONE_IS_PLACEHOLDER } from "@/shared/config/contact";
 import { SITE_HOST } from "@/shared/config/site";
 import Link from "next/link";
 import { CookieSettingsButton } from "@/shared/ui/CookieSettingsButton";
@@ -24,7 +24,8 @@ export default function SiteFooter({ lang = "EN" }: { lang?: Locale }) {
   const contact: FooterGroup = {
     h: c.contactHeading,
     links: [
-      { t: `${PHONE_DISPLAY} · 24/7`, href: PHONE_HREF },
+      // A placeholder number must not be dialable.
+      ...(PHONE_IS_PLACEHOLDER ? [] : [{ t: `${PHONE_DISPLAY} · 24/7`, href: PHONE_HREF }]),
       { t: `hello@${SITE_HOST}`, href: `mailto:hello@${SITE_HOST}` },
     ],
   };

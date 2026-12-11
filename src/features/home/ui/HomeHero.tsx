@@ -67,6 +67,13 @@ export function HomeHero({ c }: { c: HomeCopy }) {
               Health Score
             </span>
           </Link>
+
+          <p className="text-base text-on-dark">
+            {c.heroDispatchPrompt}{" "}
+            <Link href={c.heroDispatchHref} className="inline-flex min-h-11 items-center font-semibold text-amber underline underline-offset-4 hover:text-amber-hover">
+              {c.heroDispatchLink} →
+            </Link>
+          </p>
         </div>
       </div>
       <div className="road-line relative order-3 h-1.5" />
