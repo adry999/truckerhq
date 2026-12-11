@@ -1,19 +1,20 @@
 import Link from "next/link";
 import type { ProfileCta } from "@/features/carriers/model/profile";
 import { buttonClass } from "@/shared/ui/Button";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 
 export function ProfileSidebar({ cta, dot }: { cta: ProfileCta; dot: string }) {
   return (
     <aside className="flex flex-col gap-4">
       <div className="overflow-hidden rounded-lg bg-green">
         <div className="flex flex-col gap-3.5 p-6 text-offwhite">
-          <div className="font-display text-[15px] font-bold tracking-[.14em] text-amber-on-green">
+          <Eyebrow tone="amberOnGreen">
             {cta.eyebrow}
-          </div>
-          <div className="font-display text-[34px] font-extrabold uppercase leading-[0.95]">
+          </Eyebrow>
+          <div className="font-display text-4xl font-extrabold uppercase leading-[0.95]">
             {cta.title}
           </div>
-          <div className="text-[15px] leading-relaxed text-on-green">{cta.body}</div>
+          <div className="text-data leading-relaxed text-on-green">{cta.body}</div>
           <Link
             href={cta.href}
             className={buttonClass({ size: "lg", wrap: true })}

@@ -74,6 +74,12 @@
   --color-track: var(--color-track);
   --color-track-dark: var(--color-track-dark);
   --color-chat-bubble: var(--color-chat-bubble);
+  /* Type scale: Tailwind's 12/14/16/18/20/24/30/36/48/60/72 plus three named steps. */
+  --text-meta: 13px;
+  --text-data: 15px;
+  --text-lead: 17px;
+  /* Buttons, inputs, chips and cards share one radius. */
+  --radius-control: 10px;
   --font-display: var(--font-barlow-condensed), var(--font-roboto-condensed), sans-serif;
   --font-sans: var(--font-inter);
   --font-logo: var(--font-overpass);

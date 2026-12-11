@@ -5,13 +5,14 @@ import { CookieSettingsButton } from "@/shared/ui/CookieSettingsButton";
 import { FOOTER_COPY, type FooterGroup } from "@/shared/i18n/footer-copy";
 import { getCopy, type Locale } from "@/shared/i18n/locale";
 import Logo from "./Logo";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 
 function FooterColumn({ group }: { group: FooterGroup }) {
   return (
     <div className="flex flex-col gap-1">
-      <div className="mb-1.5 font-display text-[15px] font-bold tracking-[.14em] text-amber">{group.h}</div>
+      <Eyebrow tone="amber" className="mb-1.5">{group.h}</Eyebrow>
       {group.links.map((l) => (
-        <Link key={l.href} href={l.href} className="flex min-h-11 items-center text-[15px] text-on-dark hover:text-amber">
+        <Link key={l.href} href={l.href} className="flex min-h-11 items-center text-data text-on-dark hover:text-amber">
           {l.t}
         </Link>
       ))}
@@ -46,7 +47,7 @@ export default function SiteFooter({ lang = "EN" }: { lang?: Locale }) {
             <FooterColumn group={c.company} />
           </div>
         </div>
-        <div className="flex flex-wrap justify-between gap-3 border-t border-white/12 pt-6 text-[13px] text-faint">
+        <div className="flex flex-wrap justify-between gap-3 border-t border-white/12 pt-6 text-meta text-faint">
           <span>{c.legalLine}</span>
           <span className="flex flex-wrap items-center gap-x-4">
             {c.legal.map((l) => (

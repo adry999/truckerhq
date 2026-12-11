@@ -8,6 +8,7 @@ import { JOBS_COPY } from "@/features/jobs/data/jobs-copy";
 import JobsResults, { JobsResultsView } from "./JobsResults";
 import JobsSearchForm, { JobsSearchFormView } from "./JobsSearchForm";
 import { Button } from "@/shared/ui/Button";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 
 export function JobsBoard({
   lang,
@@ -48,7 +49,7 @@ export function JobsBoard({
               <Link
                 key={city.slug}
                 href={`/jobs/${city.slug}`}
-                className="flex h-11 items-center gap-2 rounded-[10px] border-[1.5px] border-border bg-white px-3.5 text-[15px] font-semibold hover:border-green"
+                className="flex h-11 items-center gap-2 rounded-control border-[1.5px] border-border bg-white px-3.5 text-data font-semibold hover:border-green"
               >
                 {city.name}
               </Link>
@@ -59,10 +60,10 @@ export function JobsBoard({
         <div className="mt-4 rounded-lg bg-green">
           <div className="flex flex-wrap items-center justify-between gap-[18px] p-6 text-offwhite">
             <div className="flex flex-col gap-1.5">
-              <span className="font-display text-[15px] font-bold tracking-[.14em] text-amber-on-green">
+              <Eyebrow tone="amberOnGreen" as="span">
                 {c.carriersEyebrow}
-              </span>
-              <span className="font-display text-[32px] font-extrabold uppercase leading-none">
+              </Eyebrow>
+              <span className="font-display text-3xl font-extrabold uppercase leading-none">
                 {c.carriersHeading}
               </span>
             </div>

@@ -74,7 +74,7 @@ export function ProfitCalculator({ lang = "EN" }: { lang?: Locale }) {
           <Card key={group.id} className="flex flex-col gap-4 p-[22px]">
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="font-display text-2xl font-extrabold uppercase">{copy.groups[group.id].title}</h2>
-              <span className="text-[13px] text-grey">{copy.groups[group.id].hint}</span>
+              <span className="text-meta text-grey">{copy.groups[group.id].hint}</span>
             </div>
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               {group.fields.map((field) => {

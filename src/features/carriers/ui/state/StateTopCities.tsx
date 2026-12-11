@@ -16,7 +16,7 @@ export function StateTopCities({
         {topCities.map((c, i) => (
           <div
             key={c.t}
-            className="flex items-center justify-between gap-3 border-t border-divider px-6 py-[13px] text-[15px] tabular-nums"
+            className="flex items-center justify-between gap-3 border-t border-divider px-6 py-[13px] text-data tabular-nums"
           >
             <span className="flex items-center gap-3">
               <span className="w-[26px] font-display text-lg font-extrabold text-grey">

@@ -26,7 +26,7 @@ export function GuideArticle({ guide }: { guide: Guide }) {
       <div className="flex flex-wrap items-center gap-3">
         {guide.author && <div className="h-11 w-11 shrink-0 rounded-full bg-border" />}
         <div className="flex flex-col gap-0.5">
-          <span className="text-[15px] font-bold">
+          <span className="text-data font-bold">
             {guide.author ? (
               <>
                 {guide.author} <span className="font-normal text-grey">· Trucker HQ dispatch</span>

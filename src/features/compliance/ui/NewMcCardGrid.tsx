@@ -11,7 +11,7 @@ export function NewMcCardGrid({ items, dotClassName }: { items: ChecklistItem[];
               {i.title}
             </span>
           </div>
-          <div className="text-[15px] leading-relaxed text-ink-2">{i.description}</div>
+          <div className="text-data leading-relaxed text-ink-2">{i.description}</div>
         </div>
       ))}
     </div>

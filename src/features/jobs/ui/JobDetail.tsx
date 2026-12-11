@@ -5,6 +5,8 @@ import { Notice } from "@/shared/ui/Notice";
 import { DEFAULT_CARRIER_SCORE, jobFacts, jobSections } from "@/features/jobs/model/jobs";
 import type { Job, JobCarrier } from "@/features/jobs/model/jobs.types";
 import ApplyForm from "./ApplyForm";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
+import { Badge } from "@/shared/ui/Badge";
 
 export function JobDetail({ job, carrier }: { job: Job; carrier?: JobCarrier }) {
   const score = carrier?.score ?? DEFAULT_CARRIER_SCORE;
@@ -17,14 +19,14 @@ export function JobDetail({ job, carrier }: { job: Job; carrier?: JobCarrier }) 
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 sm:px-6 md:pb-10">
           <Link
             href="/jobs"
-            className="flex min-h-11 w-fit items-center font-display text-[17px] font-bold uppercase tracking-[.04em] text-amber"
+            className="flex min-h-11 w-fit items-center font-display text-lead font-bold uppercase tracking-[.04em] text-amber"
           >
             ← All jobs
           </Link>
           <div className="flex flex-wrap gap-1.5">
-            <span className="flex h-[30px] items-center rounded-lg bg-amber px-3 font-display text-base font-extrabold tracking-[.08em] text-asphalt">
+            <Badge variant="solid" className="tracking-[.08em] text-base">
               {job.type}
-            </span>
+            </Badge>
             <span className="flex h-[30px] items-center rounded-lg border border-white/35 px-3 font-display text-base font-bold tracking-[.08em]">
               {job.equipment.toUpperCase()}
             </span>
@@ -37,7 +39,7 @@ export function JobDetail({ job, carrier }: { job: Job; carrier?: JobCarrier }) 
           <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.92] sm:text-6xl md:text-7xl">
             {job.title}
           </h1>
-          <div className="text-[17px] text-on-dark">
+          <div className="text-lead text-on-dark">
             {job.company} · {job.loc} · Posted {job.posted.toLowerCase()}
           </div>
           <Button href="#apply" size="lg" className="sm:w-fit md:hidden">
@@ -55,9 +57,9 @@ export function JobDetail({ job, carrier }: { job: Job; carrier?: JobCarrier }) 
           <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-border bg-white sm:grid-cols-3">
             {facts.map(([k, v, c]) => (
               <div key={k} className="flex flex-col gap-1 border-b border-r border-divider p-4 sm:p-5">
-                <span className="font-display text-sm font-bold tracking-[.12em] text-grey">
+                <Eyebrow as="span">
                   {k}
-                </span>
+                </Eyebrow>
                 <span className={`font-display text-xl font-extrabold tabular-nums leading-tight text-balance sm:text-2xl ${c}`}>
                   {v}
                 </span>
@@ -95,25 +97,25 @@ export function JobDetail({ job, carrier }: { job: Job; carrier?: JobCarrier }) 
                 </div>
               </div>
               <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <span className="font-display text-sm font-bold tracking-[.12em] text-grey">
+                <Eyebrow as="span">
                   ABOUT THE CARRIER
-                </span>
+                </Eyebrow>
                 <span className="text-lg font-bold">{carrier.name}</span>
                 <span className="text-sm text-ink-2">
                   DOT {carrier.dot} · {carrier.trucks} trucks · Health Score {score}
                 </span>
               </div>
-              <span className="w-full border-t border-divider pt-3 font-display text-[17px] font-bold tracking-[.05em] text-green sm:w-auto sm:border-0 sm:pt-0">
+              <span className="w-full border-t border-divider pt-3 font-display text-lead font-bold tracking-[.05em] text-green sm:w-auto sm:border-0 sm:pt-0">
                 PROFILE →
               </span>
             </Link>
           )}
         </div>
 
-        <aside id="apply" className="h-fit scroll-mt-20 overflow-hidden rounded-[10px] border-2 border-asphalt bg-white md:sticky md:top-24">
+        <aside id="apply" className="h-fit scroll-mt-20 overflow-hidden rounded-control border-2 border-asphalt bg-white md:sticky md:top-24">
           <div className="flex items-baseline justify-between gap-3 bg-asphalt px-5 py-[18px] text-offwhite">
             <span className="font-display text-2xl font-extrabold uppercase">Apply now</span>
-            <span className="text-[13px] text-on-dark-muted">2 minutes</span>
+            <span className="text-meta text-on-dark-muted">2 minutes</span>
           </div>
           <ApplyForm jobSlug={job.slug} />
         </aside>

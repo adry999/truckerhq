@@ -4,7 +4,7 @@ import { createContext, useContext, useId, type ComponentProps, type ReactNode }
 import { cx } from "./cx";
 
 const CONTROL =
-  "rounded-[10px] border-[1.5px] border-input-border bg-white px-3.5 font-sans text-base outline-none placeholder:text-grey focus:border-green disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-grey aria-[invalid=true]:border-2 aria-[invalid=true]:border-red";
+  "rounded-control border-[1.5px] border-input-border bg-white px-3.5 font-sans text-base outline-none placeholder:text-grey focus:border-green disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-grey aria-[invalid=true]:border-2 aria-[invalid=true]:border-red";
 
 type FieldA11y = { describedBy?: string; invalid: boolean };
 
@@ -55,7 +55,7 @@ export function Field({
       </label>
       {hint && <div id={hintId}>{hint}</div>}
       {error && (
-        <div id={errorId} role="alert" className="text-[13px] font-semibold text-red">
+        <div id={errorId} role="alert" className="text-meta font-semibold text-red">
           {error}
         </div>
       )}
