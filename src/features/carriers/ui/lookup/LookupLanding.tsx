@@ -28,7 +28,7 @@ export function LookupLanding() {
           </p>
           <LookupSearchBox />
           <div className="flex flex-wrap items-center gap-2 gap-y-2 text-sm text-on-dark-muted">
-            <span>Recent:</span>
+            <span>Try:</span>
             {RECENT_SEARCHES.map(([label, v]) => (
               <Link
                 key={label}

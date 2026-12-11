@@ -1,6 +1,7 @@
 import Link from "next/link";
 import StatusPage from "@/components/StatusPage";
-import { PHONE_DISPLAY, PHONE_HREF } from "@/shared/config/contact";
+import { PHONE_DISPLAY, PHONE_IS_PLACEHOLDER } from "@/shared/config/contact";
+import { CallLink } from "@/shared/ui/CallLink";
 import { getCopy, type Locale } from "@/shared/i18n/locale";
 import { NOT_FOUND_COPY } from "@/shared/i18n/status-copy";
 
@@ -41,12 +42,14 @@ export default function NotFoundContent({ lang = "EN" }: { lang?: Locale }) {
         ))}
       </div>
 
-      <a
-        href={PHONE_HREF}
-        className="mt-6 inline-flex min-h-11 items-center text-base font-semibold text-amber hover:underline"
-      >
-        {c.callPrefix}{PHONE_DISPLAY}
-      </a>
+      {!PHONE_IS_PLACEHOLDER && (
+        <CallLink
+          placement="not_found"
+          className="mt-6 inline-flex min-h-11 items-center text-base font-semibold text-amber hover:underline"
+        >
+          {c.callPrefix}{PHONE_DISPLAY}
+        </CallLink>
+      )}
     </StatusPage>
   );
 }
