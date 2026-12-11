@@ -21,7 +21,7 @@ describe("ProfitCalculator in Russian", () => {
 
   it("shows the example profit per mile with a Russian verdict and US number formatting", () => {
     render(<ProfitCalculator lang="RU" />);
-    expect(screen.getByText("$0.78")).toBeInTheDocument();
+    expect(screen.getAllByText("$0.78")).toHaveLength(2);
     expect(screen.getByText("ХОРОШИЙ ГРУЗ")).toBeInTheDocument();
     expect(screen.getByText("Постоянные расходы (1,120 mi)")).toBeInTheDocument();
   });

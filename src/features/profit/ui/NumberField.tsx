@@ -8,6 +8,7 @@ export function NumberField({
   prefix,
   suffix,
   note,
+  error,
 }: {
   label: string;
   value: string;
@@ -16,9 +17,12 @@ export function NumberField({
   prefix?: string;
   suffix?: string;
   note?: string;
+  error?: string;
 }) {
   const id = useId();
   const noteId = `${id}-note`;
+  const errorId = `${id}-error`;
+  const describedBy = [error && errorId, note && noteId].filter(Boolean).join(" ") || undefined;
 
   return (
     <div className="flex flex-col gap-1.5">
@@ -36,13 +40,19 @@ export function NumberField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           step={step}
-          aria-describedby={note ? noteId : undefined}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
           className="h-full min-w-0 flex-1 border-0 px-2 font-sans text-lg font-semibold tabular-nums outline-none"
         />
         <span aria-hidden="true" className="whitespace-nowrap pr-3.5 text-sm text-grey">
           {suffix}
         </span>
       </span>
+      {error && (
+        <span id={errorId} className="text-[13px] font-semibold text-red">
+          {error}
+        </span>
+      )}
       {note && (
         <span id={noteId} className="text-[13px] text-grey">
           {note}
