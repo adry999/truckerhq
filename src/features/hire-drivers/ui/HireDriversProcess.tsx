@@ -9,7 +9,7 @@ export function HireDriversStats() {
         {STATS.map((s) => (
           <div key={s.label} className="flex flex-col gap-1">
             <div className="font-display text-4xl font-extrabold text-green">{s.value}</div>
-            <div className="text-[15px] leading-snug text-ink-3">{s.label}</div>
+            <div className="text-data leading-snug text-ink-3">{s.label}</div>
           </div>
         ))}
       </div>
@@ -44,13 +44,13 @@ export function HireDriversChecks() {
             call.
           </p>
         </div>
-        <div className="overflow-hidden rounded-[10px] bg-white text-asphalt">
+        <div className="overflow-hidden rounded-control bg-white text-asphalt">
           {CHECKS.map((c, i) => (
             <div
               key={c.name}
               className={`flex items-center gap-3.5 px-5 py-4 ${i ? "border-t border-divider" : ""}`}
             >
-              <span className="flex shrink-0 items-center gap-1.5 rounded-lg bg-green-tint px-2.5 py-1 font-display text-[15px] font-extrabold tracking-[.08em] text-green">
+              <span className="flex shrink-0 items-center gap-1.5 rounded-lg bg-green-tint px-2.5 py-1 font-display text-data font-extrabold tracking-[.08em] text-green">
                 <span className="h-2 w-2 rounded-full bg-green" />
                 CHECKED
               </span>

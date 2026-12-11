@@ -49,7 +49,7 @@ export function JobsBoard({
               <Link
                 key={city.slug}
                 href={`/jobs/${city.slug}`}
-                className="flex h-11 items-center gap-2 rounded-[10px] border-[1.5px] border-border bg-white px-3.5 text-[15px] font-semibold hover:border-green"
+                className="flex h-11 items-center gap-2 rounded-control border-[1.5px] border-border bg-white px-3.5 text-data font-semibold hover:border-green"
               >
                 {city.name}
               </Link>
@@ -63,7 +63,7 @@ export function JobsBoard({
               <Eyebrow tone="amberOnGreen" as="span">
                 {c.carriersEyebrow}
               </Eyebrow>
-              <span className="font-display text-[32px] font-extrabold uppercase leading-none">
+              <span className="font-display text-3xl font-extrabold uppercase leading-none">
                 {c.carriersHeading}
               </span>
             </div>

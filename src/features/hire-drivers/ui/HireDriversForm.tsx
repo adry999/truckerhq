@@ -113,7 +113,7 @@ export default function HireDriversForm() {
         {status === "submitting" ? "Sending..." : "Send job"}
       </Button>
       <FormError message={error} />
-      <span className="text-[13px] text-grey">
+      <span className="text-meta text-grey">
         We check your DOT and call you to confirm before the job goes live.
         By submitting, you agree to receive a call and text about this job
         post at this number. Msg &amp; data rates may apply. Reply STOP to

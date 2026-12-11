@@ -109,7 +109,7 @@ export function RussianSpeakingJobs({
             <span className="font-display text-2xl font-extrabold uppercase leading-none">
               {c.dispatchHeading}
             </span>
-            <span className="text-[15px] leading-relaxed">{c.dispatchBody}</span>
+            <span className="text-data leading-relaxed">{c.dispatchBody}</span>
             <ButtonRow>
               <Button href="/dispatch">{c.dispatchEn}</Button>
               <Button href="/ru/dispatch" lang="ru" variant="outlineLight">

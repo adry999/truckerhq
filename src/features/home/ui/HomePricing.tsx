@@ -33,7 +33,7 @@ export function HomePricing({ c, lang = "EN" }: { c: HomeCopy; lang?: Locale }) 
             </CallLink>
           </ButtonRow>
         </div>
-        <div className="rounded-[10px] bg-green p-1.5 md:self-start">
+        <div className="rounded-control bg-green p-1.5 md:self-start">
           <div className="flex flex-col gap-[18px] rounded-md border-[1.5px] border-white/70 p-6">
             <Eyebrow tone="amberOnGreen">{c.exampleEyebrow}</Eyebrow>
             {[
