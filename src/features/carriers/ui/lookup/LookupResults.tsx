@@ -7,6 +7,7 @@ import {
   countByStatus,
   dataSourceNote,
   statusHref,
+  type LookupMode,
 } from "@/features/carriers/model/lookup";
 import type { Carrier } from "@/features/carriers/model/carriers.types";
 
@@ -17,6 +18,8 @@ export function LookupResults({
   shown,
   usingLiveData,
   liveSearchAvailable,
+  liveError = false,
+  mode = "All",
 }: {
   query: string;
   status: string;
@@ -24,6 +27,8 @@ export function LookupResults({
   shown: Carrier[];
   usingLiveData: boolean;
   liveSearchAvailable: boolean;
+  liveError?: boolean;
+  mode?: LookupMode;
 }) {
   return (
     <>
@@ -33,8 +38,10 @@ export function LookupResults({
             action={SEARCH_PATH}
             className="flex max-w-2xl gap-1.5 rounded-lg border-2 border-amber bg-white p-1.5"
           >
+            {mode !== "All" && <input type="hidden" name="mode" value={mode} />}
             <input
               name="q"
+              required
               type="search"
               enterKeyHint="search"
               autoCapitalize="off"
@@ -73,7 +80,7 @@ export function LookupResults({
             {STATUSES.map((s) => (
               <Link
                 key={s}
-                href={statusHref(query, s)}
+                href={statusHref(query, s, mode)}
                 className={`flex h-11 items-center gap-2 rounded-[10px] px-3.5 font-display text-base font-extrabold tracking-[.06em] ${
                   status === s
                     ? "border-[1.5px] border-asphalt bg-asphalt text-offwhite"
@@ -101,7 +108,15 @@ export function LookupResults({
           {shown.map((c, i) => (
             <CarrierResultRow key={usingLiveData ? c.dot || c.slug : c.slug} carrier={c} index={i} live={usingLiveData} />
           ))}
-          {shown.length === 0 && (
+          {liveError && (
+            <div role="alert" className="flex flex-col items-center gap-3 p-10 text-center text-base text-ink-2">
+              <p>FMCSA did not answer. The search did not run, so there are no results to show.</p>
+              <Link href={statusHref(query, status, mode)} className="font-semibold text-green underline underline-offset-4">
+                Try again
+              </Link>
+            </div>
+          )}
+          {shown.length === 0 && !liveError && (
             <div className="p-10 text-center text-base text-ink-2">
               No carriers found. Try a DOT number, MC number or part of the
               company name.

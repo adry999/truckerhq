@@ -5,6 +5,36 @@ export const LOOKUP_PATH = "/tools/carrier-lookup";
 export const SEARCH_PATH = "/tools/carrier-lookup/search";
 
 export const MODES = ["All", "DOT", "MC", "Name"] as const;
+export type LookupMode = (typeof MODES)[number];
+
+export function toLookupMode(raw: string | undefined): LookupMode {
+  return MODES.find((m) => m.toLowerCase() === raw?.toLowerCase()) ?? "All";
+}
+
+/**
+ * What a query asks FMCSA for. Bare digits are ambiguous in "All" mode: a 6-digit
+ * number can be a DOT or an MC, so `digits` means "try both and label each match".
+ */
+export type LookupQuery =
+  | { kind: "dot" | "docket" | "digits"; value: string }
+  | { kind: "name"; value: string };
+
+export function parseLookupQuery(raw: string, mode: LookupMode = "All"): LookupQuery | null {
+  const q = raw.trim();
+  if (!q) return null;
+
+  const dot = q.match(/^(?:us)?dot[\s#:-]*(\d{1,8})$/i);
+  if (dot) return { kind: "dot", value: dot[1] };
+  const mc = q.match(/^(?:mc|mx|ff)[\s#:-]*(\d{1,8})$/i);
+  if (mc) return { kind: "docket", value: mc[1] };
+
+  if (/^\d{1,8}$/.test(q)) {
+    if (mode === "DOT") return { kind: "dot", value: q };
+    if (mode === "MC") return { kind: "docket", value: q };
+    if (mode === "All") return { kind: "digits", value: q };
+  }
+  return { kind: "name", value: q };
+}
 export const STATUSES = ["All", "ACTIVE", "WARNING", "INACTIVE"] as const;
 
 export type LookupStatusFilter = (typeof STATUSES)[number];
@@ -46,8 +76,9 @@ export function countByStatus(carriers: Carrier[], status: LookupStatusFilter | 
   return filterByStatus(carriers, status).length;
 }
 
-export function statusHref(rawQuery: string, status: string): string {
+export function statusHref(rawQuery: string, status: string, mode: LookupMode = "All"): string {
   const sp = new URLSearchParams({ q: rawQuery });
+  if (mode !== "All") sp.set("mode", mode);
   if (status !== "All") sp.set("status", status);
   return `${SEARCH_PATH}?${sp.toString()}`;
 }

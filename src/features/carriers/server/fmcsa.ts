@@ -1,5 +1,6 @@
 import "server-only";
 import type { Carrier, CarrierStatus } from "@/features/carriers/model/carriers.types";
+import { parseLookupQuery, type LookupMode } from "@/features/carriers/model/lookup";
 import { serverEnv } from "@/server/env";
 import { httpRequest } from "@/server/http/http-request";
 
@@ -37,9 +38,9 @@ type FmcsaEnvelope =
   | { content?: { carrier?: RawFmcsaCarrier } }
   | { content?: { carrier?: RawFmcsaCarrier }[] };
 
-async function fmcsaFetch(path: string): Promise<FmcsaEnvelope | null> {
-  const webKey = serverEnv().FMCSA_WEBKEY;
-  if (!webKey) return null;
+/** "error" when FMCSA could not be reached or answered with garbage. */
+async function fmcsaFetch(path: string): Promise<FmcsaEnvelope | "error"> {
+  const webKey = serverEnv().FMCSA_WEBKEY ?? "";
 
   const url = `${BASE_URL}${path}${path.includes("?") ? "&" : "?"}webKey=${encodeURIComponent(webKey)}`;
 
@@ -49,13 +50,14 @@ async function fmcsaFetch(path: string): Promise<FmcsaEnvelope | null> {
     next: { revalidate: 3600 },
     timeoutMs: 8000,
   });
-  if (!res.ok) return null;
+  // A 404 is FMCSA's answer for "no such carrier", not an outage.
+  if (!res.ok) return res.kind === "http" && res.status === 404 ? {} : "error";
 
   try {
     return JSON.parse(res.text) as FmcsaEnvelope;
   } catch {
     console.error("[fmcsa] response was not valid JSON");
-    return null;
+    return "error";
   }
 }
 
@@ -140,40 +142,47 @@ function extractCarriers(envelope: FmcsaEnvelope | null): RawFmcsaCarrier[] {
   return content.carrier ? [content.carrier] : [];
 }
 
-/** DOT number: 5-8 digits, nothing else. */
-function isDotNumber(q: string): boolean {
-  return /^\d{5,8}$/.test(q);
-}
+type MatchedBy = NonNullable<Carrier["matchedBy"]>;
 
-/** MC/docket number: optional "MC" prefix + digits. */
-function parseDocketNumber(q: string): string | null {
-  const m = q.trim().match(/^(?:mc\s*)?(\d{4,7})$/i);
-  return m ? m[1] : null;
+/** `off`: no FMCSA key, show sample data. `error`: FMCSA failed, never show samples. */
+export type FmcsaSearch = { status: "off" } | { status: "error" } | { status: "ok"; carriers: Carrier[] };
+
+async function fetchCarriers(path: string, matchedBy?: MatchedBy): Promise<Carrier[] | "error"> {
+  const envelope = await fmcsaFetch(path);
+  if (envelope === "error") return "error";
+  return extractCarriers(envelope).map((c) => ({ ...toCarrier(c), ...(matchedBy ? { matchedBy } : {}) }));
 }
 
 /**
- * Search live FMCSA data by DOT, MC/docket number, or company name.
- * Returns null if FMCSA_WEBKEY isn't configured or the request fails —
- * callers should fall back to sample data in that case, not show an error.
+ * Search live FMCSA data by DOT, MC/docket number, or company name. Bare digits in
+ * "All" mode are looked up as both a DOT and an MC number, and each result says
+ * which one it matched.
  */
-export async function searchFmcsaCarriers(query: string): Promise<Carrier[] | null> {
-  const q = query.trim();
-  if (!q || !fmcsaEnabled()) return null;
+export async function searchFmcsaCarriers(query: string, mode: LookupMode = "All"): Promise<FmcsaSearch> {
+  if (!fmcsaEnabled()) return { status: "off" };
+  const parsed = parseLookupQuery(query, mode);
+  if (!parsed) return { status: "ok", carriers: [] };
 
-  if (isDotNumber(q)) {
-    const envelope = await fmcsaFetch(`/${q}`);
-    if (!envelope) return null;
-    return extractCarriers(envelope).map(toCarrier);
-  }
+  let results: (Carrier[] | "error")[];
+  if (parsed.kind === "dot") results = [await fetchCarriers(`/${parsed.value}`, "DOT")];
+  else if (parsed.kind === "docket") results = [await fetchCarriers(`/docket-number/${parsed.value}`, "MC")];
+  else if (parsed.kind === "digits") {
+    results = await Promise.all([
+      fetchCarriers(`/${parsed.value}`, "DOT"),
+      fetchCarriers(`/docket-number/${parsed.value}`, "MC"),
+    ]);
+  } else results = [await fetchCarriers(`/name/${encodeURIComponent(parsed.value)}`)];
 
-  const docket = parseDocketNumber(q);
-  if (docket) {
-    const envelope = await fmcsaFetch(`/docket-number/${docket}`);
-    if (!envelope) return null;
-    return extractCarriers(envelope).map(toCarrier);
-  }
+  const found = results.filter((r): r is Carrier[] => r !== "error").flat();
+  // Only an error if nothing came back: one failed half of a DOT+MC lookup still answers.
+  if (found.length === 0 && results.includes("error")) return { status: "error" };
 
-  const envelope = await fmcsaFetch(`/name/${encodeURIComponent(q)}`);
-  if (!envelope) return null;
-  return extractCarriers(envelope).map(toCarrier);
+  const seen = new Set<string>();
+  const carriers = found.filter((c) => {
+    const key = c.dot || c.slug;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  return { status: "ok", carriers };
 }

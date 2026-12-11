@@ -3,7 +3,8 @@ import { languageAlternates } from "@/shared/i18n/alternates";
 import { buildMetadata } from "@/shared/seo/metadata";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { ComplianceAlertsForm } from "@/features/compliance";
+import { Suspense } from "react";
+import { ComplianceAlertsForm, ComplianceAlertsFormFromUrl } from "@/features/compliance";
 
 export const metadata: Metadata = buildMetadata({
   title: "FMCSA Compliance Alerts by Text",
@@ -40,7 +41,9 @@ export default function ComplianceAlertsPage() {
         </section>
 
         <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 md:py-14">
-          <ComplianceAlertsForm />
+          <Suspense fallback={<ComplianceAlertsForm />}>
+            <ComplianceAlertsFormFromUrl />
+          </Suspense>
         </section>
 
       </main>

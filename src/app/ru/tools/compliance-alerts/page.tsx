@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/shared/seo/metadata";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { ComplianceAlertsForm } from "@/features/compliance";
+import { Suspense } from "react";
+import { ComplianceAlertsForm, ComplianceAlertsFormFromUrl } from "@/features/compliance";
 
 export const metadata: Metadata = buildMetadata({
   title: "Уведомления FMCSA по SMS: авторизация, страховка, UCR",
@@ -45,7 +46,9 @@ export default function ComplianceAlertsRuPage() {
         </section>
 
         <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 md:py-14">
-          <ComplianceAlertsForm lang="RU" />
+          <Suspense fallback={<ComplianceAlertsForm lang="RU" />}>
+            <ComplianceAlertsFormFromUrl lang="RU" />
+          </Suspense>
         </section>
       </main>
       <SiteFooter lang="RU" />

@@ -8,7 +8,7 @@ import ComplianceAlertsForm from "./ComplianceAlertsForm";
 afterEach(() => vi.unstubAllGlobals());
 
 async function fillAndSubmit() {
-  await userEvent.type(screen.getByLabelText(/^1\. Your DOT or MC number/), "3412897");
+  await userEvent.type(screen.getByLabelText(/^1\. Your DOT number/), "3412897");
   await userEvent.type(screen.getByLabelText(/^Mobile number/), "5551234567");
   await userEvent.click(screen.getByLabelText(/I agree to receive text messages from Trucker HQ/));
   await userEvent.click(screen.getByRole("button", { name: "Turn on alerts" }));
@@ -51,20 +51,20 @@ describe("ComplianceAlertsForm", () => {
     render(<ComplianceAlertsForm />);
     await fillAndSubmit();
     await userEvent.click(await screen.findByRole("button", { name: "Watch another carrier" }));
-    expect(screen.getByLabelText(/^1\. Your DOT or MC number/)).toHaveValue("");
+    expect(screen.getByLabelText(/^1\. Your DOT number/)).toHaveValue("");
   });
 
   it("shows Russian labels and consent and defaults the text language to Russian on the RU page", async () => {
     const fetchMock = vi.fn(async () => new Response("{}", { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);
     render(<ComplianceAlertsForm lang="RU" />);
-    expect(screen.getByLabelText(/^1\. Ваш номер DOT или MC/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/^1\. Ваш номер DOT/)).toBeInTheDocument();
     expect(screen.getByLabelText(/^Мобильный номер/)).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: "Русский" })).toBeChecked();
     expect(screen.getByLabelText(/Я согласен получать SMS от Trucker HQ/)).toBeInTheDocument();
     expect(screen.queryByLabelText(/I agree to receive text messages/)).not.toBeInTheDocument();
 
-    await userEvent.type(screen.getByLabelText(/^1\. Ваш номер DOT или MC/), "3412897");
+    await userEvent.type(screen.getByLabelText(/^1\. Ваш номер DOT/), "3412897");
     await userEvent.type(screen.getByLabelText(/^Мобильный номер/), "5551234567");
     await userEvent.click(screen.getByLabelText(/Я согласен получать SMS от Trucker HQ/));
     await userEvent.click(screen.getByRole("button", { name: "Включить уведомления" }));
@@ -85,5 +85,10 @@ describe("ComplianceAlertsForm", () => {
     render(<ComplianceAlertsForm />);
     await fillAndSubmit();
     expect(await screen.findByRole("alert")).toHaveTextContent("Enter a valid DOT number");
+  });
+
+  it("starts with the DOT passed from a carrier profile", () => {
+    render(<ComplianceAlertsForm initialDot="3412897" />);
+    expect(screen.getByLabelText(/^1\. Your DOT number/)).toHaveValue("3412897");
   });
 });

@@ -42,6 +42,7 @@ export function HomeHero({ c }: { c: HomeCopy }) {
               </svg>
               <input
                 name="q"
+                required
                 aria-label={c.searchAriaLabel}
                 placeholder={c.searchPlaceholder}
                 className="min-w-0 flex-1 text-ellipsis border-0 bg-transparent font-sans text-base text-asphalt outline-none sm:text-lg lg:text-base"

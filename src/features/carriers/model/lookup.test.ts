@@ -5,6 +5,7 @@ import {
   filterByStatus,
   matchSampleCarriers,
   normalizeQuery,
+  parseLookupQuery,
   searchPlaceholder,
   statusHref,
 } from "./lookup";
@@ -57,5 +58,33 @@ describe("copy helpers", () => {
     expect(dataSourceNote(true, true)).toMatch(/Live data/);
     expect(dataSourceNote(false, true)).toMatch(/No live FMCSA match/);
     expect(dataSourceNote(false, false)).toMatch(/Sample data/);
+  });
+});
+
+describe("parseLookupQuery", () => {
+  it("treats bare digits as either a DOT or an MC in All mode", () => {
+    expect(parseLookupQuery("123456")).toEqual({ kind: "digits", value: "123456" });
+  });
+
+  it("follows the chosen mode for bare digits", () => {
+    expect(parseLookupQuery("123456", "DOT")).toEqual({ kind: "dot", value: "123456" });
+    expect(parseLookupQuery("123456", "MC")).toEqual({ kind: "docket", value: "123456" });
+    expect(parseLookupQuery("123456", "Name")).toEqual({ kind: "name", value: "123456" });
+  });
+
+  it("reads a typed DOT or MC prefix in any mode", () => {
+    expect(parseLookupQuery("MC-123456", "DOT")).toEqual({ kind: "docket", value: "123456" });
+    expect(parseLookupQuery("usdot 3412897")).toEqual({ kind: "dot", value: "3412897" });
+  });
+
+  it("treats anything else as a company name, and an empty query as nothing", () => {
+    expect(parseLookupQuery(" Acme Freight ")).toEqual({ kind: "name", value: "Acme Freight" });
+    expect(parseLookupQuery("   ")).toBeNull();
+  });
+});
+
+describe("statusHref with a mode", () => {
+  it("keeps the search mode when switching the status filter", () => {
+    expect(statusHref("123456", "ACTIVE", "MC")).toBe("/tools/carrier-lookup/search?q=123456&mode=MC&status=ACTIVE");
   });
 });

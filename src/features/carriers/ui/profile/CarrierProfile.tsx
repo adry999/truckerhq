@@ -32,7 +32,7 @@ export function CarrierProfile({ carrier }: { carrier: Carrier }) {
           <ScoreBreakdown factors={factors} />
           <ProfilePanels panels={profilePanels(carrier, STATUS_COLORS[carrier.status].fg)} />
         </div>
-        <ProfileSidebar cta={profileCta(carrier)} />
+        <ProfileSidebar cta={profileCta(carrier)} dot={carrier.dot} />
       </section>
     </>
   );
