@@ -15,12 +15,13 @@ import {
 function Menu() {
   return (
     <SiteHeaderMobileMenuProvider>
-      <SiteHeaderMobileMenuButton />
+      <SiteHeaderMobileMenuButton openLabel="Open menu" closeLabel="Close menu" />
       <SiteHeaderMobileMenuPanel
         items={[{ href: "/jobs", label: "Jobs" }]}
         startHref="/dispatch/start"
         startLabel="Get started"
         callLabel="Call 24/7"
+        navLabel="Mobile"
       />
     </SiteHeaderMobileMenuProvider>
   );
@@ -29,9 +30,10 @@ function Menu() {
 describe("mobile menu", () => {
   it("closes on Escape and returns focus to the toggle", async () => {
     render(<Menu />);
-    const toggle = screen.getByRole("button", { name: "Menu" });
+    const toggle = screen.getByRole("button", { name: "Open menu" });
     await userEvent.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(toggle).toHaveAccessibleName("Close menu");
     expect(screen.getByRole("navigation", { name: "Mobile" })).toBeInTheDocument();
     await userEvent.keyboard("{Escape}");
     expect(screen.queryByRole("navigation", { name: "Mobile" })).not.toBeInTheDocument();
@@ -41,7 +43,7 @@ describe("mobile menu", () => {
   it("closes when the route changes", async () => {
     pathname = "/";
     const { rerender } = render(<Menu />);
-    await userEvent.click(screen.getByRole("button", { name: "Menu" }));
+    await userEvent.click(screen.getByRole("button", { name: "Open menu" }));
     expect(screen.getByRole("navigation", { name: "Mobile" })).toBeInTheDocument();
     pathname = "/jobs";
     rerender(<Menu />);
@@ -50,6 +52,6 @@ describe("mobile menu", () => {
 
   it("does not claim a popup menu", () => {
     render(<Menu />);
-    expect(screen.getByRole("button", { name: "Menu" })).not.toHaveAttribute("aria-haspopup");
+    expect(screen.getByRole("button", { name: "Open menu" })).not.toHaveAttribute("aria-haspopup");
   });
 });

@@ -27,7 +27,7 @@ export function FilterChips({
   return (
     <nav aria-label={label} className="flex items-center gap-2 overflow-x-auto pb-0.5">
       {showLabel && (
-        <span className="w-[92px] shrink-0 font-display text-sm font-bold text-grey">
+        <span className="min-w-[92px] shrink-0 whitespace-nowrap pr-1 font-display text-sm font-bold text-grey">
           {label}
         </span>
       )}

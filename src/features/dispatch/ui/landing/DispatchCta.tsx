@@ -12,16 +12,16 @@ export function DispatchCta({ c }: { c: DispatchCopy }) {
             <h2 className="font-display text-5xl font-extrabold leading-[0.95] md:text-6xl">{c.ctaHeading}</h2>
             <p className="text-lg leading-relaxed text-on-green">{c.ctaBody}</p>
           </div>
-          <div className="flex min-w-[280px] flex-col gap-3">
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:min-w-[280px]">
             <Link
               href={c.startHref}
-              className="flex h-[60px] items-center justify-center rounded-xl bg-amber px-7 font-display text-2xl font-extrabold uppercase tracking-[.05em] text-asphalt hover:bg-amber-hover"
+              className="flex min-h-[60px] items-center justify-center rounded-xl bg-amber px-7 py-2 text-center font-display text-xl leading-tight sm:text-2xl font-extrabold uppercase tracking-[.05em] text-asphalt hover:bg-amber-hover"
             >
               {c.ctaStart}
             </Link>
             <a
               href={PHONE_HREF}
-              className="flex h-[60px] items-center justify-center rounded-xl border-2 border-offwhite px-6 font-display text-2xl font-extrabold uppercase tracking-[.05em] text-offwhite hover:bg-offwhite hover:text-asphalt"
+              className="flex min-h-[60px] items-center justify-center rounded-xl border-2 border-offwhite px-6 py-2 text-center font-display text-xl leading-tight sm:text-2xl font-extrabold uppercase tracking-[.05em] text-offwhite hover:bg-offwhite hover:text-asphalt"
             >
               {c.ctaCall}
             </a>

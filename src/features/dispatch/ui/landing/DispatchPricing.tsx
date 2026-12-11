@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cx } from "@/shared/ui/cx";
 import type { DispatchCopy } from "@/features/dispatch/data/dispatch-copy";
 
-const CARD_ROWS = "row-span-7 grid grid-rows-subgrid";
+const CARD_ROWS = "row-span-6 grid grid-rows-subgrid";
 
 export function DispatchPricing({ c }: { c: DispatchCopy }) {
   return (

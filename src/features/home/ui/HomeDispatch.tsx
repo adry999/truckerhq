@@ -28,7 +28,7 @@ export function HomeDispatch({ c, ru }: { c: HomeCopy; ru: boolean }) {
             <ul className="grid flex-1 grid-cols-1 gap-x-5 gap-y-2.5 sm:grid-cols-2">
               {c.dispatchItems.map((it) => (
                 <li key={it} className="flex gap-2.5 text-[15px] leading-snug text-on-green">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2A900" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2A900" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0" aria-hidden="true">
                     <path d="M20 6 9 17l-5-5" />
                   </svg>
                   {it}
@@ -53,7 +53,7 @@ export function HomeDispatch({ c, ru }: { c: HomeCopy; ru: boolean }) {
             <div className="flex-1 text-base leading-relaxed text-ink-3">{s.line}</div>
             <div className="flex items-center gap-2 font-display text-lg font-extrabold uppercase tracking-[.05em] text-green">
               {s.cta}
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
               </svg>
