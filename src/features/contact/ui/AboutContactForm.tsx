@@ -133,7 +133,7 @@ export default function AboutContactForm() {
       <Button
         type="submit"
         size="lg"
-        disabled={status === "submitting" || !turnstile.ready}
+        disabled={status === "submitting"}
         className="w-full"
       >
         {status === "submitting" ? "Sending..." : "Call me back"}

@@ -192,7 +192,7 @@ export default function ComplianceAlertsForm({ lang = "EN" }: { lang?: Locale })
           <Button
             type="submit"
             size="lg"
-            disabled={status === "submitting" || !consent || !turnstile.ready}
+            disabled={status === "submitting" || !consent}
             className="w-full"
           >
             {status === "submitting" ? copy.submitting : copy.submit}

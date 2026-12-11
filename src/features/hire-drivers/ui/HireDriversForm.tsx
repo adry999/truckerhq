@@ -107,7 +107,7 @@ export default function HireDriversForm() {
       <Button
         type="submit"
         size="lg"
-        disabled={status === "submitting" || !turnstile.ready}
+        disabled={status === "submitting"}
         className="w-full"
       >
         {status === "submitting" ? "Sending..." : "Send job"}
