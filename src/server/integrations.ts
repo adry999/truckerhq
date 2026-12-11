@@ -1,4 +1,5 @@
 import "server-only";
+import { adminConfigProblems } from "@/server/admin/config";
 import { serverEnv } from "@/server/env";
 
 export type Integrations = {
@@ -9,6 +10,7 @@ export type Integrations = {
   turnstile: boolean;
   fmcsa: boolean;
   originSecret: boolean;
+  admin: boolean;
 };
 
 /** Which integrations have their configuration present. Booleans only, never values. */
@@ -22,6 +24,7 @@ export function integrationStatus(): Integrations {
     turnstile: Boolean(env.TURNSTILE_SECRET_KEY),
     fmcsa: Boolean(env.FMCSA_WEBKEY),
     originSecret: Boolean(env.CF_ORIGIN_SECRET),
+    admin: adminConfigProblems(env).length === 0,
   };
 }
 
@@ -33,6 +36,7 @@ const LABELS: Record<keyof Integrations, string> = {
   turnstile: "turnstile",
   fmcsa: "fmcsa",
   originSecret: "cf-origin-secret",
+  admin: "admin",
 };
 
 const REQUIRED_IN_PRODUCTION: (keyof Integrations)[] = ["supabase", "turnstile", "originSecret"];

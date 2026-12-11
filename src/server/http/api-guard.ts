@@ -58,13 +58,10 @@ export function rejectResponse(status: number, error: string) {
   return NextResponse.json({ error }, { status });
 }
 
-export type JsonBodyResult = { ok: true; body: unknown } | { ok: false; status: 400 | 413 };
+export type BodyTextResult = { ok: true; text: string } | { ok: false; status: 413 };
 
-/** Reads the body as JSON, enforcing the size cap on bytes actually received, not the header. */
-export async function readJsonBody(
-  req: Request,
-  maxBytes = MAX_BODY_BYTES,
-): Promise<JsonBodyResult> {
+/** Reads the body as text, enforcing the size cap on bytes actually received, not the header. */
+export async function readBodyText(req: Request, maxBytes = MAX_BODY_BYTES): Promise<BodyTextResult> {
   const declared = Number(req.headers.get("content-length"));
   if (declared > maxBytes) return { ok: false, status: 413 };
 
@@ -90,8 +87,20 @@ export async function readJsonBody(
     bytes.set(chunk, offset);
     offset += chunk.byteLength;
   }
+  return { ok: true, text: new TextDecoder().decode(bytes) };
+}
+
+export type JsonBodyResult = { ok: true; body: unknown } | { ok: false; status: 400 | 413 };
+
+/** Reads the body as JSON, enforcing the size cap on bytes actually received, not the header. */
+export async function readJsonBody(
+  req: Request,
+  maxBytes = MAX_BODY_BYTES,
+): Promise<JsonBodyResult> {
+  const read = await readBodyText(req, maxBytes);
+  if (!read.ok) return read;
   try {
-    return { ok: true, body: JSON.parse(new TextDecoder().decode(bytes)) };
+    return { ok: true, body: JSON.parse(read.text) };
   } catch {
     return { ok: false, status: 400 };
   }
