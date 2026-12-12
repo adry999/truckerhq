@@ -5,11 +5,15 @@ let warnedAnonFallback = false;
 
 /**
  * Base URL and auth headers for Supabase PostgREST, or null when not configured.
- * The secret key (service_role, bypasses RLS) is preferred; the anon key is a legacy fallback.
+ * The secret key (service_role, bypasses RLS) is preferred; the anon key is a legacy fallback
+ * for inserts. `secretOnly` skips that fallback, for reads that anon must never make.
  */
-export function supabaseRest(): { baseUrl: string; headers: Record<string, string> } | null {
+export function supabaseRest({ secretOnly = false }: { secretOnly?: boolean } = {}): {
+  baseUrl: string;
+  headers: Record<string, string>;
+} | null {
   const { SUPABASE_URL, SUPABASE_SECRET_KEY, SUPABASE_ANON_KEY } = serverEnv();
-  const key = SUPABASE_SECRET_KEY ?? SUPABASE_ANON_KEY;
+  const key = SUPABASE_SECRET_KEY ?? (secretOnly ? undefined : SUPABASE_ANON_KEY);
   if (!SUPABASE_URL || !key) return null;
   if (!SUPABASE_SECRET_KEY && !warnedAnonFallback) {
     warnedAnonFallback = true;

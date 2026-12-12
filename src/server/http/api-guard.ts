@@ -3,11 +3,12 @@ import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { SITE_URL } from "@/shared/config/site";
 import { isLiveProduction, serverEnv } from "@/server/env";
+import { createRateLimiter } from "@/server/http/rate-limit";
 
 const MAX_BODY_BYTES = 16_000;
-const WINDOW_MS = 60_000;
-const MAX_REQUESTS_PER_WINDOW = 5;
-const MAX_TRACKED_KEYS = 1000;
+
+// Five lead POSTs per route and client IP per minute.
+const leadLimiter = createRateLimiter({ windowMs: 60_000, max: 5 });
 
 function getAllowedOrigins(): Set<string> {
   const { ALLOWED_ORIGINS } = serverEnv();
@@ -29,23 +30,12 @@ function hasValidOriginSecret(req: Request): boolean {
   return sent.length === expected.length && timingSafeEqual(sent, expected);
 }
 
-// In-memory sliding window. Resets on restart and is per-process, so it is a
-// speed bump against casual abuse, not a hard guarantee. Good enough for a
-// lead-gen form; swap for a shared store if abuse gets serious.
-const hits = new Map<string, number[]>();
-
 export function resetRateLimitForTests(): void {
-  hits.clear();
+  leadLimiter.reset();
 }
 
 export function rateLimitSizeForTests(): number {
-  return hits.size;
-}
-
-function sweepExpired(now: number): void {
-  for (const [key, timestamps] of hits) {
-    if (now - timestamps[timestamps.length - 1]! >= WINDOW_MS) hits.delete(key);
-  }
+  return leadLimiter.size();
 }
 
 // The app sits behind Cloudflare, which sets cf-connecting-ip itself. Other
@@ -55,12 +45,7 @@ export function getClientIp(req: Request): string {
 }
 
 export function isRateLimited(key: string): boolean {
-  const now = Date.now();
-  if (hits.size > MAX_TRACKED_KEYS) sweepExpired(now);
-  const timestamps = (hits.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
-  timestamps.push(now);
-  hits.set(key, timestamps);
-  return timestamps.length > MAX_REQUESTS_PER_WINDOW;
+  return leadLimiter.hit(key);
 }
 
 export function isAllowedOrigin(req: Request): boolean {
@@ -73,13 +58,10 @@ export function rejectResponse(status: number, error: string) {
   return NextResponse.json({ error }, { status });
 }
 
-export type JsonBodyResult = { ok: true; body: unknown } | { ok: false; status: 400 | 413 };
+export type BodyTextResult = { ok: true; text: string } | { ok: false; status: 413 };
 
-/** Reads the body as JSON, enforcing the size cap on bytes actually received, not the header. */
-export async function readJsonBody(
-  req: Request,
-  maxBytes = MAX_BODY_BYTES,
-): Promise<JsonBodyResult> {
+/** Reads the body as text, enforcing the size cap on bytes actually received, not the header. */
+export async function readBodyText(req: Request, maxBytes = MAX_BODY_BYTES): Promise<BodyTextResult> {
   const declared = Number(req.headers.get("content-length"));
   if (declared > maxBytes) return { ok: false, status: 413 };
 
@@ -105,11 +87,33 @@ export async function readJsonBody(
     bytes.set(chunk, offset);
     offset += chunk.byteLength;
   }
+  return { ok: true, text: new TextDecoder().decode(bytes) };
+}
+
+export type JsonBodyResult = { ok: true; body: unknown } | { ok: false; status: 400 | 413 };
+
+/** Reads the body as JSON, enforcing the size cap on bytes actually received, not the header. */
+export async function readJsonBody(
+  req: Request,
+  maxBytes = MAX_BODY_BYTES,
+): Promise<JsonBodyResult> {
+  const read = await readBodyText(req, maxBytes);
+  if (!read.ok) return read;
   try {
-    return { ok: true, body: JSON.parse(new TextDecoder().decode(bytes)) };
+    return { ok: true, body: JSON.parse(read.text) };
   } catch {
     return { ok: false, status: 400 };
   }
+}
+
+/**
+ * CSRF and direct-to-origin checks for any state-changing POST: the Cloudflare origin
+ * secret (when configured) and an allowed `Origin`. Returns a 403 or null to continue.
+ */
+export function guardOrigin(req: Request): Response | null {
+  if (!hasValidOriginSecret(req)) return rejectResponse(403, "Forbidden");
+  if (!isAllowedOrigin(req)) return rejectResponse(403, "Forbidden");
+  return null;
 }
 
 /**
@@ -117,8 +121,8 @@ export async function readJsonBody(
  * route. Returns a Response to short-circuit with, or null to continue.
  */
 export function guardLeadRoute(req: Request): Response | null {
-  if (!hasValidOriginSecret(req)) return rejectResponse(403, "Forbidden");
-  if (!isAllowedOrigin(req)) return rejectResponse(403, "Forbidden");
+  const forbidden = guardOrigin(req);
+  if (forbidden) return forbidden;
   const ip = getClientIp(req);
   if (isRateLimited(`${new URL(req.url).pathname}:${ip}`)) {
     return rejectResponse(429, "Too many requests, try again in a minute");
