@@ -88,6 +88,9 @@ describe("FreeWeekBanner", () => {
 
     await userEvent.type(screen.getByLabelText(/^MC number/), "MC-123456");
     await userEvent.type(screen.getByLabelText(/^Phone/), "3125550123");
+    const marketingSms = screen.getByRole("checkbox", { name: /offers and news/ });
+    expect(marketingSms).not.toBeChecked();
+    await userEvent.click(marketingSms);
     await userEvent.click(screen.getByRole("button", { name: "Claim my free week" }));
 
     expect(await screen.findByText("Your free week is reserved")).toBeInTheDocument();
@@ -99,6 +102,8 @@ describe("FreeWeekBanner", () => {
       email: "",
       language: "EN",
       pagePath: "/pricing",
+      smsConsent: true,
+      smsConsentVersion: "marketing-2026-12-13",
       website: "",
     });
     expect(trackEvent).toHaveBeenCalledWith("free_week_claim", { locale: "EN" });

@@ -36,6 +36,11 @@ const savedRow = {
   language: "EN",
   page_path: "/pricing",
   ref: REF,
+  sms_consent: false,
+  sms_consent_version: null,
+  sms_consent_at: null,
+  consent_ip: null,
+  consent_user_agent: null,
 };
 
 beforeEach(() => {
@@ -107,6 +112,26 @@ describe("POST /api/free-week", () => {
     expect(res.status).toBe(400);
     expect((await res.json()).fields).toEqual({ [field]: message });
     expect(insertRow).not.toHaveBeenCalled();
+  });
+
+  it("stores the optional marketing SMS consent with its evidence", async () => {
+    const { handler, insertRow } = setup();
+    await handler(post({ ...valid, smsConsent: true, smsConsentVersion: "marketing-2026-12-13" }));
+    expect(insertRow).toHaveBeenCalledWith(
+      "free_week_requests",
+      expect.objectContaining({
+        sms_consent: true,
+        sms_consent_version: "marketing-2026-12-13",
+        sms_consent_at: expect.any(String),
+        consent_ip: expect.any(String),
+      }),
+    );
+  });
+
+  it("emails the offer without marketing SMS consent", async () => {
+    const { handler, send } = setup();
+    await handler(post({ ...valid, email: "ivan@example.com", smsConsent: false }));
+    expect(send).toHaveBeenCalledTimes(1);
   });
 
   it("drops a page path that is not a site path", async () => {

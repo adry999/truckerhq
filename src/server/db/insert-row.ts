@@ -75,7 +75,7 @@ export type LeadTables = {
     language: string;
     page_path: string;
     ref: string;
-  };
+  } & Partial<SmsConsentEvidence>;
   free_week_details: {
     ref: string | null;
     company_name: string;

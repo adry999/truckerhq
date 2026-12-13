@@ -36,7 +36,7 @@ export const FREE_WEEK_BANNER_COPY: Record<Locale, FreeWeekBannerCopy> = {
     claim: "Claim my free week",
     close: "Close the free week offer",
     formTitle: "Your first week is on us",
-    terms: `0% dispatch fee for 7 days, then ${DISPATCH_PERCENT} of each load. New carriers only, once per MC number.`,
+    terms: `0% dispatch fee for 7 days, then ${DISPATCH_PERCENT} of each load. New Trucker HQ clients only, once per MC number.`,
     mcLabel: "MC number",
     mcPlaceholder: "MC-123456",
     phoneLabel: "Phone",
@@ -48,7 +48,7 @@ export const FREE_WEEK_BANNER_COPY: Record<Locale, FreeWeekBannerCopy> = {
     submitting: "Sending...",
     disclosure: {
       before:
-        "By submitting, you agree to receive a call and text from Trucker HQ about this offer. Msg & data rates may apply. Reply STOP to opt out. See ",
+        "By submitting, you agree that Trucker HQ may call and text you about this request only. Msg & data rates may apply. Reply STOP to opt out. See ",
       sms: "SMS terms",
       between: " and ",
       privacy: "Privacy",
@@ -69,7 +69,7 @@ export const FREE_WEEK_BANNER_COPY: Record<Locale, FreeWeekBannerCopy> = {
     claim: "Получить неделю",
     close: "Закрыть предложение",
     formTitle: "Первая неделя за наш счёт",
-    terms: `0% за диспетчинг 7 дней, потом ${DISPATCH_PERCENT} с каждого груза. Только для новых перевозчиков, один раз на MC номер.`,
+    terms: `0% за диспетчинг 7 дней, потом ${DISPATCH_PERCENT} с каждого груза. Только для новых клиентов Trucker HQ, один раз на MC номер.`,
     mcLabel: "MC номер",
     mcPlaceholder: "MC-123456",
     phoneLabel: "Телефон",
@@ -81,7 +81,7 @@ export const FREE_WEEK_BANNER_COPY: Record<Locale, FreeWeekBannerCopy> = {
     submitting: "Отправляем...",
     disclosure: {
       before:
-        "Отправляя заявку, вы соглашаетесь на звонок и SMS от Trucker HQ по этому предложению. Может взиматься плата за сообщения и данные. Ответьте STOP, чтобы отписаться. См. ",
+        "Отправляя заявку, вы соглашаетесь, что Trucker HQ может позвонить и написать вам SMS только по этой заявке. Может взиматься плата за сообщения и данные. Ответьте STOP, чтобы отписаться. См. ",
       sms: "условия SMS",
       between: " и ",
       privacy: "политику конфиденциальности",
@@ -142,7 +142,7 @@ export const FREE_WEEK_DETAILS_COPY: Record<Locale, FreeWeekDetailsCopy> = {
       "0% dispatch fee for your first 7 days",
       `Then ${DISPATCH_PERCENT} of each load`,
       "No card, no contract",
-      "New carriers only, once per MC number",
+      "New Trucker HQ clients only, once per MC number",
     ],
     formTitle: "Your company",
     companyName: "Company name",
@@ -184,7 +184,7 @@ export const FREE_WEEK_DETAILS_COPY: Record<Locale, FreeWeekDetailsCopy> = {
       "0% за диспетчинг первые 7 дней",
       `Потом ${DISPATCH_PERCENT} с каждого груза`,
       "Без карты и контракта",
-      "Только для новых перевозчиков, один раз на MC номер",
+      "Только для новых клиентов Trucker HQ, один раз на MC номер",
     ],
     formTitle: "Ваша компания",
     companyName: "Название компании",

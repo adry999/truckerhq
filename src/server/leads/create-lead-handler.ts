@@ -31,6 +31,8 @@ type LeadHandlerConfig<S extends z.ZodType, T extends keyof LeadTables> = {
   alertLabel: string;
   /** SMS route: stores consent evidence in the row and sends `notify` only with consent. */
   smsConsent?: boolean;
+  /** `notify` is not a text (the offer email), so it goes out whether or not the person consented to SMS. */
+  notifyWithoutSmsConsent?: boolean;
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -105,7 +107,9 @@ export function createLeadHandler<S extends z.ZodType, T extends keyof LeadTable
     });
     if (!saved) return rejectResponse(502, config.saveError);
 
-    if (notify && (!config.smsConsent || consented)) deps.after(() => notify(data));
+    if (notify && (!config.smsConsent || consented || config.notifyWithoutSmsConsent)) {
+      deps.after(() => notify(data));
+    }
     return NextResponse.json({ ok: true });
   };
 }
