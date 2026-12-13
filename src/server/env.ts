@@ -25,6 +25,10 @@ const schema = z.object({
   FMCSA_WEBKEY: optional(z.string()),
   ALLOWED_ORIGINS: optional(z.string()),
   CF_ORIGIN_SECRET: optional(z.string()),
+  // Lead admin at /admin. Lengths are checked in server/admin/config.ts, which keeps
+  // /admin at 404 until both are set and long enough.
+  ADMIN_PASSWORD: optional(z.string()),
+  ADMIN_SESSION_SECRET: optional(z.string()),
 });
 
 export type ServerEnv = Readonly<z.output<typeof schema>>;
