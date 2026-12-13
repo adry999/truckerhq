@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useSyncExternalStore } from "react";
-import { GA_ID, META_PIXEL_ID } from "@/shared/client/analytics";
-import { getConsentServerSnapshot, getConsentSnapshot, subscribeConsent } from "@/shared/client/consent";
+import { useRef } from "react";
 import { useBodyInset } from "@/shared/hooks/useBodyInset";
+import { useConsentBannerShowing } from "@/shared/hooks/useConsentBannerShowing";
 import type { Locale } from "@/shared/i18n/locale";
 import { CallLink } from "./CallLink";
 import { buttonClass } from "./Button";
@@ -32,9 +31,8 @@ export function MobileCtaBar({
   lang: Locale;
 }) {
   const pathname = usePathname();
-  const consent = useSyncExternalStore(subscribeConsent, getConsentSnapshot, getConsentServerSnapshot);
+  const bannerShowing = useConsentBannerShowing();
   const ref = useRef<HTMLDivElement>(null);
-  const bannerShowing = consent === null && Boolean(GA_ID || META_PIXEL_ID);
   const visible = showsMobileCtaBar(pathname) && !bannerShowing;
   useBodyInset(ref, visible);
 
