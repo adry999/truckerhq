@@ -15,7 +15,13 @@ create table if not exists public.free_week_requests (
   phone text not null,
   email text not null default '',
   language text not null default 'EN',
-  page_path text not null default ''
+  page_path text not null default '',
+  -- Optional marketing SMS consent and its evidence (TCPA / 10DLC).
+  sms_consent boolean not null default false,
+  sms_consent_version text,
+  sms_consent_at timestamptz,
+  consent_ip text,
+  consent_user_agent text
 );
 
 create table if not exists public.free_week_details (

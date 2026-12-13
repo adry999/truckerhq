@@ -35,7 +35,8 @@ type ClaimDeps = {
 /**
  * `POST /api/free-week`: the banner's claim form. Repeat claims for one MC are not blocked
  * (a failed insert would show the visitor an error); `mc_number` is stored as digits so the
- * team can spot them.
+ * team can spot them. The optional marketing SMS consent is stored as evidence on the row; the offer
+ * email goes out either way.
  */
 export function freeWeekClaimLead({ send = sendEmail, newRef = randomUUID, siteUrl = SITE_URL }: ClaimDeps = {}) {
   // The ref is made here, so the saved row, the team alert and the visitor's email share it.
@@ -46,6 +47,8 @@ export function freeWeekClaimLead({ send = sendEmail, newRef = randomUUID, siteU
       email: text(254),
       language: language(),
       pagePath,
+      smsConsent: z.boolean().optional(),
+      smsConsentVersion: z.string().max(32).optional(),
     }),
     { mcNumber: mcNumber(), phone: usPhone(), email: optionalEmail() },
   ).transform((claim) => ({ ...claim, ref: newRef() }));
@@ -75,5 +78,7 @@ export function freeWeekClaimLead({ send = sendEmail, newRef = randomUUID, siteU
     },
     saveError: "Could not save request",
     alertLabel: "1 week free",
+    smsConsent: true,
+    notifyWithoutSmsConsent: true,
   };
 }

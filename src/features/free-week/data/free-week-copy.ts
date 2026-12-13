@@ -48,7 +48,7 @@ export const FREE_WEEK_BANNER_COPY: Record<Locale, FreeWeekBannerCopy> = {
     submitting: "Sending...",
     disclosure: {
       before:
-        "By submitting, you agree to receive a call and text from Trucker HQ about this offer. Msg & data rates may apply. Reply STOP to opt out. See ",
+        "By submitting, you agree that Trucker HQ may call and text you about this request only. Msg & data rates may apply. Reply STOP to opt out. See ",
       sms: "SMS terms",
       between: " and ",
       privacy: "Privacy",
@@ -81,7 +81,7 @@ export const FREE_WEEK_BANNER_COPY: Record<Locale, FreeWeekBannerCopy> = {
     submitting: "Отправляем...",
     disclosure: {
       before:
-        "Отправляя заявку, вы соглашаетесь на звонок и SMS от Trucker HQ по этому предложению. Может взиматься плата за сообщения и данные. Ответьте STOP, чтобы отписаться. См. ",
+        "Отправляя заявку, вы соглашаетесь, что Trucker HQ может позвонить и написать вам SMS только по этой заявке. Может взиматься плата за сообщения и данные. Ответьте STOP, чтобы отписаться. См. ",
       sms: "условия SMS",
       between: " и ",
       privacy: "политику конфиденциальности",
