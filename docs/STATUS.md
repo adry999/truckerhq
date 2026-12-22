@@ -1,6 +1,6 @@
 # Project status: where we continue
 
-_Last updated: 2026-12-11 (audit PRs 1, 2, 3 and 5 merged; free week offer #63 and lead admin #64 open)._
+_Last updated: 2026-12-22 (security deps #68, free week offer #63 and lead admin #64 merged)._
 
 ## In progress
 
@@ -8,26 +8,34 @@ Read this first, from your phone or from the cloud. The lead (`Cloud code`) upda
 
 | What | Who | Where | State |
 |---|---|---|---|
-| "1 week free" offer: scroll banner, claim form, auto email asking for company details, details form, Telegram + email alerts, tables `free_week_requests` / `free_week_details` | `Cloud code` | #63 (draft) | CI green; waiting for the owner to approve the EN/RU offer and email copy and the consent line |
-| Lead admin at `/admin`: password login, signed session cookie, lead list and detail, REPEAT MC flag; 404 while not configured | `Cloud code` | #64 (draft, on top of #63) | CI running; merges after #63 |
 | UI/UX design audit 2026-12-10 report | `Local UI UX` (archived) | branch `docs/design-audit-2026-12-10` | report not merged into `main`; PR 4 (RU parity) skipped by the owner; PR 6 (new features) not started |
 | TypeScript 7 | Dependabot | #44 | red: `typescript-eslint` does not support TS 7 yet; left open |
 
-**Owner decisions (2026-12-11):**
+**Owner decisions:**
 1. Buttons stay uppercase (one system, `buttonClass`).
 2. Price is published: **3% of each load's rate-con gross**, no minimum or cap, against the usual 6–8%. Starter MC, Owner-Operator and Fleet are all 3%; Web & Brand stays one-time; week to week, one week notice; one invoice per week. Constants in `src/shared/config/pricing.ts`.
 3. Sample data is labelled "Example" / «Пример».
 4. Draft guides are listed as "Coming soon", without links.
 5. Audit PR 4 (RU parity) is skipped.
-6. New: a "1 week free" offer (#63) and a lead admin page (#64).
+6. New: a "1 week free" offer (#63) and a lead admin page (#64), both merged 2026-12-22.
+7. The free week is for new Trucker HQ clients only, once per MC number (2026-12-13).
+8. The claim form has an optional, unchecked marketing SMS checkbox; the consent line covers only the call and text about the request (2026-12-13).
 
-Still open from the audit: consent texts need a legal review; claims to confirm (no setup fee, 2–5 days, we call within 15 minutes).
+Still open: consent texts (including the marketing SMS checkbox) need a legal review; RU copy of the offer needs a native review; claims to confirm (no setup fee, 2–5 days, we call within 15 minutes).
 
 **Owner, on GitHub:** Dependabot alerts stay off until launch (owner's decision, 2026-12-12); see step 9 in "Blocked on the client". The `dependabot.yml` from #38 only opens update PRs.
 
-**Maintenance:** `npm audit` shows 7 moderate, all in the `minimatch` / `@typescript-eslint` chain; 0 high, 0 critical. Dependabot opens the weekly PRs; majors of `@types/node` are ignored (raise them by hand with the Node runtime).
+**History (2026-12-22):** `main` was rewritten at the owner's request to drop AI co-author trailers and session links from commit messages; files are unchanged. Re-clone, or run `git fetch origin && git reset --hard origin/main` on a clean `main`. Old local branches still carry the old history: start new work from the new `main`.
 
-**Merged recently (2026-12-11, audit work):**
+**Maintenance:** `npm audit` shows 0 vulnerabilities after #68 (2026-12-22). Dependabot opens the weekly PRs; majors of `@types/node` are ignored (raise them by hand with the Node runtime).
+
+**Merged 2026-12-22:**
+- #68, `next` 16.5.2 (high advisories: Server Action redirect credential disclosure, image optimizer DoS) and `vite` 8.4.5 (critical: dev server RCE), plus the Dependabot group from #67, closed (`e16a66e`)
+- #63, "1 week free" offer: scroll banner, claim form, auto email asking for company details, details form, Telegram + email alerts, tables `free_week_requests` / `free_week_details` (`519d6b7`)
+- #64, lead admin at `/admin`: password login, signed session cookie, lead list and detail, REPEAT MC flag; 404 while not configured (`d4e484e`)
+- #65, #66: this file (`ef56386`, `f79d327`)
+
+**Merged 2026-12-11, audit work:**
 - #48, audit PR 1: mobile and a11y blockers (`90b7e8b`)
 - #53, audit PR 2: placeholder phone becomes "Request a call", all call CTAs through `CallLink`, dead ends removed (`95ed044`)
 - #54, 3% pricing across the site (`d8bcbeb`)
@@ -62,8 +70,8 @@ Steps that need the PC: `.env`, logged-in CLIs, local files, browser checks, dep
 | Step | Session | Inputs | Done when | State |
 |---|---|---|---|---|
 | Visual check of #32 at 375 px and at desktop width, EN and RU: home pricing, dispatch hero, start wizard aside, guides byline | `Local UI UX` | `main` at `7cc0255` | screenshots look right, or a fix PR is open | done 2026-12-10: all four look right |
-| After #63 merges: apply migration `20261211000000_free_week` on Supabase; set `RESEND_API_KEY`, `LEADS_NOTIFY_TO`, optional `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` on Hostinger | `Local code` | `.env.example`, `supabase/README.md` | a test claim arrives by email (and Telegram) and is saved | waiting for #63 |
-| After #64 merges: set `ADMIN_PASSWORD` (12+ chars) and `ADMIN_SESSION_SECRET` (`openssl rand -base64 48`) on Hostinger; log in at `/admin` | `Local code` | `.env.example` | `/admin` shows the test lead; without the vars it is a 404 | waiting for #64 |
+| After #63 merges: apply migration `20261211000000_free_week` on Supabase; set `RESEND_API_KEY`, `LEADS_NOTIFY_TO`, optional `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` on Hostinger | `Local code` | `.env.example`, `supabase/README.md` | a test claim arrives by email (and Telegram) and is saved | ready: #63 merged 2026-12-22 |
+| After #64 merges: set `ADMIN_PASSWORD` (12+ chars) and `ADMIN_SESSION_SECRET` (`openssl rand -base64 48`) on Hostinger; log in at `/admin` | `Local code` | `.env.example` | `/admin` shows the test lead; without the vars it is a 404 | ready: #64 merged 2026-12-22 |
 
 ## Decisions
 
