@@ -20,6 +20,8 @@ const schema = z.object({
   SUPABASE_SECRET_KEY: optional(z.string()),
   TURNSTILE_SECRET_KEY: optional(z.string()),
   LEADS_NOTIFY_TO: optional(z.string()),
+  TELEGRAM_BOT_TOKEN: optional(z.string()),
+  TELEGRAM_CHAT_ID: optional(z.string()),
   FMCSA_WEBKEY: optional(z.string()),
   ALLOWED_ORIGINS: optional(z.string()),
   CF_ORIGIN_SECRET: optional(z.string()),

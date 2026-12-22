@@ -42,6 +42,18 @@ export const optionalUsPhone = () =>
     return e164;
   });
 
+/** Empty is allowed and stays ""; anything else must look like an email address. Stored lowercase. */
+export const optionalEmail = (error = "Enter a valid email address") =>
+  z.string().transform((v, ctx) => {
+    if (!v) return "";
+    const parsed = z.email().safeParse(v);
+    if (!parsed.success) {
+      ctx.issues.push({ code: "custom", message: error, input: v });
+      return z.NEVER;
+    }
+    return parsed.data.toLowerCase();
+  });
+
 const EN_LANGUAGE = /^(en|english|англ)/i;
 const RU_LANGUAGE = /^(ru|russian|рус)/i;
 
