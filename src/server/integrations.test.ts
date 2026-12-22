@@ -4,7 +4,7 @@ import { describeIntegrations, integrationStatus } from "@/server/integrations";
 
 const VARS = [
   "SUPABASE_URL", "SUPABASE_SECRET_KEY", "TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_FROM",
-  "RESEND_API_KEY", "LEADS_NOTIFY_TO", "TURNSTILE_SECRET_KEY", "FMCSA_WEBKEY", "CF_ORIGIN_SECRET",
+  "RESEND_API_KEY", "LEADS_NOTIFY_TO", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "TURNSTILE_SECRET_KEY", "FMCSA_WEBKEY", "CF_ORIGIN_SECRET",
 ];
 
 beforeEach(() => {
@@ -41,6 +41,17 @@ describe("integrationStatus", () => {
     resetServerEnvForTests();
     expect(integrationStatus().email).toBe(true);
     expect(integrationStatus().sms).toBe(true);
+  });
+});
+
+describe("integrationStatus telegram", () => {
+  it("needs both the bot token and the chat id", () => {
+    vi.stubEnv("TELEGRAM_BOT_TOKEN", "123:abc");
+    resetServerEnvForTests();
+    expect(integrationStatus().telegram).toBe(false);
+    vi.stubEnv("TELEGRAM_CHAT_ID", "-100");
+    resetServerEnvForTests();
+    expect(integrationStatus().telegram).toBe(true);
   });
 });
 
