@@ -45,9 +45,12 @@ const SKIP_LABEL = { en: "Skip to content", ru: "Перейти к содерж�
 
 export default function RootDocument({
   lang,
+  publicSite = true,
   children,
 }: {
   lang: "en" | "ru";
+  /** False for the private admin: no analytics and no site JSON-LD. */
+  publicSite?: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -62,8 +65,8 @@ export default function RootDocument({
         >
           {SKIP_LABEL[lang]}
         </a>
-        <JsonLd data={siteGraphSchema()} />
-        <Analytics lang={lang} />
+        {publicSite && <JsonLd data={siteGraphSchema()} />}
+        {publicSite && <Analytics lang={lang} />}
         {/* Each page renders <main id="main-content"> between its own header and footer. */}
         {children}
       </body>

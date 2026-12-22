@@ -5,6 +5,7 @@ import { describeIntegrations, integrationStatus } from "@/server/integrations";
 const VARS = [
   "SUPABASE_URL", "SUPABASE_SECRET_KEY", "TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_FROM",
   "RESEND_API_KEY", "LEADS_NOTIFY_TO", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "TURNSTILE_SECRET_KEY", "FMCSA_WEBKEY", "CF_ORIGIN_SECRET",
+  "ADMIN_PASSWORD", "ADMIN_SESSION_SECRET",
 ];
 
 beforeEach(() => {
@@ -52,6 +53,28 @@ describe("integrationStatus telegram", () => {
     vi.stubEnv("TELEGRAM_CHAT_ID", "-100");
     resetServerEnvForTests();
     expect(integrationStatus().telegram).toBe(true);
+  });
+});
+
+describe("integrationStatus admin", () => {
+  it("is on only with a long enough password and session secret", () => {
+    vi.stubEnv("ADMIN_PASSWORD", "correct horse battery");
+    vi.stubEnv("ADMIN_SESSION_SECRET", "too-short");
+    resetServerEnvForTests();
+    expect(integrationStatus().admin).toBe(false);
+    vi.stubEnv("ADMIN_SESSION_SECRET", "s".repeat(32));
+    resetServerEnvForTests();
+    expect(integrationStatus().admin).toBe(true);
+  });
+
+  it("logs admin as configured by name, never the password", () => {
+    vi.stubEnv("ADMIN_PASSWORD", "correct horse battery");
+    vi.stubEnv("ADMIN_SESSION_SECRET", "s".repeat(40));
+    resetServerEnvForTests();
+    const { line, missingRequired } = describeIntegrations(integrationStatus());
+    expect(line).toContain("configured: admin");
+    expect(line).not.toContain("correct horse battery");
+    expect(missingRequired).not.toContain("admin");
   });
 });
 
