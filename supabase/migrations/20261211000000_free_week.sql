@@ -1,8 +1,8 @@
 -- "First week free" offer (src/features/free-week).
 -- free_week_requests: the banner claim (MC, phone, optional email). free_week_details: company
 -- details sent later from the link in the offer email, matched to the claim by `ref`.
--- Repeat claims for one MC are not blocked (an insert error would show the visitor a failure);
--- mc_number is stored as digits, so repeats are easy to find:
+-- The offer is once per MC, enforced by the app (no offer email on a repeat), not by a constraint:
+-- repeat claims are still saved. mc_number is stored as digits, so repeats are easy to find:
 --   select mc_number, count(*) from public.free_week_requests group by 1 having count(*) > 1;
 -- Same lockdown as the other lead tables: RLS on, no anon/authenticated policies or grants,
 -- writes with the secret key (service_role). Idempotent.

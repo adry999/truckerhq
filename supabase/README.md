@@ -46,5 +46,6 @@ link, joined to the claim on `ref`), with CHECKs, RLS and the same `service_role
 other lead tables. Deploy the app and the migration together: the new routes fail to save (and only
 the team alert keeps the lead) until the tables exist. Safe to rerun.
 
-Repeat claims for one MC are allowed on purpose; `mc_number` holds digits only, so they group cleanly:
+The offer is once per MC. A repeat claim is still saved, but gets no offer email and the team alert
+says `(REPEAT MC)`; there is no database constraint. `mc_number` holds digits only, so they group cleanly:
 `select mc_number, count(*) from public.free_week_requests group by 1 having count(*) > 1;`

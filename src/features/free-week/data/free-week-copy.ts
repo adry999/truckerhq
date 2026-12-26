@@ -55,7 +55,7 @@ export const FREE_WEEK_BANNER_COPY: Record<Locale, FreeWeekBannerCopy> = {
       after: ".",
     },
     sentTitle: "Your free week is reserved",
-    sentBody: "A dispatcher will call you shortly. If you left an email, the offer details are in your inbox.",
+    sentBody: "A dispatcher will call you shortly to go over the details.",
     genericError: "Something went wrong. Try again in a moment.",
     errors: {
       mcNumber: "Enter your MC number",
@@ -88,7 +88,7 @@ export const FREE_WEEK_BANNER_COPY: Record<Locale, FreeWeekBannerCopy> = {
       after: ".",
     },
     sentTitle: "Бесплатная неделя за вами",
-    sentBody: "Диспетчер скоро позвонит. Если вы оставили email, условия уже на почте.",
+    sentBody: "Диспетчер скоро позвонит и всё расскажет.",
     genericError: "Что-то пошло не так. Попробуйте ещё раз через минуту.",
     errors: {
       mcNumber: "Введите ваш MC номер",

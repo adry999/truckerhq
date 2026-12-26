@@ -1,6 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
+import { selectRows } from "@/server/db/select-rows";
 import { serverEnv } from "@/server/env";
 import { language, optionalEmail, requiredText, text, usPhone, withChecks } from "@/server/leads/fields";
 import { sendEmail } from "@/server/messaging/email";
@@ -28,17 +29,23 @@ function teamReplyTo(): string | undefined {
 
 type ClaimDeps = {
   send?: typeof sendEmail;
+  select?: typeof selectRows;
   newRef?: () => string;
   siteUrl?: string;
 };
 
 /**
- * `POST /api/free-week`: the banner's claim form. Repeat claims for one MC are not blocked
- * (a failed insert would show the visitor an error); `mc_number` is stored as digits so the
- * team can spot them. The optional marketing SMS consent is stored as evidence on the row; the offer
- * email goes out either way.
+ * `POST /api/free-week`: the banner's claim form. The offer is once per MC, but a repeat claim is
+ * still saved and the visitor sees the same success screen; only the offer email is held back and
+ * the team alert is marked. The optional marketing SMS consent is stored as evidence on the row;
+ * the offer email does not depend on it.
  */
-export function freeWeekClaimLead({ send = sendEmail, newRef = randomUUID, siteUrl = SITE_URL }: ClaimDeps = {}) {
+export function freeWeekClaimLead({
+  send = sendEmail,
+  select = selectRows,
+  newRef = randomUUID,
+  siteUrl = SITE_URL,
+}: ClaimDeps = {}) {
   // The ref is made here, so the saved row, the team alert and the visitor's email share it.
   const schema = withChecks(
     z.object({
@@ -66,6 +73,20 @@ export function freeWeekClaimLead({ send = sendEmail, newRef = randomUUID, siteU
       page_path: c.pagePath,
       ref: c.ref,
     }),
+    // shortcut: two claims for one MC sent at the same moment both pass; a unique index would close it.
+    isRepeat: async (c: Claim) => {
+      const found = await select("free_week_requests", {
+        columns: ["id"],
+        filters: { mc_number: { eq: c.mcNumber } },
+        limit: 1,
+      });
+      if (!found.ok) {
+        // Fail open: a real first claim must not lose its offer email.
+        console.error(`[free-week] repeat MC check failed: ${found.reason}`);
+        return false;
+      }
+      return found.rows.length > 0;
+    },
     notify: async (c: Claim) => {
       if (!c.email) return;
       const { subject, html } = renderOfferEmail({
