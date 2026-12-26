@@ -27,7 +27,7 @@ export function DetailsStep({ data, dispatch, headingRef, fieldErrors }: StepPro
           type="tel"
           autoComplete="tel"
           inputMode="tel"
-          placeholder="(XXX) XXX-XXXX"
+          placeholder="(555) 555-0100"
           className="max-w-sm tabular-nums"
         />
       </Field>

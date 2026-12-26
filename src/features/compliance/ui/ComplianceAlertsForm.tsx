@@ -156,7 +156,7 @@ export default function ComplianceAlertsForm({ lang = "EN", initialDot = "" }: {
                     clearFieldError("phone");
                   }}
                   type="tel"
-                  placeholder="(XXX) XXX-XXXX"
+                  placeholder="(555) 555-0100"
                   autoComplete="tel"
                   inputMode="tel"
                   className="text-lg tabular-nums"
