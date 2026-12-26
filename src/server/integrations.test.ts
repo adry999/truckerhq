@@ -83,7 +83,7 @@ describe("describeIntegrations", () => {
     vi.stubEnv("TURNSTILE_SECRET_KEY", "super-secret-value");
     resetServerEnvForTests();
     const { line, missingRequired } = describeIntegrations(integrationStatus());
-    expect(missingRequired).toEqual(["supabase", "cf-origin-secret"]);
+    expect(missingRequired).toEqual(["supabase", "cf-origin-secret", "resend-email"]);
     expect(line).toContain("configured: turnstile");
     expect(line).not.toContain("super-secret-value");
   });

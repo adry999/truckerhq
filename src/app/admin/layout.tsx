@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Trucker HQ", template: "%s | Trucker HQ" },
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
-  referrer: "no-referrer",
+  // same-origin, not no-referrer: no-referrer makes the login/logout POST send "Origin: null", which guardOrigin rejects.
+  referrer: "same-origin",
 };
 
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
