@@ -10,7 +10,7 @@ export function ClaimBanner() {
             Is this your company? Claim your profile.
           </span>
           <span className="text-data text-asphalt">
-            Add your phone and lanes, get compliance alerts, and show
+            Add your phone and lanes, join the compliance alerts waitlist, and show
             brokers you are real. Free.
           </span>
         </div>

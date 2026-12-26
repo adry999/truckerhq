@@ -124,7 +124,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       {
         name: "Compliance Alerts",
         href: "/tools/compliance-alerts",
-        desc: "Get a text before your insurance, UCR or authority status changes.",
+        desc: "Coming soon: a text when your insurance, UCR or authority status changes.",
         hasScore: false,
       },
       {
@@ -249,7 +249,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       {
         name: "Compliance Alerts",
         href: "/tools/compliance-alerts",
-        desc: "SMS, если меняется статус страховки, UCR или лицензии.",
+        desc: "Скоро: SMS, если меняется статус страховки, UCR или лицензии.",
         hasScore: false,
       },
       {

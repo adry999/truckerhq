@@ -104,7 +104,7 @@ export const body: GuideBodyData = {
         },
         {
           type: "p",
-          text: "Track deadlines like these with [compliance alerts](/tools/compliance-alerts), and put IFTA in your cost per mile so you know what a load really nets. See the [profit per mile calculator](/tools/profit-per-mile).",
+          text: "[Compliance alerts](/tools/compliance-alerts) for deadlines like these are coming soon; you can join the waitlist. Also put IFTA in your cost per mile so you know what a load really nets. See the [profit per mile calculator](/tools/profit-per-mile).",
         },
       ],
     },

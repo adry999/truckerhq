@@ -56,7 +56,7 @@ export async function notifyComplianceAlertsOn(
   await send(
     phone,
     ru
-      ? `Trucker HQ: оповещения включены для DOT ${digits}. Мы отправим SMS в тот же день, когда изменится ваша запись в FMCSA. Возможна плата за сообщения и данные. STOP - отключить, HELP - помощь.`
-      : `Trucker HQ: alerts are on for DOT ${digits}. We text you the same day your FMCSA record changes. Msg&data rates may apply. Reply STOP to cancel, HELP for help.`,
+      ? `Trucker HQ: вы в списке ожидания уведомлений о комплаенсе по DOT ${digits}. Напишем SMS, когда они заработают. Возможна плата за сообщения и данные. STOP - отключить, HELP - помощь.`
+      : `Trucker HQ: you're on the compliance alerts list for DOT ${digits}. We'll text you when alerts go live. Msg&data rates may apply. Reply STOP to cancel, HELP for help.`,
   );
 }

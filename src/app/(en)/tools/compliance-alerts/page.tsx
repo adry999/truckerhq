@@ -7,9 +7,9 @@ import { Suspense } from "react";
 import { ComplianceAlertsForm, ComplianceAlertsFormFromUrl } from "@/features/compliance";
 
 export const metadata: Metadata = buildMetadata({
-  title: "FMCSA Compliance Alerts by Text",
+  title: "FMCSA Compliance Alerts: Join the Waitlist",
   description:
-    "Get a text when your authority, insurance filing, UCR or safety status changes. Free.",
+    "Coming soon: a text when your authority, insurance filing, UCR or safety status changes. Join the free waitlist.",
   path: "/tools/compliance-alerts",
   ogImage: false,
   languages: languageAlternates("/tools/compliance-alerts"),
@@ -32,9 +32,9 @@ export default function ComplianceAlertsPage() {
               Know before the broker does
             </h1>
             <p className="max-w-xl text-lg leading-relaxed text-on-dark">
-              We check your FMCSA record every day. If your authority, insurance
-              filing or safety status changes, you get a text the same day.
-              Free, in English or Russian.
+              Alerts are launching soon. Join the list and we&apos;ll text you
+              when they go live, so you hear about changes to your authority,
+              insurance filing or safety status. Free, in English or Russian.
             </p>
           </div>
           <div className="road-line h-1.5" />
