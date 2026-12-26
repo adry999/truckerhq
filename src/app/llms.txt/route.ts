@@ -34,7 +34,7 @@ function buildLlmsTxt(): string {
     page("/tools/carrier-lookup", "MC and DOT carrier lookup", "Authority, insurance, inspections and crashes from FMCSA data, with a Health Score."),
     page("/tools/new-mc-checklist", "New MC checklist", "Steps for a new motor carrier authority."),
     page("/tools/profit-per-mile", "Profit per mile calculator", "Work out what a load really pays."),
-    page("/tools/compliance-alerts", "Compliance alerts", "Reminders for insurance, authority and filing deadlines."),
+    page("/tools/compliance-alerts", "Compliance alerts", "Coming soon: join the waitlist for insurance, authority and filing alerts."),
     ...(guides.length > 0 ? ["", "## Guides", "", ...guides] : []),
     "",
     "## Company",
@@ -47,10 +47,10 @@ function buildLlmsTxt(): string {
     page("/ru/dispatch", "Диспетчинг", "3% с каждого груза, а не 6–8%."),
     page("/ru/jobs", "Работа CDL", "Вакансии с указанной оплатой."),
     page("/ru/pricing", "Цены", "Пакеты диспетчинга за 3% с каждого груза."),
-    page("/ru/tools", "Бесплатные инструменты", "Калькулятор прибыли на милю, чек-лист нового MC, SMS-уведомления FMCSA."),
+    page("/ru/tools", "Бесплатные инструменты", "Калькулятор прибыли на милю, чек-лист нового MC, лист ожидания SMS-уведомлений FMCSA."),
     page("/ru/tools/profit-per-mile", "Прибыль за милю", "Сколько на самом деле платит груз."),
     page("/ru/tools/new-mc-checklist", "Чек-лист нового MC", "Шаги для нового authority за первые 6 месяцев."),
-    page("/ru/tools/compliance-alerts", "Уведомления FMCSA", "SMS, когда меняется authority, страховка или safety-статус."),
+    page("/ru/tools/compliance-alerts", "Уведомления FMCSA", "Скоро: SMS, когда меняется authority, страховка или safety-статус. Лист ожидания."),
     "",
   ].join("\n");
 }

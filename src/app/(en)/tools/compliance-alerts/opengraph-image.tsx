@@ -6,10 +6,10 @@ export const contentType = ogImageContentType;
 export default function OpengraphImage() {
   return renderOgImage({
     theme: "green",
-    kicker: "Free · No Sign-Up",
+    kicker: "Free · Coming Soon",
     heading: "Compliance Alerts by Text",
     headingSize: 108,
-    paragraph: "Know before your insurance, UCR or authority lapses.",
+    paragraph: "Join the waitlist. We'll text you when alerts go live.",
     big: "Built on FMCSA data",
   });
 }

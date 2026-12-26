@@ -99,8 +99,8 @@ export function profileCta(c: Carrier): ProfileCta {
     return {
       eyebrow: "INSURANCE EXPIRES SOON",
       title: "Do not get caught",
-      body: "Free compliance alerts by text before insurance, UCR or authority dates. Takes 30 seconds to set up.",
-      btn: "Turn on alerts",
+      body: "Free compliance alerts by text are coming soon. Join the waitlist, it takes 30 seconds.",
+      btn: "Join the waitlist",
       href: "/tools/compliance-alerts",
     };
   }

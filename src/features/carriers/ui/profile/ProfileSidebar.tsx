@@ -28,13 +28,13 @@ export function ProfileSidebar({ cta, dot }: { cta: ProfileCta; dot: string }) {
           Watch this carrier
         </div>
         <div className="text-sm leading-relaxed text-ink-2">
-          Get a text if authority, insurance or safety status changes.
+          Alerts are coming soon: a text if authority, insurance or safety status changes.
         </div>
         <Link
           href={`/tools/compliance-alerts?dot=${encodeURIComponent(dot)}`}
           className={buttonClass({ variant: "outline", wrap: true })}
         >
-          Set alert
+          Join the waitlist
         </Link>
       </div>
     </aside>

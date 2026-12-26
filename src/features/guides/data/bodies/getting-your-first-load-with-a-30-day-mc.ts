@@ -10,7 +10,7 @@ export const body: GuideBodyData = {
       blocks: [
         {
           type: "p",
-          text: "FMCSA only activates operating authority after the application is processed, the required insurance filing is on record, and you have designated process agents (the BOC-3 filing). For general freight in vehicles over 10,001 pounds, the federal minimum public liability coverage is $750,000. Run through the [new MC checklist](/tools/new-mc-checklist) to confirm each item, and watch your deadlines with [compliance alerts](/tools/compliance-alerts).",
+          text: "FMCSA only activates operating authority after the application is processed, the required insurance filing is on record, and you have designated process agents (the BOC-3 filing). For general freight in vehicles over 10,001 pounds, the federal minimum public liability coverage is $750,000. Run through the [new MC checklist](/tools/new-mc-checklist) to confirm each item, and join the waitlist for [compliance alerts](/tools/compliance-alerts) to keep an eye on your deadlines.",
         },
         // REVIEW: FMCSA's registration process changed in recent years (single application form, protest period length). Confirm the current steps, waiting period and fee on fmcsa.dot.gov/registration before publishing; do not state a day count until confirmed.
         {

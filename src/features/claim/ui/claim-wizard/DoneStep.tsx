@@ -25,7 +25,7 @@ export function DoneStep({ headingRef }: { headingRef: Ref<HTMLHeadingElement> }
           View sample profile
         </Button>
         <Button href="/tools/compliance-alerts" variant="outline" size="lg">
-          Turn on alerts
+          Join the alerts waitlist
         </Button>
       </div>
     </div>

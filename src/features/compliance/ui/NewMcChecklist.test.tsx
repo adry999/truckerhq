@@ -23,7 +23,7 @@ describe("NewMcChecklist", () => {
     render(<NewMcChecklist lang="RU" />);
     expect(screen.getByRole("link", { name: "Инструменты" })).toHaveAttribute("href", "/ru/tools");
     expect(screen.getByRole("link", { name: "Смотреть Starter MC" })).toHaveAttribute("href", "/ru/dispatch");
-    expect(screen.getByRole("link", { name: "Уведомления, пока ничего не истекло" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Лист ожидания уведомлений" })).toHaveAttribute(
       "href",
       "/ru/tools/compliance-alerts",
     );

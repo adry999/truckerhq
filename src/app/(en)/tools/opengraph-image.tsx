@@ -9,7 +9,7 @@ export default function OpengraphImage() {
     kicker: "Free · No Sign-Up",
     heading: "Free trucking tools",
     headingSize: 120,
-    paragraph: "Carrier lookup, profit per mile, compliance alerts and more.",
+    paragraph: "Carrier lookup, profit per mile, compliance alerts waitlist and more.",
     big: "Built on FMCSA data",
   });
 }

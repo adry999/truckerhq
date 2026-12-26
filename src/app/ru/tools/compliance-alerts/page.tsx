@@ -8,9 +8,9 @@ import { Suspense } from "react";
 import { ComplianceAlertsForm, ComplianceAlertsFormFromUrl } from "@/features/compliance";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Уведомления FMCSA по SMS: авторизация, страховка, UCR",
+  title: "Уведомления FMCSA по SMS: лист ожидания",
   description:
-    "SMS, когда меняется ваша авторизация, страховая подача (filing), UCR или safety-статус. Бесплатно.",
+    "Скоро: SMS, когда меняется ваша авторизация, страховая подача (filing), UCR или safety-статус. Запишитесь бесплатно.",
   path: "/ru/tools/compliance-alerts",
   ogImage: false,
   locale: "ru_RU",
@@ -37,9 +37,10 @@ export default function ComplianceAlertsRuPage() {
               Узнайте раньше брокера
             </h1>
             <p className="max-w-xl text-lg leading-relaxed text-on-dark">
-              Каждый день мы проверяем вашу запись в FMCSA. Если меняется
-              авторизация, страховая подача (filing) или safety-статус, вы
-              получаете SMS в тот же день. Бесплатно, по-русски или по-английски.
+              Уведомления скоро заработают. Запишитесь, и мы напишем вам, когда
+              они включатся: вы будете узнавать об изменениях авторизации,
+              страховой подачи (filing) и safety-статуса. Бесплатно, по-русски
+              или по-английски.
             </p>
           </div>
           <div className="road-line h-1.5" />

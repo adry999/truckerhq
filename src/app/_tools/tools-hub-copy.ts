@@ -37,8 +37,8 @@ export const TOOLS_HUB_COPY: Record<Locale, ToolsHubCopy> = {
       {
         name: "Compliance Alerts",
         href: "/tools/compliance-alerts",
-        cta: "Set up alerts",
-        desc: "Get a text when your authority, insurance filing, UCR or safety status changes.",
+        cta: "Join the waitlist",
+        desc: "Coming soon: a text when your authority, insurance filing, UCR or safety status changes.",
       },
       {
         name: "New MC Checklist",
@@ -79,8 +79,8 @@ export const TOOLS_HUB_COPY: Record<Locale, ToolsHubCopy> = {
       {
         name: "Compliance-алерты",
         href: "/ru/tools/compliance-alerts",
-        cta: "Настроить алерты",
-        desc: "Получайте SMS, когда меняется ваш authority, страховой filing, UCR или safety-статус.",
+        cta: "В лист ожидания",
+        desc: "Скоро: SMS, когда меняется ваш authority, страховой filing, UCR или safety-статус.",
       },
       {
         name: "Чеклист для нового MC",

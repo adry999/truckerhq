@@ -11,13 +11,13 @@ async function fillAndSubmit() {
   await userEvent.type(screen.getByLabelText(/^1\. Your DOT number/), "3412897");
   await userEvent.type(screen.getByLabelText(/^Mobile number/), "5551234567");
   await userEvent.click(screen.getByLabelText(/I agree to receive text messages from Trucker HQ/));
-  await userEvent.click(screen.getByRole("button", { name: "Turn on alerts" }));
+  await userEvent.click(screen.getByRole("button", { name: "Join the waitlist" }));
 }
 
 describe("ComplianceAlertsForm", () => {
   it("keeps submit disabled until consent is given", async () => {
     render(<ComplianceAlertsForm />);
-    const submit = screen.getByRole("button", { name: "Turn on alerts" });
+    const submit = screen.getByRole("button", { name: "Join the waitlist" });
     expect(submit).toBeDisabled();
     await userEvent.click(screen.getByLabelText(/I agree to receive text messages from Trucker HQ/));
     expect(submit).toBeEnabled();
@@ -31,8 +31,8 @@ describe("ComplianceAlertsForm", () => {
     await userEvent.click(screen.getByLabelText(/UCR registration/));
     await userEvent.click(screen.getByRole("radio", { name: "Русский" }));
     await fillAndSubmit();
-    expect(await screen.findByText("Alerts are on")).toBeInTheDocument();
-    expect(screen.getByText(/watching 5 items for 3412897/)).toBeInTheDocument();
+    expect(await screen.findByText("You're on the list")).toBeInTheDocument();
+    expect(screen.getByText(/We saved 5 items for 3412897/)).toBeInTheDocument();
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe("/api/compliance-alerts");
     expect(JSON.parse(init.body as string)).toEqual({
@@ -50,7 +50,7 @@ describe("ComplianceAlertsForm", () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 200 })));
     render(<ComplianceAlertsForm />);
     await fillAndSubmit();
-    await userEvent.click(await screen.findByRole("button", { name: "Watch another carrier" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Add another carrier" }));
     expect(screen.getByLabelText(/^1\. Your DOT number/)).toHaveValue("");
   });
 
@@ -67,8 +67,8 @@ describe("ComplianceAlertsForm", () => {
     await userEvent.type(screen.getByLabelText(/^1\. Ваш номер DOT/), "3412897");
     await userEvent.type(screen.getByLabelText(/^Мобильный номер/), "5551234567");
     await userEvent.click(screen.getByLabelText(/Я согласен получать SMS от Trucker HQ/));
-    await userEvent.click(screen.getByRole("button", { name: "Включить уведомления" }));
-    expect(await screen.findByText("Уведомления включены")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Записаться в лист ожидания" }));
+    expect(await screen.findByText("Вы в списке")).toBeInTheDocument();
     const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(JSON.parse(init.body as string)).toMatchObject({ language: "RU", smsConsent: true });
     expect(screen.getByRole("link", { name: "New MC Checklist" })).toHaveAttribute(
