@@ -39,7 +39,7 @@ const LABELS: Record<keyof Integrations, string> = {
   admin: "admin",
 };
 
-const REQUIRED_IN_PRODUCTION: (keyof Integrations)[] = ["supabase", "turnstile", "originSecret"];
+const REQUIRED_IN_PRODUCTION: (keyof Integrations)[] = ["supabase", "turnstile", "originSecret", "email"];
 
 /** One-line summary plus the required integrations that are missing. */
 export function describeIntegrations(status: Integrations): { line: string; missingRequired: string[] } {

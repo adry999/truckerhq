@@ -101,7 +101,7 @@ export default function AboutContactForm() {
             setPhone(e.target.value);
             clearFieldError("phone");
           }}
-          placeholder="(XXX) XXX-XXXX"
+          placeholder="(555) 555-0100"
         />
       </Field>
 

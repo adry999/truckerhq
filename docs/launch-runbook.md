@@ -69,6 +69,9 @@ Docs: https://docs.hostinger.com/node.js/overview-1/next, https://docs.hostinger
 | `RESEND_API_KEY` | **Required** | Section 6. Without it no lead email goes out |
 | `RESEND_FROM` | **Required** | `Trucker HQ <hello@truckerhq.us>` (verify the apex domain in Resend, see section 6) |
 | `LEADS_NOTIFY_TO` | **Required** | `leads@truckerhq.us` (comma-separate for several inboxes). Without it leads only land in Supabase |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Optional | Lead alerts in Telegram, in addition to email (see `.env.example`) |
+| `ADMIN_PASSWORD` | Recommended | Team login for `/admin`, 12+ characters. Unset = `/admin` is a 404 |
+| `ADMIN_SESSION_SECRET` | Recommended | `openssl rand -base64 48` (32+ characters). Signs the 12-hour admin session cookie |
 | `FMCSA_WEBKEY` | Recommended | Without it Carrier Lookup uses sample data |
 | `NEXT_PUBLIC_GA_ID` | Recommended | GA4 Measurement ID `G-XXXXXXX` (baked at build) |
 | `NEXT_PUBLIC_META_PIXEL_ID` | Optional | Numeric Pixel ID (baked at build) |
@@ -127,7 +130,7 @@ Set these after the zone is Active and SSL is Active on the origin. Rule order m
 
 ### 5.4 WAF rate limit (Security -> WAF -> Rate limiting rules)
 - [ ] Name "Lead API POST". Expression: `(http.request.method eq "POST" and starts_with(http.request.uri.path, "/api/"))`. Characteristics: IP. Limit: **10 requests / 10 seconds** (Free plan allows one rule with a 10 s period; verify in dashboard). Action: Block, duration 60 s (or Managed Challenge). The app also limits 5 per minute per IP per route.
-- [ ] Custom rule (Security -> WAF -> Custom rules) "API non-POST": Expression `(starts_with(http.request.uri.path, "/api/") and not http.request.method in {"POST" "OPTIONS"})`. Action: Block.
+- [ ] Custom rule (Security -> WAF -> Custom rules) "API non-POST": Expression `(starts_with(http.request.uri.path, "/api/") and http.request.uri.path ne "/api/health" and not http.request.method in {"POST" "OPTIONS"})`. Action: Block. `GET /api/health` stays open for the uptime monitor.
 - Decided: no country challenge on `/api/*` (part of the Russian-speaking audience may be abroad). Revisit only if spam comes from outside the US.
 - [ ] Keep the Free Managed Ruleset on.
 
@@ -188,7 +191,7 @@ Set these after the zone is Active and SSL is Active on the origin. Rule order m
 - [ ] Settings -> API Keys: copy the **secret key** (`sb_secret_...`) into hPanel `SUPABASE_SECRET_KEY`; copy Project URL into `SUPABASE_URL`. Never expose the secret key to the browser (no `NEXT_PUBLIC_` prefix).
 - [ ] Database -> Security Advisor: no SELECT/UPDATE/DELETE policies for `anon`; RLS enabled on every lead table.
 - [ ] Give the client a dashboard member seat to read leads. Schedule a weekly CSV export (dashboard or cron).
-- [ ] Verify after deploy: submit each of the six forms once and see rows in the tables.
+- [ ] Verify after deploy: submit each of the eight forms once and see rows in the tables.
 
 ## 8. Turnstile
 
@@ -247,7 +250,7 @@ curl -s -o /dev/null -w "%{http_code}\n" -A "ClaudeBot/1.0" https://truckerhq.us
 Note: spoofed UAs from your IP may still pass or fail differently from real verified bots. Also check Security -> Events for the last 7 days for "Block"/"Challenge" rows against those user agents.
 
 ### 9.3 Browser checks
-- [ ] All six forms submit on the live domain (dispatch-start, apply, hire-drivers, contact, claim, compliance-alerts): row in Supabase, lead email arrives, no console errors, Turnstile renders.
+- [ ] All eight forms submit on the live domain (dispatch-start, apply, hire-drivers, contact, claim, compliance-alerts, free-week, free-week-details): row in Supabase, lead email arrives, no console errors, Turnstile renders.
 - [ ] 404 page (EN and `/ru/nope`), consent banner loads, `/ru` pages OK.
 - [ ] View source: JSON-LD, OG image URLs and `<link rel="alternate" hreflang>` all use `https://truckerhq.us`.
 - [ ] Rich Results Test on `/`, `/dispatch`, a guide, a city page.
