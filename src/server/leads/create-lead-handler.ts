@@ -33,6 +33,8 @@ type LeadHandlerConfig<S extends z.ZodType, T extends keyof LeadTables> = {
   smsConsent?: boolean;
   /** `notify` is not a text (the offer email), so it goes out whether or not the person consented to SMS. */
   notifyWithoutSmsConsent?: boolean;
+  /** A repeat lead is still saved, but the alert is marked "(REPEAT MC)" and `notify` is skipped. */
+  isRepeat?: (input: z.output<S>) => Promise<boolean>;
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -94,10 +96,13 @@ export function createLeadHandler<S extends z.ZodType, T extends keyof LeadTable
     const row = config.smsConsent
       ? ({ ...config.toRow(data), ...consentEvidence(fields, req, consented) } as LeadTables[T])
       : config.toRow(data);
+    // Asked before the insert, so the new row never counts itself.
+    const repeat = (await config.isRepeat?.(data)) ?? false;
     const saved = await deps.insertRow(config.table, row);
     const { notify } = config;
     // Alert even when the insert failed: the email is then the only copy of the lead.
-    const alertLabel = saved ? config.alertLabel : `${config.alertLabel} (NOT SAVED)`;
+    const label = repeat ? `${config.alertLabel} (REPEAT MC)` : config.alertLabel;
+    const alertLabel = saved ? label : `${label} (NOT SAVED)`;
     deps.after(async () => {
       try {
         await deps.alert(alertLabel, row);
@@ -107,7 +112,7 @@ export function createLeadHandler<S extends z.ZodType, T extends keyof LeadTable
     });
     if (!saved) return rejectResponse(502, config.saveError);
 
-    if (notify && (!config.smsConsent || consented || config.notifyWithoutSmsConsent)) {
+    if (notify && !repeat && (!config.smsConsent || consented || config.notifyWithoutSmsConsent)) {
       deps.after(() => notify(data));
     }
     return NextResponse.json({ ok: true });

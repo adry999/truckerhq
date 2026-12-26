@@ -7,16 +7,17 @@ import { freeWeekClaimLead } from "./claim-lead";
 
 const REF = "3f2c1a9e-8b7d-4c6e-9f10-2a3b4c5d6e7f";
 
-function setup(insertResult = true) {
+function setup(insertResult = true, found: unknown = { ok: true, rows: [] }) {
   const insertRow = vi.fn(async () => insertResult);
   const after = vi.fn((task: () => Promise<void>) => void task());
   const alert = vi.fn(async () => {});
   const send = vi.fn(async () => {});
+  const select = vi.fn(async () => found);
   const handler = createLeadHandler(
-    freeWeekClaimLead({ send, newRef: () => REF, siteUrl: "https://truckerhq.us" }),
+    freeWeekClaimLead({ send, select: select as never, newRef: () => REF, siteUrl: "https://truckerhq.us" }),
     { insertRow, after, alert },
   );
-  return { handler, insertRow, alert, send };
+  return { handler, insertRow, alert, send, select };
 }
 
 let ip = 0;
@@ -138,6 +139,38 @@ describe("POST /api/free-week", () => {
     const { handler, insertRow } = setup();
     await handler(post({ ...valid, pagePath: "https://evil.test/" }));
     expect(insertRow).toHaveBeenCalledWith("free_week_requests", expect.objectContaining({ page_path: "" }));
+  });
+
+  it("looks up the MC and emails the offer on the first claim", async () => {
+    const { handler, send, select, alert } = setup();
+    await handler(post({ ...valid, email: "ivan@example.com" }));
+    expect(select).toHaveBeenCalledWith("free_week_requests", {
+      columns: ["id"],
+      filters: { mc_number: { eq: "123456" } },
+      limit: 1,
+    });
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(alert).toHaveBeenCalledWith("1 week free", expect.anything());
+  });
+
+  it("saves a repeat MC without an offer email and marks the team alert", async () => {
+    const { handler, insertRow, send, alert } = setup(true, { ok: true, rows: [{ id: 1 }] });
+    const res = await handler(post({ ...valid, email: "ivan@example.com" }));
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ ok: true });
+    expect(insertRow).toHaveBeenCalledWith("free_week_requests", expect.objectContaining({ ref: REF }));
+    expect(send).not.toHaveBeenCalled();
+    expect(alert).toHaveBeenCalledWith("1 week free (REPEAT MC)", expect.objectContaining({ ref: REF }));
+  });
+
+  it("treats a failed MC lookup as a first claim", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { handler, send, alert } = setup(true, { ok: false, reason: "failed" });
+    const res = await handler(post({ ...valid, email: "ivan@example.com" }));
+    expect(res.status).toBe(200);
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(alert).toHaveBeenCalledWith("1 week free", expect.anything());
+    expect(error).toHaveBeenCalled();
   });
 
   it("returns 502 and sends no offer email when saving fails", async () => {
