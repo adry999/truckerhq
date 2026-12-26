@@ -35,7 +35,7 @@ describe("proxy", () => {
   it("sends a request without a valid session to the login page", () => {
     for (const cookie of [undefined, "1.x", signSession("o".repeat(40))]) {
       const res = proxy(request("/admin/free_week_requests/1", cookie));
-      expect(res.headers.get("location")).toBe("http://localhost:3000/admin/login");
+      expect(res.headers.get("location")).toBe("/admin/login");
     }
   });
 

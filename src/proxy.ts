@@ -17,7 +17,8 @@ export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   if (OPEN_ADMIN_PATHS.has(pathname)) return NextResponse.next();
   if (verifySession(req.cookies.get(ADMIN_SESSION_COOKIE)?.value, config.secret)) return NextResponse.next();
-  return NextResponse.redirect(new URL(ADMIN_LOGIN_PATH, req.url));
+  // Relative Location: behind Cloudflare the request URL can carry the internal host.
+  return new NextResponse(null, { status: 307, headers: { Location: ADMIN_LOGIN_PATH, "Cache-Control": "no-store" } });
 }
 
 export const config = {
